@@ -1,0 +1,57 @@
+$ (qnxuser, uid 1000, ssh login) wt_spin -p 17 -t 1        (at the cap: must be refused)
+wt_spin uid=1000 thread=0 want=FIFO/17 refused errno=1 (Operation not permitted)
+exit=3
+$ (qnxuser) 11 x wt_spin -p 16 -n 2 -t 30 &   (highest priority a login may have, one thread per vCPU, 330 s: the whole replay; wt_spin caps one run at 30 s)
+--- at source 200 s: wrong senders, while the TA is building
+$ (qnxuser) printf frame > /dev/rf1090
+exit=1
+sh: cannot create /dev/rf1090: Operation not permitted
+$ (qnxuser) wt_probe -a     (set the annunciator)
+wt_probe uid=1000 type=(none)
+open /dev/annunciator: Operation not permitted
+exit=1
+$ (root -> type wt_panel_t, uid 2305) wt_play <encounter> into /dev/rf1090   (panel type may not feed the radio input)
+wt_play: open /dev/rf1090: Operation not permitted
+exit=1
+$ (root -> type wt_feed_t, uid 2307) wt_probe -a -f   (the radio feeder type may not command the annunciator or feed the tracker)
+wt_probe uid=2307 type=(none)
+connect wingtip/track: Operation not permitted
+open /dev/annunciator: Operation not permitted
+exit=2
+$ (root -> type wt_decode_t, uid 2302) wt_probe -a -s   (a compromised decoder: no annunciator, no snapshot)
+wt_probe uid=2302 type=(none)
+snapshot from wingtip/track: Operation not permitted
+open /dev/annunciator: Operation not permitted
+exit=2
+$ (root -> type wt_panel_t, uid 2305, gid 2311) wt_probe -a   (panel may read the annunciator, not set it)
+wt_probe uid=2305 type=(none)
+annunciator set: Operation not permitted
+exit=1
+$ (root login, user_root_t) wt_probe -a -f
+wt_probe uid=0 type=(none)
+connect wingtip/track: Operation not permitted
+annunciator set: Operation not permitted
+exit=2
+--- spinner output (qnxuser)
+wt_spin uid=1000 thread=0 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=115901890560
+wt_spin uid=1000 thread=1 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=112443551744
+wt_spin uid=1000 thread=0 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=114084528128
+wt_spin uid=1000 thread=1 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=112588070912
+wt_spin uid=1000 thread=0 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=114935480320
+wt_spin uid=1000 thread=1 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=115052982272
+wt_spin uid=1000 thread=0 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=96936583168
+wt_spin uid=1000 thread=1 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=95645532160
+wt_spin uid=1000 thread=0 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=107895644160
+wt_spin uid=1000 thread=1 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=106026569728
+wt_spin uid=1000 thread=0 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=105627938816
+wt_spin uid=1000 thread=1 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=102466883584
+wt_spin uid=1000 thread=0 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=103182782464
+wt_spin uid=1000 thread=1 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=104700608512
+wt_spin uid=1000 thread=0 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=102820614144
+wt_spin uid=1000 thread=1 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=103768948736
+wt_spin uid=1000 thread=0 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=85378207744
+wt_spin uid=1000 thread=1 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=86748192768
+wt_spin uid=1000 thread=0 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=80732229632
+wt_spin uid=1000 thread=1 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=79084949504
+wt_spin uid=1000 thread=0 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=76151508992
+wt_spin uid=1000 thread=1 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=80128262144

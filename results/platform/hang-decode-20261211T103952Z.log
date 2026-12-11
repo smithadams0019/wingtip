@@ -1,0 +1,20 @@
+# hung-process test: decode is stopped with SIGSTOP (alive, not beating)
+# date: 2026-12-11T10:39:52Z  host cmd: platform/wt run hang decode
+# guest: QNX wingtip 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64; policy id:badf6a08 (immutable); kernel cap -P 17
+--- before
+  897056 decode             wt_decode_t            2302       2310 
+alert decode 
+10:39:51 SIGSTOP decode pid 897056 (as wt_ctl_t)
+10:39:55 decode pid now 3018784 (was 897056), 4 s after SIGSTOP
+--- after
+ 3018784 decode             wt_decode_t            2302       2310 
+alert decode panel 
+--- HAM log
+--- SLM
+decode       /data/wingtip/bin/decode       ACTIVE    INITIALIZED  3018784
+--- decode log
+decode: watched by HAM as decode (1 s heartbeat, SIGKILL after 3 missed)
+decode: SCHED_SPORADIC prio 18 (low 8), budget 20 ms every 100 ms
+decode: watched by HAM as decode (1 s heartbeat, SIGKILL after 3 missed)
+--- slm.out lines for decode (appended after the run by: platform/wt ssh 'grep decode /data/wingtip/log/slm.out')
+slm: Component 'decode' (pid 897056) terminated by uncaught signal 9

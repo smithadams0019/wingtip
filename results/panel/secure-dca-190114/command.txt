@@ -1,0 +1,13 @@
+# Wingtip panel on the secure QNX 8.0 guest, real encounter replay (date 2026-12-11T10:37:41Z)
+# Encounter dca-190114-a53774-a46ef4: ownship a53774 (United A320 landing at DCA) vs a46ef4
+# (callsign TRP2, the Maryland State Police AW139 N385MD), ADS-B Exchange sample 2025-01-01,
+# re-encoded DF17 (data/raw/replay, rebuilt by eval/make_replays.py, not committed).
+# Image: platform/wt image secure (policy pushed at boot, immutable; procnto -P 17), KVM, 1 GB.
+export WT_VM=~/wingtip-vm/vm WT_PORT=2284 WT_BUILD=build/wp4-qnx WT_RESULTS=results/panel
+make -C src/panel qnx && cp build/panel-qnx/panel build/wp4-qnx/   # plus WP3's cmake build into build/wp4-qnx
+platform/wt image secure && platform/wt boot && platform/wt deploy
+platform/wt run replay data/raw/replay/dca-190114-a53774-a46ef4.avr
+# panel runs under SLM as uid 2305:2311, type wt_panel_t, args -S /data/wingtip/log/panel -n 4;
+# the two PNGs are its screen_read_window() captures (PPM, converted on the host with ffmpeg),
+# the .txt beside each is what the panel wrote with it. guest-panel-and-status.txt: panel.log,
+# the HAM lines of the stack logs, secpol -Q, and pidin for the panel (type wt_panel_t).

@@ -1,0 +1,30 @@
+# Item 2: frame-to-alert latency, measured with tracelogger and the Wingtip TraceEvent markers 100-106.
+# KVM-guest numbers (QEMU/KVM, 2 vCPUs, 1 GB, guest TSC), not bare metal.
+# Image: the shipped secure policy + eval/wp5/trace.pol (the shipped image refuses tracelogger; the overlay
+# adds only the `trace` ability). Built by:  WT_VM=~/wingtip-vm/vm-trace eval/wp5/trace_image.sh
+# Runs (fresh stack per replay, tracelogger -n 0 -F 1 -F 2 -F 3 -F 4 -F 6 -F 7 -F 8 = user events only):
+#   WT_VM=~/wingtip-vm/vm-trace WT_PORT=2287 eval/wp5/latency_run.sh 10 results/wp5/latency/10x data/raw/replay/ra-*.avr data/raw/replay/dca-*.avr
+#   WT_VM=~/wingtip-vm/vm-trace WT_PORT=2287 eval/wp5/latency_run.sh 1 results/wp5/latency/1x ra-023855 dca-190114 dca-190008 ra-001839
+#   python3 eval/wp5/latency.py --label ... --out results/wp5/latency_1x.json  results/wp5/latency/1x/*.kev
+#   python3 eval/wp5/latency.py --label ... --out results/wp5/latency_10x.json results/wp5/latency/10x/*.kev
+# (10x = wt_play -x 10: every replay's frames written into /dev/rf1090 ten times faster than recorded.)
+
+                                          1x (2,641 frames, 4 replays)      10x flood (24,444 frames, 35 replays)
+                                          p50      p99      max             p50      p99      max
+frame into /dev/rf1090 -> decoded         0.014    0.121    5.467 ms        0.015    0.077   13.697 ms
+frame into /dev/rf1090 -> in the tracker  0.025    0.137    5.476 ms        0.025    0.088   13.714 ms
+frame into /dev/rf1090 -> alert decision  47.0     97.0     97.1 ms         50.0     99.7    101.7 ms
+  (includes waiting for the next 100 ms alert tick: uniform 0-100 ms by design, so p50 ~50 ms)
+TA: frame into /dev/rf1090 -> annunciator 34.0     45.3     45.3 ms (n=3)   33.1     92.2     92.2 ms (n=43)
+  (TAs raised by the first alert tick after their frame; the other 2 TAs at 1x were raised by a later
+   tick projecting the tracks between frames, where no single frame is the cause)
+TA: alert tick start -> annunciator       0.123    0.165    0.165 ms (n=5)  0.132    0.205    0.205 ms (n=43)
+
+The panel polls the alerter every 100 ms (docs/panel.md), so a decided TA is on the glass within one panel
+period plus its draw (WP4: 2.8-3.3 ms mean); the panel has no trace marker, so that leg is by design, not
+measured here.
+Alerter deadline accounting in the same runs (from the alert logs' 10 s windows): 1x 119 windows, worst
+tick lateness 10.6 ms, worst decision 10.6 ms after the tick was due, 0 misses of the 50 ms deadline;
+10x 105 windows, worst 10.1 ms, 0 misses. rf1090 overruns 0 in all 35 flood runs.
+The ~5-14 ms maxima are single outliers on a KVM guest (vCPU scheduling on the host); p99 stays under 0.14 ms
+for the decode/track legs.

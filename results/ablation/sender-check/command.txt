@@ -1,0 +1,6 @@
+# 2026-12-11T19:47:36Z git bb8b9e7 eval/ablate/ablate.sh sender-check results/ablation/sender-check (WT_VM=~/wingtip-vm/vm17 WT_PORT=2289)
+# diff shipped -> ablated:
+#   46c46
+#   <     <SLM:args>-s -A wt_alert_t -o 2306 -g 2311 -m 0660</SLM:args>
+#   ---
+#   >     <SLM:args>-s -o 2306 -g 2311 -m 0660</SLM:args>

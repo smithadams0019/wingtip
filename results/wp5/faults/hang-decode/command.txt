@@ -1,0 +1,3 @@
+# 2026-12-11T15:49:23Z git 2f72586
+# eval/wp5/mid_encounter.sh data/raw/replay/dca-190114-a53774-a46ef4.avr hang-decode 195 results/wp5/faults/hang-decode
+# WT_VM=~/wingtip-vm/vm WT_PORT=2285; action at source 195 s = 187.27 s after the first frame (7.730 s)

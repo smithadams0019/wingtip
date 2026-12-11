@@ -1,0 +1,3 @@
+annunciator: serving /dev/annunciator (speaker off)
+TONE TA a46ef4 src=205.590 seq=278 n_ta=1 event
+TONE TA a46ef4 src=225.490 seq=297 n_ta=1 event

@@ -1,0 +1,6 @@
+data/raw/
+*.bin.gz
+*.csv.gz
+build/
+__pycache__/
+*.kev

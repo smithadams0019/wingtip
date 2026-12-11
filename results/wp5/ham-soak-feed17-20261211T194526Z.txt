@@ -1,0 +1,13 @@
+# HAM soak: fresh stack, 120 s, count HAM kills of healthy processes
+# date: 2026-12-11T19:45:26Z  git: 01ac8d2  cmd: eval/wp5/ham_soak.sh 120
+# guest: QNX wingtip 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64 policy id:a5fc8495 (immutable) 
+pids at start: alert=4976671 annunciator=4976669 decode=4976672 panel=4976673 rf1090=4976670 track=4976668 
+HAM entities: alert decode panel 
+pids after 120 s: alert=4976671 annunciator=4976669 decode=4976672 panel=4976673 rf1090=4976670 track=4976668 
+slm.out SIGKILL terminations: 0
+--- ham.log
+alert deadline lines:
+# alert ticks=1100 late_max_us=540 decide_max_us=560 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=0 n_ta=0 targets=0 src=-1.000
+# alert ticks=1200 late_max_us=466 decide_max_us=493 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=0 n_ta=0 targets=0 src=-1.000
+RESULT: PASS (no kills, same pids)
+wt: stack stopped

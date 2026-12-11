@@ -1,0 +1,105 @@
+{"t": 1797000400.744, "src": "serial", "line": ""}
+{"t": 1797000400.744, "src": "serial", "line": "non UEFI or UEFI+CSM boot"}
+{"t": 1797000400.744, "src": "serial", "line": "ACPI table not found (0x4746434d)"}
+{"t": 1797000400.744, "src": "serial", "line": "overriding mask for controller 2, vector_base 0"}
+{"t": 1797000400.744, "src": "serial", "line": "---> Loading security policy"}
+{"t": 1797000400.744, "src": "serial", "line": "slog2_api: cannot connect to slogger2 server...errno=No such file or directory"}
+{"t": 1797000400.744, "src": "serial", "line": "qh: context: default:all=prefix/loc/~tid,~slog=notice,slog2=info,stderr=warning,~stdout=notice-notice"}
+{"t": 1797000400.744, "src": "serial", "line": "qh: context: qh:slog2=info,stderr=warning"}
+{"t": 1797000400.744, "src": "serial", "line": "qh: context: slm:slog2=info,stderr=warning"}
+{"t": 1797000400.744, "src": "serial", "line": "qh: slogger2 does not appear to be running.  Registration will be attempted when it is running."}
+{"t": 1797000400.744, "src": "serial", "line": "qh: Waiting for /dev/slog2"}
+{"t": 1797000400.744, "src": "serial", "line": "qh: slog2 config: 'high:pages=4,min_sev=warning,low:pages=8,default:pages=1' (defaults)"}
+{"t": 1797000400.744, "src": "serial", "line": "slm: [COMMAND] startup 'all'"}
+{"t": 1797000400.744, "src": "serial", "line": "slm: Component 'slog2': Mark active"}
+{"t": 1797000400.744, "src": "serial", "line": "slm: Set state of component 'slog2' to 'starting'"}
+{"t": 1797000400.744, "src": "serial", "line": "slm: Component 'pci-server': Mark active"}
+{"t": 1797000400.744, "src": "serial", "line": "slm: Component 'pci-server-patchup': Mark active"}
+{"t": 1797000400.744, "src": "serial", "line": "slm: Component 'devb': Mark active"}
+{"t": 1797000400.744, "src": "serial", "line": "slm: Component 'root-fs': Mark active"}
+{"t": 1797000400.744, "src": "serial", "line": "slm: Component 'random': Mark active"}
+{"t": 1797000400.744, "src": "serial", "line": "slm: Component 'fsevmgr': Mark active"}
+{"t": 1797000400.744, "src": "serial", "line": "slm: Component 'devc': Mark active"}
+{"t": 1797000400.744, "src": "serial", "line": "slm: Component 'pipe': Mark active"}
+{"t": 1797000400.744, "src": "serial", "line": "slm: Component 'dumper': Mark active"}
+{"t": 1797000400.744, "src": "serial", "line": "slm: Component 'devc-pty': Mark active"}
+{"t": 1797000400.744, "src": "serial", "line": "slm: Component 'io-sock': Mark active"}
+{"t": 1797000400.744, "src": "serial", "line": "slm: Component 'network-init': Mark active"}
+{"t": 1797000400.744, "src": "serial", "line": "slm: Component 'ssh': Mark active"}
+{"t": 1797000400.744, "src": "serial", "line": "slm: Component 'qconn': Mark active"}
+{"t": 1797000400.744, "src": "serial", "line": "slm: Component 'console': Mark active"}
+{"t": 1797000400.744, "src": "serial", "line": "slm: Component 'mqueue': Mark active"}
+{"t": 1797000400.744, "src": "serial", "line": "slm: Component 'post_start': Mark active"}
+{"t": 1797000400.744, "src": "serial", "line": "slm: Component 'iousb': Mark active"}
+{"t": 1797000400.744, "src": "serial", "line": "slm: Component 'wt-screen': Mark active"}
+{"t": 1797000400.744, "src": "serial", "line": "slm: Component 'wt-screen-lock': Mark active"}
+{"t": 1797000400.744, "src": "serial", "line": "slm: [START] Component 'slog2'"}
+{"t": 1797000400.744, "src": "serial", "line": "slm: Component 'slog2': Spawned process with pid 24579"}
+{"t": 1797000400.744, "src": "serial", "line": "slm: Set state of component 'slog2' to 'waiting'"}
+{"t": 1797000400.744, "src": "serial", "line": "Path=0 - Intel 82371SB"}
+{"t": 1797000400.744, "src": "serial", "line": " target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+"}
+{"t": 1797000400.744, "src": "serial", "line": "Path=1 - Intel 82371SB"}
+{"t": 1797000400.744, "src": "serial", "line": " target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+"}
+{"t": 1797000400.744, "src": "serial", "line": "---> Mounting file systems"}
+{"t": 1797000400.744, "src": "serial", "line": "Startup complete"}
+{"t": 1797000400.744, "src": "serial", "line": "QNX localhost 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64"}
+{"t": 1797000400.744, "src": "serial", "line": "\u0011NOTE: Switch to user#  setup '36:36' was requested.  To trigger this switch, write 'drop_privileges' to /dev/screen/command"}
+{"t": 1797000400.744, "src": "serial", "line": "[drm_drop_privileges()] Successfully switched to runtime security policy"}
+{"t": 1797000400.745, "src": "serial", "line": ""}
+{"t": 1797000400.745, "src": "serial", "line": "[drm_drop_privileges()] Successfully switched to user setup '36:36'"}
+{"t": 1797000400.745, "src": "serial", "line": ""}
+{"t": 1797000400.745, "src": "serial", "line": "To exit QEMU, type <ctrl>a x"}
+{"t": 1797000400.745, "src": "serial", "line": ""}
+{"t": 1797000400.745, "src": "serial", "line": "\u001b[?7hProcess count:24"}
+{"t": 1797000402.753, "src": "serial", "line": ""}
+{"t": 1797000402.753, "src": "serial", "line": "non UEFI or UEFI+CSM boot"}
+{"t": 1797000402.754, "src": "serial", "line": "ACPI table not found (0x4746434d)"}
+{"t": 1797000402.776, "src": "serial", "line": "overriding mask for controller 2, vector_base 0"}
+{"t": 1797000402.865, "src": "serial", "line": "---> Loading security policy"}
+{"t": 1797000402.869, "src": "serial", "line": "slog2_api: cannot connect to slogger2 server...errno=No such file or directory"}
+{"t": 1797000402.87, "src": "serial", "line": "qh: context: default:all=prefix/loc/~tid,~slog=notice,slog2=info,stderr=warning,~stdout=notice-notice"}
+{"t": 1797000402.87, "src": "serial", "line": "qh: context: qh:slog2=info,stderr=warning"}
+{"t": 1797000402.871, "src": "serial", "line": "qh: context: slm:slog2=info,stderr=warning"}
+{"t": 1797000402.872, "src": "serial", "line": "qh: slogger2 does not appear to be running.  Registration will be attempted when it is running."}
+{"t": 1797000402.873, "src": "serial", "line": "qh: Waiting for /dev/slog2"}
+{"t": 1797000402.874, "src": "serial", "line": "qh: slog2 config: 'high:pages=4,min_sev=warning,low:pages=8,default:pages=1' (defaults)"}
+{"t": 1797000402.874, "src": "serial", "line": "slm: [COMMAND] startup 'all'"}
+{"t": 1797000402.875, "src": "serial", "line": "slm: Component 'slog2': Mark active"}
+{"t": 1797000402.876, "src": "serial", "line": "slm: Set state of component 'slog2' to 'starting'"}
+{"t": 1797000402.876, "src": "serial", "line": "slm: Component 'pci-server': Mark active"}
+{"t": 1797000402.877, "src": "serial", "line": "slm: Component 'pci-server-patchup': Mark active"}
+{"t": 1797000402.877, "src": "serial", "line": "slm: Component 'devb': Mark active"}
+{"t": 1797000402.878, "src": "serial", "line": "slm: Component 'root-fs': Mark active"}
+{"t": 1797000402.878, "src": "serial", "line": "slm: Component 'random': Mark active"}
+{"t": 1797000402.879, "src": "serial", "line": "slm: Component 'fsevmgr': Mark active"}
+{"t": 1797000402.879, "src": "serial", "line": "slm: Component 'devc': Mark active"}
+{"t": 1797000402.88, "src": "serial", "line": "slm: Component 'pipe': Mark active"}
+{"t": 1797000402.88, "src": "serial", "line": "slm: Component 'dumper': Mark active"}
+{"t": 1797000402.881, "src": "serial", "line": "slm: Component 'devc-pty': Mark active"}
+{"t": 1797000402.883, "src": "serial", "line": "slm: Component 'io-sock': Mark active"}
+{"t": 1797000402.883, "src": "serial", "line": "slm: Component 'network-init': Mark active"}
+{"t": 1797000402.884, "src": "serial", "line": "slm: Component 'ssh': Mark active"}
+{"t": 1797000402.884, "src": "serial", "line": "slm: Component 'qconn': Mark active"}
+{"t": 1797000402.885, "src": "serial", "line": "slm: Component 'console': Mark active"}
+{"t": 1797000402.885, "src": "serial", "line": "slm: Component 'mqueue': Mark active"}
+{"t": 1797000402.886, "src": "serial", "line": "slm: Component 'post_start': Mark active"}
+{"t": 1797000402.886, "src": "serial", "line": "slm: Component 'iousb': Mark active"}
+{"t": 1797000402.887, "src": "serial", "line": "slm: Component 'wt-screen': Mark active"}
+{"t": 1797000402.887, "src": "serial", "line": "slm: Component 'wt-screen-lock': Mark active"}
+{"t": 1797000402.888, "src": "serial", "line": "slm: [START] Component 'slog2'"}
+{"t": 1797000402.889, "src": "serial", "line": "slm: Component 'slog2': Spawned process with pid 24579"}
+{"t": 1797000403.537, "src": "serial", "line": "Path=0 - Intel 82371SB"}
+{"t": 1797000403.538, "src": "serial", "line": " target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+"}
+{"t": 1797000403.538, "src": "serial", "line": "Path=1 - Intel 82371SB"}
+{"t": 1797000403.539, "src": "serial", "line": " target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+"}
+{"t": 1797000403.597, "src": "serial", "line": "---> Mounting file systems"}
+{"t": 1797000403.609, "src": "serial", "line": "Startup complete"}
+{"t": 1797000403.613, "src": "serial", "line": "QNX localhost 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64"}
+{"t": 1797000403.809, "src": "serial", "line": "\u0011# NOTE: Switch to user setup '36:36' was requested.  To trigger this switch, write 'drop_privileges' to /dev/screen/command"}
+{"t": 1797000404.305, "src": "serial", "line": "[drm_drop_privileges()] Successfully switched to runtime security policy"}
+{"t": 1797000404.305, "src": "serial", "line": ""}
+{"t": 1797000404.306, "src": "serial", "line": "[drm_drop_privileges()] Successfully switched to user setup '36:36'"}
+{"t": 1797000404.933, "src": "serial", "line": ""}
+{"t": 1797000404.934, "src": "serial", "line": "To exit QEMU, type <ctrl>a x"}
+{"t": 1797000404.934, "src": "serial", "line": ""}
+{"t": 1797000404.938, "src": "serial", "line": "\u001b[?7hProcess count:24"}

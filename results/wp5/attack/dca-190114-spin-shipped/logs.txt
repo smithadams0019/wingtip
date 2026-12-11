@@ -1,0 +1,59 @@
+--- wt_play
+# wt_play written=436 bad_lines=0 write_err=0 span_s=290.890 wall_s=300.326 speed=1.00
+--- rf1090 / annunciator
+/dev/rf1090 frames_in=436 bad_lines=0 long_lines=0 overruns=0 readers=2 blocked=1
+/dev/annunciator level=0 icao=000000 chimes=1 speaker=1 commands=10 refused=0
+NONE 000000 src=298.620 n_ta=0 chimes=1 speaker=yes
+--- slm.out
+slm: Component 'panel' (pid 52047905) terminated by uncaught signal 9
+--- ham.log
+--- decode.log
+decode: SCHED_SPORADIC prio 18 (low 8), budget 20 ms every 100 ms
+decode: watched by HAM as decode (1 s heartbeat, SIGKILL after 3 missed)
+# decode frames=5 decoded=5 crc_bad=0 not_es=0 sends=3 send_fail=0
+# decode frames=6 decoded=6 crc_bad=0 not_es=0 sends=4 send_fail=0
+# decode frames=7 decoded=7 crc_bad=0 not_es=0 sends=5 send_fail=0
+# decode frames=47 decoded=47 crc_bad=0 not_es=0 sends=7 send_fail=0
+# decode frames=48 decoded=48 crc_bad=0 not_es=0 sends=8 send_fail=0
+# decode frames=49 decoded=49 crc_bad=0 not_es=0 sends=9 send_fail=0
+# decode frames=89 decoded=89 crc_bad=0 not_es=0 sends=11 send_fail=0
+# decode frames=91 decoded=91 crc_bad=0 not_es=0 sends=12 send_fail=0
+# decode frames=92 decoded=92 crc_bad=0 not_es=0 sends=13 send_fail=0
+# decode frames=126 decoded=126 crc_bad=0 not_es=0 sends=15 send_fail=0
+# decode frames=135 decoded=135 crc_bad=0 not_es=0 sends=16 send_fail=0
+# decode frames=137 decoded=137 crc_bad=0 not_es=0 sends=17 send_fail=0
+# decode frames=173 decoded=173 crc_bad=0 not_es=0 sends=19 send_fail=0
+# decode frames=175 decoded=175 crc_bad=0 not_es=0 sends=20 send_fail=0
+# decode frames=176 decoded=176 crc_bad=0 not_es=0 sends=21 send_fail=0
+# decode frames=214 decoded=214 crc_bad=0 not_es=0 sends=23 send_fail=0
+# decode frames=215 decoded=215 crc_bad=0 not_es=0 sends=24 send_fail=0
+# decode frames=216 decoded=216 crc_bad=0 not_es=0 sends=25 send_fail=0
+# decode frames=254 decoded=254 crc_bad=0 not_es=0 sends=27 send_fail=0
+# decode frames=255 decoded=255 crc_bad=0 not_es=0 sends=28 send_fail=0
+# decode frames=256 decoded=256 crc_bad=0 not_es=0 sends=29 send_fail=0
+# decode frames=290 decoded=290 crc_bad=0 not_es=0 sends=31 send_fail=0
+# decode frames=291 decoded=291 crc_bad=0 not_es=0 sends=32 send_fail=0
+# decode frames=292 decoded=292 crc_bad=0 not_es=0 sends=33 send_fail=0
+# decode frames=328 decoded=328 crc_bad=0 not_es=0 sends=35 send_fail=0
+# decode frames=357 decoded=357 crc_bad=0 not_es=0 sends=36 send_fail=0
+# decode frames=358 decoded=358 crc_bad=0 not_es=0 sends=37 send_fail=0
+# decode frames=375 decoded=375 crc_bad=0 not_es=0 sends=39 send_fail=0
+# decode frames=376 decoded=376 crc_bad=0 not_es=0 sends=40 send_fail=0
+# decode frames=377 decoded=377 crc_bad=0 not_es=0 sends=41 send_fail=0
+--- panel.log
+panel: window 1280x800 RGBX8888, 2 buffers
+panel: watched by HAM as panel (1 s heartbeat, SIGKILL after 3 missed)
+panel: drawing every 100 ms at FIFO 17, screenshots to /data/wingtip/log/panel
+panel: connected to wingtip/alert
+panel: alerter link up
+panel: window 1280x800 RGBX8888, 2 buffers
+panel: watched by HAM as panel (1 s heartbeat, SIGKILL after 3 missed)
+panel: drawing every 100 ms at FIFO 17, screenshots to /data/wingtip/log/panel
+panel: connected to wingtip/alert
+panel: alerter link up
+panel: frames=101 draw_mean=7.3ms draw_max=14.7ms post_max=21.6ms
+panel: frames=201 draw_mean=6.8ms draw_max=14.7ms post_max=21.6ms
+--- annunciator.log
+annunciator: serving /dev/annunciator (speaker requested)
+annunciator: peer check wt_alert_t: want type 37, message says 37, client info says 4294967295 -> allowed
+TONE TA a46ef4 src=216.780 seq=289 n_ta=1 speaker

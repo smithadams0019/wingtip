@@ -1,0 +1,40 @@
+# alert mode combined ownship a53774 elev_ft 15 period_ms 100 deadline_ms 50 prio 30
+# alert ticks=100 late_max_us=861 decide_max_us=877 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=0 n_ta=0 targets=0 src=7.730
+# alert ticks=200 late_max_us=782 decide_max_us=815 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=0 n_ta=0 targets=0 src=7.730
+# alert ticks=300 late_max_us=777 decide_max_us=817 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=0 n_ta=0 targets=0 src=7.730
+# alert ticks=400 late_max_us=782 decide_max_us=817 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=4 n_ta=0 targets=0 src=37.990
+# alert ticks=500 late_max_us=770 decide_max_us=813 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=4 n_ta=0 targets=0 src=37.990
+# alert ticks=600 late_max_us=771 decide_max_us=805 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=4 n_ta=0 targets=0 src=37.990
+# alert ticks=700 late_max_us=786 decide_max_us=827 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=4 n_ta=0 targets=0 src=67.390
+# alert ticks=800 late_max_us=812 decide_max_us=836 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=4 n_ta=0 targets=0 src=67.390
+# alert ticks=900 late_max_us=762 decide_max_us=794 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=4 n_ta=0 targets=0 src=67.390
+# alert ticks=1000 late_max_us=778 decide_max_us=807 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=4 n_ta=0 targets=0 src=95.490
+# alert ticks=1100 late_max_us=759 decide_max_us=789 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=4 n_ta=0 targets=0 src=95.490
+# alert ticks=1200 late_max_us=750 decide_max_us=780 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=4 n_ta=0 targets=0 src=95.490
+# alert ticks=1300 late_max_us=759 decide_max_us=792 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=3 n_ta=0 targets=0 src=127.350
+# alert ticks=1400 late_max_us=764 decide_max_us=783 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=3 n_ta=0 targets=0 src=127.350
+# alert ticks=1500 late_max_us=781 decide_max_us=809 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=3 n_ta=0 targets=0 src=127.350
+# alert ticks=1600 late_max_us=776 decide_max_us=810 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=3 n_ta=0 targets=0 src=155.770
+# alert ticks=1700 late_max_us=787 decide_max_us=807 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=3 n_ta=0 targets=0 src=155.770
+# alert ticks=1800 late_max_us=789 decide_max_us=808 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=3 n_ta=0 targets=0 src=155.770
+# alert ticks=1900 late_max_us=759 decide_max_us=789 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=3 n_ta=0 targets=0 src=187.900
+# alert ticks=2000 late_max_us=791 decide_max_us=814 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=3 n_ta=0 targets=0 src=187.900
+# alert ticks=2100 late_max_us=785 decide_max_us=805 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=3 n_ta=0 targets=0 src=187.900
+TA 216.780 a53774 a46ef4 1.288 -680 20.3 sl=3 seq=289 t_entry=-1.0 by=tcas
+# alert ticks=2200 late_max_us=773 decide_max_us=825 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=2 n_ta=1 targets=0 src=216.780
+CLR 216.780 a53774 a46ef4
+# alert ticks=2300 late_max_us=1276 decide_max_us=1302 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=2 n_ta=0 targets=0 src=216.780
+# alert ticks=2400 late_max_us=762 decide_max_us=796 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=2 n_ta=0 targets=0 src=216.780
+TA 220.980 a53774 a46ef4 1.024 -626 16.3 sl=2 seq=292 t_entry=-1.0 by=tcas
+CLR 245.600 a53774 a46ef4
+# alert ticks=2500 late_max_us=750 decide_max_us=860 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=2 n_ta=0 targets=0 src=245.600
+# alert ticks=2600 late_max_us=831 decide_max_us=873 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=2 n_ta=0 targets=0 src=245.600
+# alert ticks=2700 late_max_us=766 decide_max_us=789 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=2 n_ta=0 targets=0 src=245.600
+# alert ticks=2800 late_max_us=736 decide_max_us=778 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=2 n_ta=0 targets=0 src=276.460
+# alert ticks=2900 late_max_us=733 decide_max_us=769 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=2 n_ta=0 targets=0 src=276.460
+# alert ticks=3000 late_max_us=796 decide_max_us=821 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=2 n_ta=0 targets=0 src=276.460
+# alert ticks=3100 late_max_us=742 decide_max_us=785 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=2 n_ta=0 targets=2 src=298.620
+# alert ticks=3200 late_max_us=749 decide_max_us=839 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=2 n_ta=0 targets=2 src=298.620
+# alert ticks=3300 late_max_us=719 decide_max_us=761 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=2 n_ta=0 targets=2 src=298.620
+# alert ticks=3400 late_max_us=1837 decide_max_us=1868 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=2 n_ta=0 targets=2 src=298.620
+# alert ticks=3500 late_max_us=2142 decide_max_us=2176 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=2 n_ta=0 targets=2 src=298.620

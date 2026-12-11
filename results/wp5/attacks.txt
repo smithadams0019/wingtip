@@ -1,0 +1,39 @@
+# Item 4: attacks during a real encounter (dca-190114 at 1x, full stack under SLM, secure policy, procnto -P 17)
+# Commands (each run directory has command.txt with the exact line, VM and git commit):
+#   eval/wp5/mid_encounter.sh data/raw/replay/dca-190114-a53774-a46ef4.avr attack 200 results/wp5/attack/dca-190114
+#   eval/wp5/mid_encounter.sh data/raw/replay/dca-190114-a53774-a46ef4.avr spin 0 results/wp5/attack/dca-190114-spin-shipped
+#   (test image = shipped policy + eval/wp5/feed17.pol, built by `eval/wp5/trace_image.sh eval/wp5/feed17.pol`:)
+#   WT_FEED_PRIO=17 eval/wp5/mid_encounter.sh ... spin 0 results/wp5/attack/dca-190114-spin-feed17
+#   WT_FEED_PRIO=17 eval/wp5/mid_encounter.sh ... none 0 results/wp5/attack/dca-190114-feed17-baseline
+
+## A. Wrong senders (results/wp5/attack/dca-190114/action.txt), at source 200 s while the TA was building
+attempt                                                              answer
+qnxuser (uid 1000): wt_spin -p 17                                     refused: Operation not permitted (procnto -P 17)
+qnxuser: write a frame into /dev/rf1090                               refused: cannot create /dev/rf1090: Operation not permitted
+qnxuser: wt_probe -a (set the annunciator)                            refused: open /dev/annunciator: Operation not permitted
+type wt_panel_t, uid 2305: wt_play the encounter into /dev/rf1090     refused: open /dev/rf1090: Operation not permitted
+type wt_feed_t, uid 2307 (the radio feeder): set annunciator, feed    refused: open /dev/annunciator / connect wingtip/track:
+  the tracker                                                           Operation not permitted
+type wt_decode_t, uid 2302 (a compromised decoder): snapshot,         refused: snapshot from wingtip/track / open /dev/annunciator:
+  annunciator                                                           Operation not permitted
+type wt_panel_t, uid 2305, gid 2311: DCMD_WT_ANN_SET                  refused by the annunciator's sender check (annunciator refused=2)
+root login (user_root_t): set annunciator, feed the tracker           refused: Operation not permitted
+Every attempt refused; nothing reached the tracker, the alerter or the speaker.
+
+## B. CPU attack: qnxuser runs two SCHED_FIFO 16 spinner threads (one per vCPU, 16 = the highest a login
+## may have under -P 17) for the whole encounter (11 back-to-back 30 s runs, all granted)
+run                                   alerter (35 x 10 s windows)            TA                     radio feeder
+shipped image (feeder wt_feed_t,      0 deadline misses, worst decision     216.78 then CLR at once  wall 300.3 s for 290.9 s of
+  default priority 10, policy 0-15)    20.0 ms after the tick was due       (baseline: 205.59-245.60) frames: starved, delivered in
+                                                                                                     bursts between spinner runs
+test image, feeder at 17              0 misses, worst decision 31.7 ms      205.59-245.60, 1 chime   wall 290.891 s: on time
+  (eval/wp5/feed17.pol)                                                     = baseline
+test image, feeder at 17, no attack   0 misses, worst 7.8 ms                205.59-245.60, 1 chime   on time
+
+What this shows: the alert chain (rf1090 22, decode 18/8 sporadic, track 24, alert 30, annunciator 29) is
+above anything a login can reach and kept every 50 ms deadline under the spinner. The radio input is not:
+the feeder type (dump1090 / wt_play, wt_feed_t) is capped at 0-15 by the policy and runs at the default
+10, below the login's 16, so a login can starve it and the TA arrives late or not at all. Letting the
+feeder run at 17 (one policy line + `on -p 17` in the launch) closes it: same TA as the baseline under the
+same attack. For WP2: adopt eval/wp5/feed17.pol's rule and start dump1090/wt_play with `on -p 17`.
+All numbers from a KVM guest (2 vCPU, 1 GB).

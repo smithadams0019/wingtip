@@ -1,0 +1,74 @@
+--- wt_play
+# wt_play written=436 bad_lines=0 write_err=0 span_s=290.890 wall_s=290.891 speed=1.00
+--- rf1090 / annunciator
+/dev/rf1090 frames_in=436 bad_lines=0 long_lines=0 overruns=0 readers=2 blocked=0
+/dev/annunciator level=0 icao=000000 chimes=0 speaker=1 commands=7 refused=0
+NONE 000000 src=191.650 n_ta=0 chimes=0 speaker=yes
+--- slm.out
+--- ham.log
+cat: /data/wingtip/log/ham.log: No such file or directory
+--- decode.log
+decode: SCHED_SPORADIC prio 18 (low 8), budget 20 ms every 100 ms
+decode: no /proc/ham: not watched by HAM
+# decode frames=16 decoded=16 crc_bad=0 not_es=0 sends=12 send_fail=0
+# decode frames=32 decoded=32 crc_bad=0 not_es=0 sends=24 send_fail=0
+# decode frames=43 decoded=43 crc_bad=0 not_es=0 sends=34 send_fail=0
+# decode frames=58 decoded=58 crc_bad=0 not_es=0 sends=46 send_fail=0
+# decode frames=78 decoded=78 crc_bad=0 not_es=0 sends=63 send_fail=0
+# decode frames=86 decoded=86 crc_bad=0 not_es=0 sends=68 send_fail=0
+# decode frames=97 decoded=97 crc_bad=0 not_es=0 sends=76 send_fail=0
+# decode frames=107 decoded=107 crc_bad=0 not_es=0 sends=84 send_fail=0
+# decode frames=126 decoded=126 crc_bad=0 not_es=0 sends=100 send_fail=0
+# decode frames=137 decoded=137 crc_bad=0 not_es=0 sends=107 send_fail=0
+# decode frames=156 decoded=156 crc_bad=0 not_es=0 sends=125 send_fail=0
+# decode frames=170 decoded=170 crc_bad=0 not_es=0 sends=136 send_fail=0
+# decode frames=181 decoded=181 crc_bad=0 not_es=0 sends=144 send_fail=0
+# decode frames=195 decoded=195 crc_bad=0 not_es=0 sends=156 send_fail=0
+# decode frames=214 decoded=214 crc_bad=0 not_es=0 sends=169 send_fail=0
+# decode frames=225 decoded=225 crc_bad=0 not_es=0 sends=178 send_fail=0
+# decode frames=243 decoded=243 crc_bad=0 not_es=0 sends=192 send_fail=0
+# decode frames=250 decoded=250 crc_bad=0 not_es=0 sends=198 send_fail=0
+--- panel.log
+panel: drawing every 100 ms at FIFO 17, screenshots to /data/wingtip/log/panel
+panel: connected to wingtip/alert
+panel: alerter link up
+panel: frames=101 draw_mean=2.5ms draw_max=5.3ms post_max=28.9ms
+panel: frames=201 draw_mean=2.4ms draw_max=5.3ms post_max=28.9ms
+panel: frames=301 draw_mean=2.4ms draw_max=5.3ms post_max=28.9ms
+panel: frames=401 draw_mean=2.3ms draw_max=5.3ms post_max=28.9ms
+panel: frames=501 draw_mean=2.3ms draw_max=5.3ms post_max=28.9ms
+panel: frames=601 draw_mean=2.3ms draw_max=5.3ms post_max=28.9ms
+panel: frames=701 draw_mean=2.3ms draw_max=5.3ms post_max=28.9ms
+panel: frames=801 draw_mean=2.3ms draw_max=5.3ms post_max=28.9ms
+panel: frames=901 draw_mean=2.3ms draw_max=5.3ms post_max=28.9ms
+panel: frames=1001 draw_mean=2.3ms draw_max=5.3ms post_max=28.9ms
+panel: frames=1101 draw_mean=2.3ms draw_max=5.3ms post_max=28.9ms
+panel: frames=1201 draw_mean=2.3ms draw_max=5.3ms post_max=28.9ms
+panel: frames=1301 draw_mean=2.3ms draw_max=5.3ms post_max=28.9ms
+panel: frames=1401 draw_mean=2.3ms draw_max=5.3ms post_max=28.9ms
+panel: frames=1501 draw_mean=2.3ms draw_max=5.3ms post_max=28.9ms
+panel: frames=1601 draw_mean=2.3ms draw_max=5.3ms post_max=28.9ms
+panel: on glass src=170.470 tick=1657 level=1 targets=1 (fetch+draw 2.4 ms, post 1.1 ms)
+panel: on glass src=172.760 tick=1679 level=0 targets=0 (fetch+draw 2.4 ms, post 2.2 ms)
+panel: on glass src=174.020 tick=1680 level=1 targets=1 (fetch+draw 2.1 ms, post 1.3 ms)
+panel: frames=1701 draw_mean=2.3ms draw_max=5.3ms post_max=28.9ms
+panel: on glass src=180.080 tick=1760 level=0 targets=0 (fetch+draw 1.9 ms, post 1.0 ms)
+panel: frames=1801 draw_mean=2.3ms draw_max=5.3ms post_max=28.9ms
+panel: on glass src=190.730 tick=1847 level=1 targets=1 (fetch+draw 2.5 ms, post 2.3 ms)
+panel: frames=1901 draw_mean=2.3ms draw_max=5.3ms post_max=28.9ms
+panel: on glass src=191.650 tick=1927 level=0 targets=0 (fetch+draw 2.2 ms, post 2.4 ms)
+panel: frames=2001 draw_mean=2.3ms draw_max=5.3ms post_max=28.9ms
+panel: frames=2101 draw_mean=2.3ms draw_max=5.3ms post_max=28.9ms
+panel: frames=2201 draw_mean=2.3ms draw_max=5.3ms post_max=28.9ms
+panel: frames=2301 draw_mean=2.3ms draw_max=5.3ms post_max=28.9ms
+panel: frames=2401 draw_mean=2.3ms draw_max=5.3ms post_max=28.9ms
+panel: frames=2501 draw_mean=2.3ms draw_max=5.3ms post_max=28.9ms
+panel: frames=2601 draw_mean=2.3ms draw_max=5.3ms post_max=28.9ms
+panel: frames=2701 draw_mean=2.3ms draw_max=5.3ms post_max=28.9ms
+panel: frames=2801 draw_mean=2.3ms draw_max=5.3ms post_max=28.9ms
+panel: frames=2901 draw_mean=2.3ms draw_max=5.3ms post_max=28.9ms
+panel: frames=3001 draw_mean=2.3ms draw_max=5.3ms post_max=28.9ms
+panel: frames=3101 draw_mean=2.3ms draw_max=5.3ms post_max=28.9ms
+--- annunciator.log
+annunciator: serving /dev/annunciator (speaker requested)
+annunciator: peer check wt_alert_t: want type 37, message says 37, client info says 4294967295 -> allowed

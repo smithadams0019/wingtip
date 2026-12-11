@@ -1,0 +1,87 @@
+--- wt_play
+# wt_play written=436 bad_lines=0 write_err=0 span_s=290.890 wall_s=290.896 speed=1.00
+--- rf1090 / annunciator
+/dev/rf1090 frames_in=436 bad_lines=0 long_lines=0 overruns=0 readers=2 blocked=1
+/dev/annunciator level=0 icao=000000 chimes=1 speaker=1 commands=15 refused=0
+NONE 000000 src=298.620 n_ta=0 chimes=1 speaker=yes
+--- slm.out
+slm: Component 'decode' (pid 35598368) terminated by uncaught signal 9
+--- ham.log
+--- decode.log
+decode: SCHED_SPORADIC prio 18 (low 8), budget 20 ms every 100 ms
+decode: watched by HAM as decode (1 s heartbeat, SIGKILL after 3 missed)
+# decode frames=16 decoded=16 crc_bad=0 not_es=0 sends=11 send_fail=0
+# decode frames=32 decoded=32 crc_bad=0 not_es=0 sends=23 send_fail=0
+# decode frames=43 decoded=43 crc_bad=0 not_es=0 sends=31 send_fail=0
+# decode frames=58 decoded=58 crc_bad=0 not_es=0 sends=42 send_fail=0
+# decode frames=78 decoded=78 crc_bad=0 not_es=0 sends=59 send_fail=0
+# decode frames=86 decoded=86 crc_bad=0 not_es=0 sends=64 send_fail=0
+# decode frames=97 decoded=97 crc_bad=0 not_es=0 sends=73 send_fail=0
+# decode frames=107 decoded=107 crc_bad=0 not_es=0 sends=80 send_fail=0
+# decode frames=126 decoded=126 crc_bad=0 not_es=0 sends=95 send_fail=0
+# decode frames=137 decoded=137 crc_bad=0 not_es=0 sends=103 send_fail=0
+# decode frames=159 decoded=159 crc_bad=0 not_es=0 sends=118 send_fail=0
+# decode frames=170 decoded=170 crc_bad=0 not_es=0 sends=127 send_fail=0
+# decode frames=181 decoded=181 crc_bad=0 not_es=0 sends=135 send_fail=0
+# decode frames=195 decoded=195 crc_bad=0 not_es=0 sends=148 send_fail=0
+# decode frames=214 decoded=214 crc_bad=0 not_es=0 sends=163 send_fail=0
+# decode frames=225 decoded=225 crc_bad=0 not_es=0 sends=173 send_fail=0
+# decode frames=243 decoded=243 crc_bad=0 not_es=0 sends=187 send_fail=0
+# decode frames=250 decoded=250 crc_bad=0 not_es=0 sends=193 send_fail=0
+decode: SCHED_SPORADIC prio 18 (low 8), budget 20 ms every 100 ms
+decode: watched by HAM as decode (1 s heartbeat, SIGKILL after 3 missed)
+# decode frames=19 decoded=19 crc_bad=0 not_es=0 sends=17 send_fail=0
+# decode frames=26 decoded=26 crc_bad=0 not_es=0 sends=22 send_fail=0
+# decode frames=38 decoded=38 crc_bad=0 not_es=0 sends=31 send_fail=0
+# decode frames=53 decoded=53 crc_bad=0 not_es=0 sends=44 send_fail=0
+# decode frames=68 decoded=68 crc_bad=0 not_es=0 sends=57 send_fail=0
+# decode frames=76 decoded=76 crc_bad=0 not_es=0 sends=63 send_fail=0
+# decode frames=91 decoded=91 crc_bad=0 not_es=0 sends=74 send_fail=0
+# decode frames=112 decoded=112 crc_bad=0 not_es=0 sends=91 send_fail=0
+# decode frames=136 decoded=136 crc_bad=0 not_es=0 sends=111 send_fail=0
+# decode frames=166 decoded=166 crc_bad=0 not_es=0 sends=134 send_fail=0
+--- panel.log
+panel: frames=1401 draw_mean=2.7ms draw_max=7.6ms post_max=11.9ms
+panel: frames=1501 draw_mean=2.7ms draw_max=7.6ms post_max=11.9ms
+panel: frames=1601 draw_mean=2.8ms draw_max=7.6ms post_max=11.9ms
+panel: on glass src=170.470 tick=1657 level=1 targets=1 (fetch+draw 2.4 ms, post 1.4 ms)
+panel: on glass src=172.760 tick=1678 level=0 targets=0 (fetch+draw 2.9 ms, post 1.3 ms)
+panel: on glass src=174.020 tick=1679 level=1 targets=1 (fetch+draw 2.7 ms, post 1.6 ms)
+panel: frames=1701 draw_mean=2.8ms draw_max=7.6ms post_max=11.9ms
+panel: on glass src=180.080 tick=1759 level=0 targets=0 (fetch+draw 2.4 ms, post 1.3 ms)
+panel: frames=1801 draw_mean=2.9ms draw_max=7.6ms post_max=11.9ms
+panel: on glass src=190.730 tick=1846 level=1 targets=1 (fetch+draw 2.4 ms, post 1.4 ms)
+panel: frames=1901 draw_mean=2.9ms draw_max=7.6ms post_max=11.9ms
+panel: on glass src=196.640 tick=1926 level=0 targets=0 (fetch+draw 2.4 ms, post 1.2 ms)
+panel: on glass src=201.450 tick=1953 level=1 targets=1 (fetch+draw 2.2 ms, post 1.1 ms)
+panel: on glass src=205.590 tick=1995 level=2 TA TRP2 12 O'CLOCK LOW 2.0 NM rel_alt=-798ft ZONE IN 26 S trip=ZONE (fetch+draw 4.1 ms, post 1.1 ms)
+panel: screenshot /data/wingtip/log/panel/panel-01-ta-src205.6.ppm (level=2 TA TRP2 12 O'CLOCK LOW 2.0 NM rel_alt=-798ft ZONE IN 26 S trip=ZONE)
+panel: frames=2000 draw_mean=2.9ms draw_max=7.6ms post_max=11.9ms
+panel: screenshot /data/wingtip/log/panel/panel-02-ta3s-src205.6.ppm (level=2 TA TRP2 12 O'CLOCK LOW 1.8 NM rel_alt=-735ft ZONE IN 23 S trip=ZONE)
+panel: frames=2100 draw_mean=2.9ms draw_max=7.6ms post_max=16.3ms
+panel: on glass src=216.780 tick=2131 level=2 targets=0 (fetch+draw 2.3 ms, post 1.4 ms)
+panel: on glass src=220.980 tick=2149 level=2 TA TRP2 1 O'CLOCK LOW 1.0 NM rel_alt=-625ft TAU 16 S trip=TCAS (fetch+draw 4.4 ms, post 1.4 ms)
+panel: screenshot /data/wingtip/log/panel/panel-03-ta-src221.0.ppm (level=2 TA TRP2 1 O'CLOCK LOW 1.0 NM rel_alt=-625ft TAU 16 S trip=TCAS)
+panel: screenshot /data/wingtip/log/panel/panel-04-ta3s-src221.0.ppm (level=2 TA TRP2 1 O'CLOCK LOW 0.8 NM rel_alt=-582ft TAU 13 S trip=TCAS)
+panel: on glass src=220.980 tick=2187 level=2 targets=0 (fetch+draw 3.5 ms, post 1.4 ms)
+panel: on glass src=225.490 tick=2194 level=2 TA TRP2 1 O'CLOCK LOW 0.7 NM rel_alt=-590ft TAU 12 S trip=TCAS (fetch+draw 6.2 ms, post 1.4 ms)
+panel: frames=2200 draw_mean=2.9ms draw_max=7.6ms post_max=16.3ms
+panel: frames=2300 draw_mean=2.9ms draw_max=7.8ms post_max=16.3ms
+panel: frames=2400 draw_mean=3.0ms draw_max=7.8ms post_max=16.3ms
+panel: on glass src=245.600 tick=2406 level=1 targets=1 (fetch+draw 2.5 ms, post 1.9 ms)
+panel: on glass src=245.600 tick=2424 level=0 targets=0 (fetch+draw 4.6 ms, post 1.8 ms)
+panel: on glass src=252.100 tick=2460 level=1 targets=1 (fetch+draw 4.2 ms, post 1.8 ms)
+panel: frames=2500 draw_mean=3.0ms draw_max=7.8ms post_max=16.3ms
+panel: on glass src=252.100 tick=2539 level=0 targets=0 (fetch+draw 2.8 ms, post 2.1 ms)
+panel: on glass src=260.720 tick=2546 level=1 targets=1 (fetch+draw 3.7 ms, post 1.7 ms)
+panel: frames=2600 draw_mean=3.1ms draw_max=7.8ms post_max=16.3ms
+panel: frames=2700 draw_mean=3.1ms draw_max=7.8ms post_max=16.3ms
+panel: frames=2800 draw_mean=3.1ms draw_max=7.8ms post_max=16.3ms
+panel: frames=2900 draw_mean=3.1ms draw_max=7.8ms post_max=16.3ms
+panel: on glass src=298.620 tick=2925 level=0 targets=1 (fetch+draw 5.9 ms, post 2.4 ms)
+panel: frames=3000 draw_mean=3.1ms draw_max=7.8ms post_max=16.3ms
+panel: frames=3100 draw_mean=3.1ms draw_max=7.8ms post_max=16.3ms
+--- annunciator.log
+annunciator: serving /dev/annunciator (speaker requested)
+annunciator: peer check wt_alert_t: want type 37, message says 37, client info says 4294967295 -> allowed
+TONE TA a46ef4 src=205.590 seq=278 n_ta=1 speaker

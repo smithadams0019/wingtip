@@ -1,0 +1,105 @@
+<!-- Wingtip stack, run by its own slm instance (type wt_slm_t):
+       on -T wt_slm_t slm -n /dev/wingtip/slm -R 600/min /data/wingtip/etc/wingtip.slm
+     platform/wt run starts it; platform/wt stop ends it.
+
+     Start order follows the data path backwards, so nothing sends to a server that is not
+     there yet: tracker, annunciator, alerter, radio input, decoder, then the panel.
+     Every process gets its own uid (2301-2306) and its own secpol type, so a fault or a
+     hostile frame in one cannot borrow another's rights (platform/secpol/wingtip.pol).
+     Group 2310 may open /dev/rf1090 (rf1090, decode, the feeders); group 2311 may open
+     /dev/annunciator (the alerter). The secpol channel rules say the same thing by type.
+     @OWNSHIP@ and @ELEV_FT@ are filled in by platform/wt run (from the replay's metadata).
+     repair=restart: SLM starts a dead component again. HAM (first component, type wt_ham_t)
+     covers the case SLM cannot see, a process that is alive but stuck: a process that
+     heartbeats HAM and misses its beats is killed by HAM, and SLM restarts it. -->
+<SLM:system>
+
+  <!-- HAM first, so the processes that heartbeat it find /proc/ham when they start.
+       HAM runs with gid 2312 and umask 002: its control file (-G) and the shared-memory heartbeat
+       object it makes for each entity are then writable by group 2312 only. alert, decode and
+       panel carry 2312 as a supplementary group (SLM:groups); no login does, so a login can
+       neither register with HAM nor beat on another process's behalf. -->
+  <SLM:component name="ham">
+    <SLM:command>/bin/sh</SLM:command>
+    <SLM:args>-c "umask 002; exec /system/bin/ham -G 2312 -f /data/wingtip/log/ham.log -t shortabs"</SLM:args>
+    <SLM:user>0:2312</SLM:user>
+    <SLM:type>wt_ham_t</SLM:type>
+    <SLM:waitfor wait="pathname" polltime="50:10000">/proc/ham</SLM:waitfor>
+    <SLM:repair backoff="1">restart</SLM:repair>
+  </SLM:component>
+
+  <SLM:component name="track">
+    <SLM:depend>ham</SLM:depend>
+    <SLM:command>/data/wingtip/bin/track</SLM:command>
+    <SLM:args>-D wt_decode_t -A wt_alert_t</SLM:args>
+    <SLM:user>2303:2303</SLM:user>
+    <SLM:type>wt_track_t</SLM:type>
+    <SLM:stdout iomode="a">/data/wingtip/log/track/track.log</SLM:stdout>
+    <SLM:stderr iomode="a">/data/wingtip/log/track/track.log</SLM:stderr>
+    <SLM:waitfor wait="pathname" polltime="50:10000">/dev/name/local/wingtip/track</SLM:waitfor>
+    <SLM:repair backoff="1">restart</SLM:repair>
+  </SLM:component>
+
+  <SLM:component name="annunciator">
+    <SLM:depend>ham</SLM:depend>
+    <SLM:command>/data/wingtip/bin/annunciator</SLM:command>
+    <SLM:args>-s -o 2306 -g 2311 -m 0660</SLM:args>
+    <SLM:user>2306:2306</SLM:user>
+    <SLM:type>wt_annunc_t</SLM:type>
+    <SLM:stdout iomode="a">/data/wingtip/log/annunciator/annunciator.log</SLM:stdout>
+    <SLM:stderr iomode="a">/data/wingtip/log/annunciator/annunciator.log</SLM:stderr>
+    <SLM:waitfor wait="pathname" polltime="50:10000">/dev/annunciator</SLM:waitfor>
+    <SLM:repair backoff="1">restart</SLM:repair>
+  </SLM:component>
+
+  <SLM:component name="alert">
+    <SLM:depend>track</SLM:depend>
+    <SLM:depend>annunciator</SLM:depend>
+    <SLM:command>/data/wingtip/bin/alert</SLM:command>
+    <SLM:args>-o @OWNSHIP@ -e @ELEV_FT@ -P wt_panel_t -l /data/wingtip/log/alert/alerts.txt</SLM:args>
+    <SLM:user>2304:2311</SLM:user>
+    <SLM:groups>2312</SLM:groups>
+    <SLM:type>wt_alert_t</SLM:type>
+    <SLM:stdout iomode="a">/data/wingtip/log/alert/alert.log</SLM:stdout>
+    <SLM:stderr iomode="a">/data/wingtip/log/alert/alert.log</SLM:stderr>
+    <SLM:waitfor wait="pathname" polltime="50:10000">/dev/name/local/wingtip/alert</SLM:waitfor>
+    <SLM:repair backoff="1">restart</SLM:repair>
+  </SLM:component>
+
+  <SLM:component name="rf1090">
+    <SLM:depend>ham</SLM:depend>
+    <SLM:command>/data/wingtip/bin/rf1090</SLM:command>
+    <SLM:args>-u 2301 -g 2310 -m 0660</SLM:args>
+    <SLM:user>2301:2310</SLM:user>
+    <SLM:type>wt_rf1090_t</SLM:type>
+    <SLM:stdout iomode="a">/data/wingtip/log/rf1090/rf1090.log</SLM:stdout>
+    <SLM:stderr iomode="a">/data/wingtip/log/rf1090/rf1090.log</SLM:stderr>
+    <SLM:waitfor wait="pathname" polltime="50:10000">/dev/rf1090</SLM:waitfor>
+    <SLM:repair backoff="1">restart</SLM:repair>
+  </SLM:component>
+
+  <SLM:component name="decode">
+    <SLM:depend>rf1090</SLM:depend>
+    <SLM:depend>track</SLM:depend>
+    <SLM:command>/data/wingtip/bin/decode</SLM:command>
+    <SLM:user>2302:2310</SLM:user>
+    <SLM:groups>2312</SLM:groups>
+    <SLM:type>wt_decode_t</SLM:type>
+    <SLM:stdout iomode="a">/data/wingtip/log/decode/decode.log</SLM:stdout>
+    <SLM:stderr iomode="a">/data/wingtip/log/decode/decode.log</SLM:stderr>
+    <SLM:repair backoff="1">restart</SLM:repair>
+  </SLM:component>
+
+  <SLM:component name="panel">
+    <SLM:depend>alert</SLM:depend>
+    <SLM:command>/data/wingtip/bin/panel</SLM:command>
+    <SLM:args>-S /data/wingtip/log/panel -n 4</SLM:args>
+    <SLM:user>2305:2311</SLM:user>
+    <SLM:groups>2312</SLM:groups>
+    <SLM:type>wt_panel_t</SLM:type>
+    <SLM:stdout iomode="a">/data/wingtip/log/panel/panel.log</SLM:stdout>
+    <SLM:stderr iomode="a">/data/wingtip/log/panel/panel.log</SLM:stderr>
+    <SLM:repair backoff="1">restart</SLM:repair>
+  </SLM:component>
+
+</SLM:system>

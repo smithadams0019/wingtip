@@ -1,0 +1,6 @@
+# alert mode combined ownship a3a5cf elev_ft 66 period_ms 100 deadline_ms 50 prio 30
+# alert ticks=100 late_max_us=8192 decide_max_us=8210 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=4 n_ta=0 targets=2 src=72.400
+# alert ticks=200 late_max_us=8676 decide_max_us=8710 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=4 n_ta=0 targets=2 src=171.610
+TA 224.210 a3a5cf ab473e 1.454 -754 25.8 sl=3 seq=268 t_entry=-1.0 by=tcas
+CLR 258.050 a3a5cf ab473e
+# alert ticks=300 late_max_us=7605 decide_max_us=7625 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=3 n_ta=0 targets=2 src=272.920

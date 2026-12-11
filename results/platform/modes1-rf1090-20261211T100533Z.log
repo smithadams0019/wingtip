@@ -1,0 +1,18 @@
+# modes1.bin through the real radio boundary: dump1090 --raw on the guest -> /dev/rf1090
+# date: 2026-12-11T10:05:33Z  host cmd: platform/wt run modes1-live
+# guest: QNX wingtip 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64; policy id:bf946c51 (immutable); kernel cap -P 17
+$ wt_stat /dev/rf1090   (before)
+/dev/rf1090 frames_in=194 bad_lines=0 long_lines=0 overruns=0 readers=2 blocked=1
+/dev/annunciator level=0 icao=000000 chimes=0 speaker=1 commands=0 refused=245
+$ on -T wt_feed_t -u 2307:2310 dump1090 --ifile modes1.bin --raw > /dev/rf1090
+exit=0
+$ wt_stat /dev/rf1090   (after)
+/dev/rf1090 frames_in=388 bad_lines=0 long_lines=0 overruns=0 readers=2 blocked=1
+/dev/annunciator level=0 icao=000000 chimes=0 speaker=1 commands=0 refused=257
+$ tail of the decoder and tracker logs
+decode: send to wingtip/track: Operation not permitted; reconnecting
+decode: send to wingtip/track: Operation not permitted; reconnecting
+decode: send to wingtip/track: Operation not permitted; reconnecting
+decode: send to wingtip/track: Operation not permitted; reconnecting
+decode: send to wingtip/track: Operation not permitted; reconnecting
+track: serving wingtip/track

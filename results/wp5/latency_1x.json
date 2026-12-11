@@ -1,0 +1,155 @@
+{
+ "label": "1x replay rate, 4 encounters with TAs, trace image (shipped secure policy + eval/wp5/trace.pol), KVM guest 2 vCPU",
+ "command": "python3 eval/wp5/latency.py --label 1x replay rate, 4 encounters with TAs, trace image (shipped secure policy + eval/wp5/trace.pol), KVM guest 2 vCPU --out results/wp5/latency_1x.json results/wp5/latency/1x/dca-190008-a3f8a1-a46ef4.kev results/wp5/latency/1x/dca-190114-a53774-a46ef4.kev results/wp5/latency/1x/ra-001839-a19f29-a05458.kev results/wp5/latency/1x/ra-023855-a1270b-a19b18.kev",
+ "clock": "guest ClockCycles (TSC) inside a KVM guest, 2 vCPUs: KVM-guest numbers, not bare metal",
+ "definitions": {
+  "in_to_decoded": "TraceEvent 101 - 100 for the same frame sequence",
+  "in_to_tracked": "102 (batch containing the frame) - 100",
+  "in_to_decision": "104 of the first alert tick (103) that starts after the frame was tracked - 100; includes the wait for the next 100 ms alert tick (mean ~50 ms by design)",
+  "frame_triggered_in_to_annunciated": "106 - 100 for a TA raised by the first alert tick after its frame was tracked: frame entering /dev/rf1090 to the TA at the annunciator",
+  "all_tas_tick_to_annunciated": "106 - 103 of the tick that raised the TA (every TA, including those raised by projecting tracks between frames, where no single frame is the cause)",
+  "panel": "the panel polls the alerter every 100 ms (docs/panel.md), so a TA reaches the glass within one panel period plus its draw (WP4: mean 2.8-3.3 ms) after it is decided; no trace marker in the panel"
+ },
+ "summary": {
+  "in_to_decoded": {
+   "n": 2641,
+   "p50_ms": 0.014,
+   "p99_ms": 0.121,
+   "max_ms": 5.467,
+   "min_ms": 0.001
+  },
+  "in_to_tracked": {
+   "n": 2641,
+   "p50_ms": 0.025,
+   "p99_ms": 0.137,
+   "max_ms": 5.476,
+   "min_ms": 0.002
+  },
+  "in_to_decision": {
+   "n": 2641,
+   "p50_ms": 47.042,
+   "p99_ms": 96.991,
+   "max_ms": 97.105,
+   "min_ms": 3.817
+  }
+ },
+ "ta_summary": {
+  "frame_triggered_in_to_annunciated": {
+   "n": 3,
+   "p50_ms": 34.018,
+   "p99_ms": 45.264,
+   "max_ms": 45.264,
+   "min_ms": 17.115
+  },
+  "all_tas_tick_to_annunciated": {
+   "n": 5,
+   "p50_ms": 0.123,
+   "p99_ms": 0.165,
+   "max_ms": 0.165,
+   "min_ms": 0.11
+  },
+  "tas_frame_triggered": 3,
+  "tas_projection_triggered": 2
+ },
+ "tas": [
+  {
+   "seq": 369,
+   "intruder": "a46ef4",
+   "tick_to_annunciated_ms": 0.121,
+   "in_to_ta_on_ms": 33.932,
+   "in_to_annunciated_ms": 34.018,
+   "trigger": "frame",
+   "trace": "dca-190008-a3f8a1-a46ef4.kev"
+  },
+  {
+   "seq": 278,
+   "intruder": "a46ef4",
+   "tick_to_annunciated_ms": 0.153,
+   "in_to_ta_on_ms": 17.015,
+   "in_to_annunciated_ms": 17.115,
+   "trigger": "frame",
+   "trace": "dca-190114-a53774-a46ef4.kev"
+  },
+  {
+   "seq": 295,
+   "intruder": "a05458",
+   "tick_to_annunciated_ms": 0.165,
+   "in_to_ta_on_ms": 197.039,
+   "in_to_annunciated_ms": 197.148,
+   "trigger": "projection",
+   "trace": "ra-001839-a19f29-a05458.kev"
+  },
+  {
+   "seq": 209,
+   "intruder": "a19b18",
+   "tick_to_annunciated_ms": 0.11,
+   "in_to_ta_on_ms": 1094.578,
+   "in_to_annunciated_ms": 1094.658,
+   "trigger": "projection",
+   "trace": "ra-023855-a1270b-a19b18.kev"
+  },
+  {
+   "seq": 389,
+   "intruder": "a19b18",
+   "tick_to_annunciated_ms": 0.123,
+   "in_to_ta_on_ms": 45.178,
+   "in_to_annunciated_ms": 45.264,
+   "trigger": "frame",
+   "trace": "ra-023855-a1270b-a19b18.kev"
+  }
+ ],
+ "per_trace": [
+  {
+   "trace": "dca-190008-a3f8a1-a46ef4.kev",
+   "frames_in": 444,
+   "decisions": 3014,
+   "tas": 1,
+   "in_to_decision": {
+    "n": 444,
+    "p50_ms": 53.908,
+    "p99_ms": 94.464,
+    "max_ms": 94.505,
+    "min_ms": 3.817
+   }
+  },
+  {
+   "trace": "dca-190114-a53774-a46ef4.kev",
+   "frames_in": 436,
+   "decisions": 2953,
+   "tas": 1,
+   "in_to_decision": {
+    "n": 436,
+    "p50_ms": 47.5,
+    "p99_ms": 97.03,
+    "max_ms": 97.105,
+    "min_ms": 6.477
+   }
+  },
+  {
+   "trace": "ra-001839-a19f29-a05458.kev",
+   "frames_in": 715,
+   "decisions": 3023,
+   "tas": 1,
+   "in_to_decision": {
+    "n": 715,
+    "p50_ms": 47.002,
+    "p99_ms": 97.015,
+    "max_ms": 97.033,
+    "min_ms": 5.362
+   }
+  },
+  {
+   "trace": "ra-023855-a1270b-a19b18.kev",
+   "frames_in": 1046,
+   "decisions": 3037,
+   "tas": 2,
+   "in_to_decision": {
+    "n": 1046,
+    "p50_ms": 52.524,
+    "p99_ms": 95.921,
+    "max_ms": 96.627,
+    "min_ms": 4.925
+   }
+  }
+ ]
+}

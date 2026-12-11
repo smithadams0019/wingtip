@@ -1,0 +1,57 @@
+WINGTIP - RECORDING SCRIPT (teleprompter)
+Calm captain's debrief. Short sentences. About 145 words a minute.
+
+S00  00:00-00:06  COLD OPEN
+  0:00  Traffic. Twelve o'clock, low. Two miles south of Washington National.
+
+S01  00:06-00:17  THE STAKES
+  0:06  Twenty-ninth of January. Same airport. Sixty-seven dead.
+  0:09.5  The NTSB's ask: ADS-B In, a traffic display, and an alert the pilot can hear.
+  0:13.3  (pause)
+
+S02  00:17-00:21  TITLE
+  0:17.1  Wingtip. For aircraft that broadcast but can't listen.
+
+S03  00:21-00:42  LEG 1, POWER ON, POLICY FIRST
+  0:21.6  Leg one. Power on. Policy in first?
+  0:24.7  Policy loads first. Then the services, on QNX eight.
+  0:30.7  Can't be changed. Priority cap, seventeen.
+  0:33.8  Six processes, each its own user and type. Launched by SLM. Watched by HAM, the health monitor.
+
+S04  00:42-01:42  LEG 2, THE DCA MINUTE
+  0:42.2  Leg two. Real traffic, replayed as radio.
+  0:45.5  Eight times speed. United A-three-twenty on approach. Police helicopter low, south of the field.
+  0:53.4  Real time now. Cyan diamond. Proximate. No alert.
+  0:58.3  Traffic. Twelve o'clock, low, two miles. Zone in twenty-six. Thirty-four point four seconds to closest approach.
+  1:08.7  One chime. Only the annunciator drives that speaker, and it takes orders from the alerter alone.
+  1:18.7  Callout tracks it. Twelve o'clock. One o'clock. TCAS test trips as well. Now passing behind.
+  1:30.7  Closest approach. Point three five miles, three ninety-one feet. Advisory still up.
+  1:36.7  Helicopter's behind. Advisory clears. Zero deadlines missed.
+
+S05  01:42-02:00  LEG 3, BREAK IT MID-APPROACH
+  1:42.5  Leg three. Break it mid-approach.
+  1:45.5  Decoder killed. New one in a second.
+  1:49.1  Decoder hung. Replaced, under four seconds.
+  1:52.3  Display killed. Back in a second.
+  1:55.0  Same alert window, all three times.
+
+S06  02:00-02:13  LEG 4, RADIO TO ALARM
+  1:59.9  Leg four. Radio frame to chime. How long?
+  2:04.8  Into the tracker, twenty-five microseconds.
+  2:07.0  Frame to chime, thirty-four milliseconds. Ten-times flood, ninety-ninth percentile, ninety-two.
+
+S07  02:13-02:30  LEG 5, WHO MAY TALK TO WHOM
+  2:13.6  Leg five. Who talks to whom.
+  2:16.4  Decoder's type may feed the tracker. Open the alarm? Not permitted.
+  2:23.6  Shipped build: refused. Pull the sender check, and the panel's type can silence it.
+
+S08  02:30-02:50  LEG 6, THE SAME ATTACK, POLICY ON AND OFF
+  2:30.2  Leg six. Same attack, policy on and off.
+  2:34.0  Login asks for two threads at sixty-three.
+  2:37.3  Policy on. Refused. Thirty-four point four seconds of warning.
+  2:42.4  Policy off. Granted. Alerter starved. Traffic at six point eight seconds. HAM kills two processes.
+
+S09  02:50-02:57  SCORECARD
+  2:50.2  Thirty-two real encounters, Wingtip called traffic first. Median fourteen point seven seconds. End of debrief.
+
+END

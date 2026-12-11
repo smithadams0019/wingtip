@@ -1,0 +1,21 @@
+# run -> stop -> run without a reboot, 3 times (platform/wt run cycle 3)
+# date: 2026-12-11T10:40:14Z
+# guest: QNX wingtip 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64; policy id:badf6a08 (immutable); kernel cap -P 17
+=== cycle 1: run
+wt: stack up (ownship a1270b, field elevation 0 ft)
+alert wt_alert_t ;annunciator wt_annunc_t ;decode wt_decode_t ;ham wt_ham_t ;ham wt_ham_t__run ;panel wt_panel_t ;rf1090 wt_rf1090_t ;slm wt_slm_t ;track wt_track_t ;
+alert decode panel 
+=== cycle 1: stop
+wt: stack stopped
+=== cycle 2: run
+wt: stack up (ownship a1270b, field elevation 0 ft)
+alert wt_alert_t ;annunciator wt_annunc_t ;decode wt_decode_t ;ham wt_ham_t ;ham wt_ham_t__run ;panel wt_panel_t ;rf1090 wt_rf1090_t ;slm wt_slm_t ;track wt_track_t ;
+alert decode panel 
+=== cycle 2: stop
+wt: stack stopped
+=== cycle 3: run
+wt: stack up (ownship a1270b, field elevation 0 ft)
+alert wt_alert_t ;annunciator wt_annunc_t ;decode wt_decode_t ;ham wt_ham_t ;ham wt_ham_t__run ;panel wt_panel_t ;rf1090 wt_rf1090_t ;slm wt_slm_t ;track wt_track_t ;
+alert decode panel 
+=== cycle 3: stop
+wt: stack stopped

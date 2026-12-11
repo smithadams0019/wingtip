@@ -1,0 +1,21 @@
+# Third-party inputs that `platform/wt fetch` downloads. Nothing listed here is committed.
+# Format: apk <repo path> <file> <sha256>   |   git <url> <commit>   |   file <url> <sha256>
+#
+# APKs come from the public QNX open-source package repository (https://repo.oss.qnx.com/,
+# QNX 8.0.5, x86_64). Licences from each package's APKINDEX entry:
+#   qnx-screen, qnx-screen-virtio, qnx-egl, qnx-gles, qnx-vulkan, qnx-libdrm: LicenseRef-QDL-Non-Commercial
+#   rtl-sdr: GPL-2.0-or-later      libusb: LGPL-2.1-or-later
+# dump1090: the qnx-ports fork of antirez/dump1090 (BSD-3-Clause). Its testfiles/modes1.bin is a
+# real 2 MS/s IQ recording of 1090 MHz traffic that ships with dump1090.
+
+apk 8.0.5/qnx-extra/x86_64 qnx-screen-8.0.5-r3.apk 151c681dbea28849d55dc6a8303ac1accf9d65ce2aa46a520d268631492b5dc4
+apk 8.0.5/qnx-extra/x86_64 qnx-screen-virtio-8.0.5-r2.apk 21446816d5c00ea96c151340f6c8ece911f6b1d995b511f2e6b23b7e375c8ab6
+apk 8.0.5/qnx-extra/x86_64 qnx-egl-8.0.5-r3.apk faaa98bc6dd3c5d117172f1ed0bd775f7489c589de61c7a711f2d53fe0fbc572
+apk 8.0.5/qnx-extra/x86_64 qnx-gles-8.0.5-r3.apk 2f49629d6045c131f73e1b242ba67b84bc3a85d619c3b791ab676112854fdd98
+apk 8.0.5/qnx-extra/x86_64 qnx-vulkan-8.0.5-r3.apk 4da09d263fe1d4609930b217c6601c6d1b695d5d39c081564f035cf67dd64278
+apk 8.0.5/qnx-extra/x86_64 qnx-libdrm-8.0.5-r0.apk f10c2243c002e81acadff6e0a09a9e8521644d94ae1f30f0fade547248b30b0c
+apk 8.0.5/extra/x86_64 rtl-sdr-2.0.2-r0.apk badc4d7bf9da917bc5edde197f55aec1488c4e198e8e5e60cd323b2909c932fe
+apk 8.0.5/extra/x86_64 rtl-sdr-dev-2.0.2-r0.apk dac87e73a5656f7bbed05fb9eaf9edf798c32e57039c120229b27e8a35e9da8f
+apk 8.0.5/extra/x86_64 libusb-1.0.23-r0.apk 752c8eda02e2bf582364e6da6d7ee26fac96e8e20be8fd6368b0e1dfb9019d97
+apk 8.0.5/extra/x86_64 libusb-dev-1.0.23-r0.apk 3d8288f26c685696edfae5aad6dadb9217d2bca371db839d56e4a296f40704ce
+git https://github.com/qnx-ports/dump1090.git ddb8f06b958a87dc9bf3fd245f15632703fd7c14

@@ -1,0 +1,3 @@
+# wt_play written=1046 bad_lines=0 write_err=0 span_s=299.390 wall_s=29.940 speed=10.00
+/dev/rf1090 frames_in=1046 bad_lines=0 long_lines=0 overruns=0 readers=2 blocked=1
+/dev/annunciator level=2 icao=a19b18 chimes=2 speaker=1 commands=5 refused=0

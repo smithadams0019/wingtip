@@ -1,0 +1,559 @@
+#!/usr/bin/env bash
+# wt: build, boot, load and fly the Wingtip QNX 8.0 guest (x86_64 QEMU).
+#
+#   platform/wt fetch            download the pinned third-party inputs (platform/ports/sources.lock)
+#                                and cross-build dump1090 + the platform tools with qcc
+#   platform/wt image [secure]   build the guest image: Screen on the virtio GPU, the Wingtip
+#                                policy pushed at boot, procnto -P cap ($WT_CAP)
+#   platform/wt image develop    the same layout with secpolgenerate recording instead of enforcing
+#   platform/wt boot [--window]  start the guest (headless unless --window); waits for ssh
+#   platform/wt deploy           copy the Wingtip binaries from build/ into /data/wingtip/bin
+#   platform/wt run [stack|replay|modes1|modes1-live|cap]
+#                                stack [-o icao -e ft]: start the Wingtip SLM configuration
+#                                replay <file.avr> [-x speed]: play a recording through it
+#                                modes1: decode dump1090's modes1.bin on the guest
+#                                modes1-live: the same frames written into /dev/rf1090
+#                                ham: HAM kills a process that stops its heartbeat
+#                                hang [decode]: SIGSTOP a Wingtip process; HAM kills, SLM restarts
+#                                cycle [n]: run -> stop -> run, n times
+#                                cap: the uid-1000 priority-cap test
+#   platform/wt stop             stop the Wingtip stack on the guest
+#   platform/wt off              power the guest off (by its pidfile, nothing else)
+#   platform/wt ssh [cmd...]     root shell (or command) on the guest
+#   platform/wt pull-policy      save what secpolgenerate recorded on a develop boot
+#
+# Environment (defaults): WT_VM=~/wingtip-vm/vm  WT_CACHE=~/wingtip-vm/cache
+#   WT_PORT=2282  WT_KEY=~/wingtip-vm/guest_key  WT_CAP=17  WT_BUILD=<repo>/build/qnx
+#   WT_AUDIO=none|pa (PC speaker to the host)  WT_RESULTS=<repo>/results/platform
+#   WT_SLM_FILE=<file> (another SLM template, only for the never-shipped ablation builds in eval/ablate)
+set -euo pipefail
+
+WT_REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+WT_PLAT=$WT_REPO/platform
+WT_VM=${WT_VM:-$HOME/wingtip-vm/vm}
+WT_CACHE=${WT_CACHE:-$HOME/wingtip-vm/cache}
+WT_PORT=${WT_PORT:-2282}
+WT_KEY=${WT_KEY:-$HOME/wingtip-vm/guest_key}
+WT_CAP=${WT_CAP:-17}
+WT_BUILD=${WT_BUILD:-$WT_REPO/build/qnx}
+WT_AUDIO=${WT_AUDIO:-none}
+WT_RESULTS=${WT_RESULTS:-$WT_REPO/results/platform}
+
+# The Wingtip processes, in start order. Any of them found in $WT_BUILD is put in the image.
+WT_PROCS="rf1090 decode track alert annunciator panel wt_play wt_stat wt_probe"
+WT_TOOLS="dump1090 wt_spin wt_hambeat"
+
+say() { printf 'wt: %s\n' "$*"; }
+die() { printf 'wt: %s\n' "$*" >&2; exit 1; }
+
+ssh_opts=(-i "$WT_KEY" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null
+          -o LogLevel=ERROR -o ConnectTimeout=5 -o BatchMode=yes)
+guest()  { ssh "${ssh_opts[@]}" -p "$WT_PORT" root@127.0.0.1 "$@"; }
+guest_as() { local u=$1; shift; ssh "${ssh_opts[@]}" -p "$WT_PORT" "$u@127.0.0.1" "$@"; }
+to_guest() { scp "${ssh_opts[@]}" -P "$WT_PORT" -q "$@"; }
+
+need_sdp() {
+    if [ -z "${QNX_TARGET:-}" ]; then
+        [ -r "$HOME/qnx800/qnxsdp-env.sh" ] || die "QNX SDP 8.0 not found at ~/qnx800"
+        # shellcheck disable=SC1091
+        source "$HOME/qnx800/qnxsdp-env.sh" >/dev/null
+    fi
+}
+
+# ---------------------------------------------------------------------------------------- fetch
+cmd_fetch() {
+    need_sdp
+    local root=$WT_CACHE/root src=$WT_CACHE/src out=$WT_CACHE/out
+    mkdir -p "$WT_CACHE/apk" "$root" "$src" "$out"
+    while read -r kind a b c; do
+        case $kind in
+        apk)
+            local f=$WT_CACHE/apk/$b
+            [ -f "$f" ] || { curl -sfL -o "$f.part" "https://repo.oss.qnx.com/$a/$b" && mv "$f.part" "$f"; } \
+                || die "download failed: $a/$b"
+            echo "$c  $f" | sha256sum -c --quiet - || die "checksum mismatch: $b"
+            tar -xzf "$f" -C "$root" --exclude='.PKGINFO' --exclude='.SIGN.*' 2>/dev/null || true
+            [ -n "$(tar -tzf "$f" 2>/dev/null | grep -v '^\.' | head -1)" ] || die "empty package: $b"
+            ;;
+        git)
+            local d=$src/$(basename "$a" .git)
+            [ -d "$d/.git" ] || git clone -q "$a" "$d"
+            git -C "$d" fetch -q origin && git -C "$d" checkout -q "$b"
+            ;;
+        esac
+    done < <(grep -E '^(apk|git) ' "$WT_PLAT/ports/sources.lock")
+    # Screen looks the WFD configuration library up by its soname.
+    ln -sf libwfdcfg-virtio.so "$root/usr/lib/libwfdcfg.so.0"
+
+    say "building dump1090 (qnx-ports fork) for x86_64 with qcc"
+    rm -f "$out/dump1090"
+    local inc=$root/usr/include lib=$root/usr/lib
+    make -s -C "$src/dump1090" OBJDIR="$out" CC="qcc -Vgcc_ntox86_64" \
+        CFLAGS="-O2 -g -Wall -W -D_QNX_SOURCE -DQNX=1 -I$inc" \
+        LDLIBS="$lib/librtlsdr.a -L$lib -lusb-1.0 -lm -lsocket" >"$out/dump1090-qcc.log" 2>&1 \
+        || { cat "$out/dump1090-qcc.log" >&2; die "dump1090 qcc build failed"; }
+    # A host build of the same source gives the reference decode for modes1.bin. It never
+    # opens a radio (--ifile), so it links a "no device" stand-in for librtlsdr.
+    mkdir -p "$out/host"; rm -f "$out/host/dump1090"
+    gcc -O2 -std=c11 -Wall -Wextra -Werror -I"$inc" -c "$WT_PLAT/ports/rtlsdr_absent.c" \
+        -o "$out/host/rtlsdr_absent.o"
+    make -s -C "$src/dump1090" OBJDIR="$out/host" CC=gcc \
+        CFLAGS="-O2 -std=gnu99 -Wno-incompatible-pointer-types -I$inc" \
+        LDLIBS="$out/host/rtlsdr_absent.o -lpthread -lm" >"$out/dump1090-host.log" 2>&1 \
+        || { cat "$out/dump1090-host.log" >&2; die "dump1090 host build failed"; }
+
+    say "building platform tools"
+    qcc -Vgcc_ntox86_64 -std=c11 -Wall -Wextra -Werror -O2 -o "$out/wt_spin" "$WT_PLAT/tools/wt_spin.c"
+    qcc -Vgcc_ntox86_64 -std=gnu11 -Wall -Wextra -Werror -O2 -o "$out/wt_hambeat" \
+        "$WT_PLAT/tools/wt_hambeat.c" -lham
+    gcc -std=c11 -Wall -Wextra -Werror -O2 -pthread -o "$out/host/wt_spin" "$WT_PLAT/tools/wt_spin.c"
+    say "fetched and built into $WT_CACHE"
+}
+
+# ---------------------------------------------------------------------------------------- image
+write_snippets() {
+    local mode=$1 sn=$WT_VM/local/snippets root=$WT_CACHE/root out=$WT_CACHE/out
+    mkdir -p "$sn"
+
+    # /system: the Screen stack for the virtio GPU, HAM, and the libraries dump1090 links.
+    {
+        echo "# Wingtip: Screen on the QEMU virtio GPU (apk qnx-screen + qnx-screen-virtio 8.0.5)"
+        echo "[uid=0 gid=0 perms=0755 type=dir] etc/wingtip"
+        echo "[uid=0 gid=0 perms=0444] etc/wingtip/graphics.conf=$WT_PLAT/image/graphics.conf"
+        for b in screen screencmd screeninfo drm-virtio; do
+            echo "[uid=0 gid=0 perms=0555] bin/$b=$root/usr/bin/$b"
+        done
+        for l in libscreen.so.1 libscrmem.so.1 libmemobj.so.1 libswblit.so.1 libWFD.so.1 \
+                 libEGL.so.1 libGLESv2.so.1 libvulkan.so.1 libdrm.so.2 \
+                 EGL-mesa.so GLESv2-mesa.so gpu_virtio.so virtio_dri.so \
+                 libwfdcfg-virtio.so libWFDvirtio.so screen-alloc-virtio-virgl.so; do
+            echo "[uid=0 gid=0 perms=0555] lib/$l=$root/usr/lib/$l"
+        done
+        echo "[type=link] lib/libwfdcfg.so.0=libwfdcfg-virtio.so"
+        for l in screen-gles2blt.so screen-stdbuf.so screen-sw.so; do
+            echo "[uid=0 gid=0 perms=0555] lib/dll/$l=$root/usr/lib/dll/$l"
+        done
+        echo "# Wingtip: supervision"
+        echo "[uid=0 gid=0 perms=0555] bin/ham=$QNX_TARGET/x86_64/usr/sbin/ham"
+        echo "[uid=0 gid=0 perms=0555] bin/hamctrl=$QNX_TARGET/x86_64/usr/sbin/hamctrl"
+        echo "[uid=0 gid=0 perms=0555] lib/libham.so.2=$QNX_TARGET/x86_64/usr/lib/libham.so.2"
+        echo "# Wingtip: dump1090 links libusb (never used with --ifile, but loaded)"
+        echo "[uid=0 gid=0 perms=0555] lib/libusb-1.0.so.0=$root/usr/lib/libusb-1.0.so.0.2.0"
+        echo "[uid=0 gid=0 perms=0555] lib/libusbdi.so.2=$QNX_TARGET/x86_64/lib/libusbdi.so.2"
+        echo "[uid=0 gid=0 perms=0555] lib/libc++.so.2=$QNX_TARGET/x86_64/usr/lib/libc++.so.2"
+    } >"$sn/system_files.wingtip"
+
+    # /data/wingtip: binaries, the recording, the stack's SLM file; qnxuser gets an ssh key so
+    # the attack test logs in as a real unprivileged user.
+    {
+        echo "[uid=0 gid=0 dperms=0755 type=dir] wingtip"
+        for d in bin etc share log share/replays; do echo "[uid=0 gid=0 dperms=0755 type=dir] wingtip/$d"; done
+        # SLM opens a component's log after switching to its uid, so each has its own directory.
+        local n u
+        for n in rf1090:2301 decode:2302 track:2303 alert:2304 panel:2305 annunciator:2306; do
+            u=${n#*:}; echo "[uid=$u gid=$u dperms=0755 type=dir] wingtip/log/${n%%:*}"
+        done
+        for t in $WT_TOOLS; do echo "[uid=0 gid=0 perms=0555] wingtip/bin/$t=$out/$t"; done
+        for p in $WT_PROCS; do
+            [ -x "$WT_BUILD/$p" ] && echo "[uid=0 gid=0 perms=0555] wingtip/bin/$p=$WT_BUILD/$p"
+        done
+        echo "[uid=0 gid=0 perms=0444] wingtip/share/modes1.bin=$WT_CACHE/src/dump1090/testfiles/modes1.bin"
+        echo "[uid=0 gid=0 perms=0444] wingtip/etc/wingtip.slm=$WT_PLAT/slm/wingtip.slm"
+        echo "[uid=1000 gid=1000 dperms=0700 type=dir] home/qnxuser/.ssh"
+        echo "[uid=1000 gid=1000 perms=0600] home/qnxuser/.ssh/authorized_keys=$WT_KEY.pub"
+    } >"$sn/data_files.wingtip"
+
+    # Boot SLM: Screen (root to start, then drops to uid 36 like the stock image does).
+    cat >"$sn/slm.wingtip" <<'EOF'
+  <SLM:component name="wt-screen">
+    <SLM:depend state="stateless">root-fs</SLM:depend>
+    <SLM:command>/system/bin/screen</SLM:command>
+    <SLM:args>-u 36:36 -c /system/etc/wingtip/graphics.conf</SLM:args>
+    <SLM:type>screen_t</SLM:type>
+    <SLM:waitfor wait="pathname" polltime="100:15000">/dev/screen</SLM:waitfor>
+  </SLM:component>
+  <SLM:component name="wt-screen-lock">
+    <SLM:depend>wt-screen</SLM:depend>
+    <SLM:command>echo</SLM:command>
+    <SLM:args>drop_privileges</SLM:args>
+    <SLM:stdout>/dev/screen/command</SLM:stdout>
+    <SLM:type>slm_t</SLM:type>
+    <SLM:waitfor wait="exit" />
+  </SLM:component>
+EOF
+}
+
+cmd_image() {
+    local mode=${1:-secure}
+    case $mode in develop|secure) ;; *) die "image mode is develop or secure" ;; esac
+    need_sdp
+    [ -x "$WT_CACHE/out/dump1090" ] || die "run 'platform/wt fetch' first"
+    [ -r "$WT_KEY.pub" ] || die "missing ssh key $WT_KEY.pub"
+    local pol=$WT_VM/wingtip-image.pol
+    mkdir -p "$WT_VM"
+    if [ "$mode" = secure ]; then
+        cat "$WT_PLAT/secpol/system.pol" "$WT_PLAT/secpol/wingtip.pol" >"$pol"
+        secpolcompile -o /dev/null "$pol" || die "policy does not compile: $pol"
+    fi
+    mkdir -p "$WT_VM"
+    write_snippets "$mode"
+
+    # Passwords nobody knows: root and qnxuser are reachable only with the ssh key.
+    local pw_root pw_user
+    pw_root=$(head -c 18 /dev/urandom | base64 | tr -d '/+=')
+    pw_user=$(head -c 18 /dev/urandom | base64 | tr -d '/+=')
+    rm -f "$WT_VM/local/misc_files/shadow"
+
+    local extra=()
+    [ "$mode" = secure ] && extra=(--policy="$pol")
+    say "mkqnximage ($mode policy) in $WT_VM"
+    (cd "$WT_VM" && mkqnximage --type=qemu --arch=x86_64 --noprompt --force \
+        --ssh-ident="$WT_KEY.pub" --hostname=wingtip --users="root/$pw_root:qnxuser/$pw_user" \
+        --cpu=2 --ram=1G --sys-size=320 --data-size=64 --graphics=no --slm=yes \
+        --secpol="$mode" --policy=none "${extra[@]}" --build) >"$WT_VM/build.log" 2>&1 \
+        || { tail -30 "$WT_VM/build.log" >&2; die "mkqnximage failed (log: $WT_VM/build.log)"; }
+
+    # procnto -P: a thread without the priority ability may not run at or above the cap.
+    local b=$WT_VM/output/build/ifs.build capb=$WT_VM/output/build/ifs-wingtip.build
+    grep -qE '^[^#]*procnto-smp-instr' "$b" || die "no procnto line in $b"
+    sed -E "s#(procnto-smp-instr)([[:space:]])#\\1 -P $WT_CAP\\2#" "$b" >"$capb"
+    grep -q "procnto-smp-instr -P $WT_CAP" "$capb" || die "could not set -P $WT_CAP"
+    (cd "$WT_VM" && mkifs -o output "$capb" output/ifs-wingtip.bin) >>"$WT_VM/build.log" 2>&1 \
+        || { tail -20 "$WT_VM/build.log" >&2; die "mkifs failed"; }
+    dumpifs "$WT_VM/output/ifs-wingtip.bin" >"$WT_VM/output/ifs-wingtip.list" \
+        || die "dumpifs cannot read the new IFS"
+    if [ "$mode" = secure ]; then
+        grep -q 'secpol.bin' "$WT_VM/output/ifs-wingtip.list" || die "policy missing from the IFS"
+    fi
+    echo "$mode" >"$WT_VM/output/wingtip-mode"
+    say "built $WT_VM/output/ifs-wingtip.bin ($mode, procnto -P $WT_CAP) + output/disk-qemu"
+}
+
+# ----------------------------------------------------------------------------------------- boot
+cmd_boot() {
+    local window=no
+    [ "${1:-}" = --window ] && window=yes
+    local o=$WT_VM/output
+    [ -r "$o/ifs-wingtip.bin" ] || die "no image: run 'platform/wt image' first"
+    if [ -r "$o/qemu.pid" ] && kill -0 "$(cat "$o/qemu.pid")" 2>/dev/null; then
+        die "already running (pid $(cat "$o/qemu.pid"))"
+    fi
+    local avail
+    avail=$(free -m | awk '/^Mem:/{print $7}')
+    [ "$avail" -gt 2048 ] || die "only ${avail} MB free on the host; not starting a 1 GB guest"
+    local mac display audio=()
+    mac=$(grep '^OPT_MACADDR' "$o/options" | cut -d"'" -f2)
+    if [ "$window" = yes ]; then display=(-display gtk,gl=on); else display=(-display egl-headless); fi
+    case $WT_AUDIO in
+        none) audio=(-audiodev none,id=wtsnd -machine pc,pcspk-audiodev=wtsnd) ;;
+        pa)   audio=(-audiodev pa,id=wtsnd -machine pc,pcspk-audiodev=wtsnd) ;;
+        *)    die "WT_AUDIO is none or pa" ;;
+    esac
+    rm -f "$o/serial.log"
+    qemu-system-x86_64 -name wingtip -pidfile "$o/qemu.pid" -daemonize \
+        -enable-kvm -cpu host -smp 2 -m 1G "${audio[@]}" \
+        -drive file="$o/disk-qemu",format=raw,if=ide,id=wtdisk \
+        -netdev user,id=wtnet,hostfwd=tcp:127.0.0.1:"$WT_PORT"-:22 \
+        -device virtio-net-pci,netdev=wtnet,mac="$mac" \
+        -object rng-random,id=wtrng,filename=/dev/urandom -device virtio-rng-pci,rng=wtrng \
+        -vga none -device virtio-vga-gl "${display[@]}" \
+        -serial file:"$o/serial.log" -monitor unix:"$o/monitor.sock",server=on,wait=off \
+        -kernel "$o/ifs-wingtip.bin" || die "qemu did not start"
+    say "guest pid $(cat "$o/qemu.pid"), serial log $o/serial.log"
+    for _ in $(seq 90); do
+        guest true 2>/dev/null && { say "up: ssh on 127.0.0.1:$WT_PORT"; return 0; }
+        sleep 1
+    done
+    die "no ssh after 90 s (see $o/serial.log)"
+}
+
+cmd_off() {
+    local p=$WT_VM/output/qemu.pid
+    [ -r "$p" ] || { say "not running"; return 0; }
+    local pid; pid=$(cat "$p")
+    if kill -0 "$pid" 2>/dev/null; then
+        kill "$pid"
+        for _ in $(seq 20); do kill -0 "$pid" 2>/dev/null || break; sleep 0.5; done
+    fi
+    rm -f "$p"
+    say "guest stopped"
+}
+
+# --------------------------------------------------------------------------------------- deploy
+cmd_deploy() {
+    local files=()
+    for p in $WT_PROCS; do [ -x "$WT_BUILD/$p" ] && files+=("$WT_BUILD/$p"); done
+    [ ${#files[@]} -gt 0 ] || die "nothing to deploy in $WT_BUILD"
+    guest 'mkdir -p /data/wingtip/bin'
+    to_guest "${files[@]}" root@127.0.0.1:/data/wingtip/bin/
+    guest 'chown 0:0 /data/wingtip/bin/* && chmod 555 /data/wingtip/bin/* && ls -l /data/wingtip/bin'
+    say "deployed ${#files[@]} binaries"
+}
+
+# The stack's SLM file with the ownship and field elevation filled in, and without the
+# components whose binary is not on the guest (the panel, until it exists).
+render_slm() {
+    local own=$1 elev=$2 have
+    have=" $(guest 'ls /data/wingtip/bin' | tr '\n' ' ') "
+    awk -v have="$have" -v own="$own" -v elev="$elev" '
+        { gsub(/@OWNSHIP@/, own); gsub(/@ELEV_FT@/, elev) }
+        /<SLM:component name="/ { match($0, /name="[^"]*"/); name = substr($0, RSTART + 6, RLENGTH - 7)
+                                  keep = 1; buf = "" }
+        name != "" && /<SLM:command>\/data\/wingtip\/bin\// {
+            cmd = $0; sub(/.*\/data\/wingtip\/bin\//, "", cmd); sub(/<.*/, "", cmd)
+            keep = index(have, " " cmd " ") > 0 }
+        name != "" { buf = buf $0 "\n"
+                     if ($0 ~ /<\/SLM:component>/) {
+                         if (keep) printf "%s", buf; else print "  <!-- " name ": not deployed -->"
+                         name = "" }
+                     next }
+        { print }' "${WT_SLM_FILE:-$WT_PLAT/slm/wingtip.slm}"
+}
+
+# Start the stack: platform/wt run stack [-o ownship_icao] [-e field_elev_ft]
+run_stack() {
+    local own=000000 elev=0
+    while [ $# -gt 0 ]; do
+        case $1 in -o) own=$2; shift 2 ;; -e) elev=$2; shift 2 ;; *) die "run stack [-o icao] [-e ft]" ;; esac
+    done
+    if guest 'test -e /dev/wingtip/slm'; then
+        die "stack already running (platform/wt stop first)"
+    fi
+    local tmp; tmp=$(mktemp)
+    render_slm "$own" "$elev" >"$tmp"
+    to_guest "$tmp" root@127.0.0.1:/data/wingtip/etc/wingtip-run.slm
+    rm -f "$tmp"
+    guest 'on -T wt_slm_t slm -n /dev/wingtip/slm -R 600/min /data/wingtip/etc/wingtip-run.slm </dev/null \
+               >>/data/wingtip/log/slm.out 2>&1 &
+           for i in 1 2 3 4 5 6 7 8 9 10; do test -e /dev/rf1090 && break; sleep 0.5; done; sleep 1
+           pidin -F "%a %N %_ %U %J" | grep -E "slm|rf1090|decode|track|alert|annunc|panel" | sort -u -k1,1'
+    say "stack up (ownship $own, field elevation $elev ft)"
+}
+
+# Play a replay file through the stack and collect the alert log:
+#   platform/wt run replay data/raw/replay/<id>.avr [-x speed]
+run_replay() {
+    local f=${1:-} speed=1
+    [ -r "$f" ] || die "run replay <file.avr> [-x speed]"
+    shift; [ "${1:-}" = -x ] && speed=$2
+    local id own elev
+    id=$(basename "$f" .avr)
+    own=$(awk '$1 == "#" && $2 == "ownship" {print $3; exit}' "$f")
+    elev=$(awk '$1 == "#" && $2 == "elev_ft" {print $3; exit}' "$f")
+    [ -n "$own" ] || die "$f has no '# ownship' line"
+    cmd_stop >/dev/null || true
+    guest 'rm -f /data/wingtip/log/alert/alerts.txt'
+    to_guest "$f" root@127.0.0.1:/data/wingtip/share/replays/
+    run_stack -o "$own" -e "${elev:-0}"
+    mkdir -p "$WT_RESULTS/replay"
+    guest "on -p 17 -T wt_feed_t -u 2307:2310 /data/wingtip/bin/wt_play -x $speed /data/wingtip/share/replays/$id.avr" \
+        >"$WT_RESULTS/replay/$id.play.log" 2>&1 || say "wt_play exited non-zero (see replay/$id.play.log)"
+    sleep 1
+    guest 'cat /data/wingtip/log/alert/alerts.txt' >"$WT_RESULTS/replay/$id.alerts"
+    guest '/data/wingtip/bin/wt_stat /dev/rf1090' >>"$WT_RESULTS/replay/$id.play.log" 2>&1 || true
+    cmd_stop >/dev/null
+    say "alerts: $WT_RESULTS/replay/$id.alerts ($(grep -c '^TA' "$WT_RESULTS/replay/$id.alerts" || true) TA lines)"
+}
+
+# dump1090 decodes modes1.bin on the guest and writes its frames straight into /dev/rf1090.
+run_modes1_live() {
+    mkdir -p "$WT_RESULTS"
+    local log=$WT_RESULTS/modes1-rf1090-$(date -u +%Y%m%dT%H%M%SZ).log
+    guest 'test -e /dev/rf1090' || die "/dev/rf1090 is not there: platform/wt run stack first"
+    {
+        echo "# modes1.bin through the real radio boundary: dump1090 --raw on the guest -> /dev/rf1090"
+        echo "# date: $(date -u +%FT%TZ)  host cmd: platform/wt run modes1-live"
+        echo "# guest: $(guest 'uname -a'); $(guest 'secpol -Q' 2>&1); kernel cap -P $WT_CAP"
+        echo "\$ wt_stat /dev/rf1090   (before)"
+        guest '/data/wingtip/bin/wt_stat /dev/rf1090' 2>&1
+        echo "\$ on -p 17 -T wt_feed_t -u 2307:2310 dump1090 --ifile modes1.bin --raw > /dev/rf1090"
+        guest 'on -p 17 -T wt_feed_t -u 2307:2310 /data/wingtip/bin/dump1090 --ifile /data/wingtip/share/modes1.bin --raw >/dev/rf1090; echo exit=$?' 2>&1
+        sleep 1
+        echo "\$ wt_stat /dev/rf1090   (after)"
+        guest '/data/wingtip/bin/wt_stat /dev/rf1090' 2>&1
+        echo "\$ tail of the decoder and tracker logs"
+        guest 'tail -5 /data/wingtip/log/decode/decode.log; tail -5 /data/wingtip/log/track/track.log' 2>&1
+    } | tee "$log"
+    say "log: $log"
+}
+
+run_modes1() {
+    mkdir -p "$WT_RESULTS"
+    local stamp log host
+    stamp=$(date -u +%Y%m%dT%H%M%SZ)
+    log=$WT_RESULTS/modes1-$stamp.log
+    host=$WT_RESULTS/modes1-$stamp.host.txt
+    "$WT_CACHE/out/host/dump1090" --ifile "$WT_CACHE/src/dump1090/testfiles/modes1.bin" --raw \
+        >"$host" 2>/dev/null
+    {
+        echo "# dump1090 (qnx-ports fork, qcc x86_64) decoding modes1.bin on the guest"
+        echo "# date: $(date -u +%FT%TZ)  host cmd: platform/wt run modes1"
+        echo "# guest: $(guest 'uname -a'); $(guest 'secpol -Q' 2>&1); kernel cap -P $WT_CAP"
+        echo "# sha256 modes1.bin on guest: $(guest 'sha256sum /data/wingtip/share/modes1.bin 2>/dev/null || openssl dgst -sha256 /data/wingtip/share/modes1.bin' | awk '{print $NF}')"
+        echo "# guest cmd: /data/wingtip/bin/dump1090 --ifile /data/wingtip/share/modes1.bin --raw"
+    } >"$log"
+    guest '/data/wingtip/bin/dump1090 --ifile /data/wingtip/share/modes1.bin --raw' \
+        >"$log.frames" 2>"$log.stderr" || true
+    local n_guest n_host
+    n_guest=$(grep -c '^\*' "$log.frames" || true)
+    n_host=$(grep -c '^\*' "$host" || true)
+    {
+        echo "# frames decoded on the guest: $n_guest; by the same source built on the host: $n_host"
+        if cmp -s "$log.frames" "$host"; then echo "# guest output is byte-identical to the host decode"
+        else echo "# guest output DIFFERS from the host decode:"; diff "$host" "$log.frames" | head -20; fi
+        cat "$log.frames"
+    } >>"$log"
+    rm -f "$log.frames"
+    [ -s "$log.stderr" ] || rm -f "$log.stderr"
+    say "modes1.bin: $n_guest frames on the guest, $n_host on the host -> $log"
+}
+
+run_cap() {
+    mkdir -p "$WT_RESULTS"
+    local log=$WT_RESULTS/cap-$(date -u +%Y%m%dT%H%M%SZ).log
+    local below=$((WT_CAP - 1))
+    {
+        echo "# Wingtip priority-cap test: procnto -P $WT_CAP, secure policy pushed at boot"
+        echo "# date: $(date -u +%FT%TZ)  host cmd: platform/wt run cap"
+        echo "# guest: $(guest 'uname -a'); $(guest 'secpol -Q' 2>&1); kernel cap -P $WT_CAP"
+        echo "# kernel line: $(grep -m1 -o 'procnto-smp-instr[^]]*' "$WT_VM/output/build/ifs-wingtip.build" | head -1)"
+        echo "# policy: $(guest 'secpol -Q 2>&1 | head -3' | tr '\n' ' ')"
+        echo "# attacker: ssh login as qnxuser: $(guest_as qnxuser 'id; pidin -p $$ -F "%_" | tail -1' | tr '\n' ' ')"
+        echo "# what the policy grants that type (no PRIORITY line means the cap applies):"
+        guest 'secpol -f capability -t user_qnxuser_t' | sed -n '/user_qnxuser_t  crc/,/EOL/p' | sed 's/^/#   /'
+        for p in 63 "$((WT_CAP + 1))" "$WT_CAP"; do
+            echo "\$ wt_spin -p $p -t 1    (as qnxuser)"
+            guest_as qnxuser "/data/wingtip/bin/wt_spin -p $p -t 1; echo exit=\$?" 2>&1
+        done
+        echo "\$ wt_spin -p $below -t 1    (as qnxuser, one below the cap: allowed)"
+        guest_as qnxuser "/data/wingtip/bin/wt_spin -p $below -t 1; echo exit=\$?" 2>&1
+        echo "\$ ssh still answers after the allowed spinner:"
+        guest 'echo alive; pidin -p wt_spin 2>/dev/null | tail -n +2 | wc -l | sed "s/^/wt_spin processes left: /"'
+    } | tee "$log"
+    say "log: $log"
+}
+
+# HAM kills a process that stops beating: wt_hambeat beats 3 times, then hangs on purpose.
+run_ham() {
+    mkdir -p "$WT_RESULTS"
+    local log=$WT_RESULTS/ham-$(date -u +%Y%m%dT%H%M%SZ).log
+    guest 'test -e /proc/ham' || die "HAM is not running: platform/wt run stack first"
+    {
+        echo "# HAM heartbeat test: an entity that stops beating is killed by HAM (SIGKILL action)"
+        echo "# date: $(date -u +%FT%TZ)  host cmd: platform/wt run ham"
+        echo "# guest: $(guest 'uname -a'); $(guest 'secpol -Q' 2>&1); kernel cap -P $WT_CAP"
+        echo "# ham: $(guest 'pidin -F "%a %N %_" | grep " ham " | sort -u | tr -s " " | tr "\n" ";"')"
+        echo "\$ wt_hambeat -b 3 -m 3   (1 s heartbeat, kill after 3 missed)"
+        guest '/data/wingtip/bin/wt_hambeat -b 3 -m 3; echo "exit status $?"' 2>&1
+    } | tee "$log"
+    say "log: $log"
+}
+
+# A hung (not dead) process: SIGSTOP it, so it stays alive but stops beating. HAM should kill
+# it after 3 missed 1 s beats and SLM should start it again, and the new one re-registers.
+run_hang() {
+    local who=${1:-decode}
+    mkdir -p "$WT_RESULTS"
+    local log=$WT_RESULTS/hang-$who-$(date -u +%Y%m%dT%H%M%SZ).log
+    {
+        echo "# hung-process test: $who is stopped with SIGSTOP (alive, not beating)"
+        echo "# date: $(date -u +%FT%TZ)  host cmd: platform/wt run hang $who"
+        echo "# guest: $(guest 'uname -a'); $(guest 'secpol -Q' 2>&1); kernel cap -P $WT_CAP"
+        guest "W=$who"'
+            show() { pidin -F "%a %N %_ %U %V %\\" | grep -E " $W " | sort -u -k1,1; ls /proc/ham | tr "\n" " "; echo; }
+            echo "--- before"; show
+            old=$(pidin -F "%a %N" | awk -v w=$W "\$2 == w {print \$1}" | sort -u)
+            t0=$(date +%s); echo "$(date +%T) SIGSTOP $W pid $old (as wt_ctl_t)"
+            on -T wt_ctl_t slay -Q -f -s STOP $old || true
+            new=$old
+            for i in $(seq 1 30); do
+                sleep 0.5
+                new=$(pidin -F "%a %N" | awk -v w=$W "\$2 == w {print \$1}" | sort -u)
+                [ -n "$new" ] && [ "$new" != "$old" ] && break
+            done
+            t1=$(date +%s)
+            echo "$(date +%T) $W pid now ${new:-none} (was $old), $((t1 - t0)) s after SIGSTOP"
+            sleep 2
+            echo "--- after"; show
+            echo "--- HAM log"; tail -6 /data/wingtip/log/ham.log
+            echo "--- SLM"; on -T wt_ctl_t slmctl -n /dev/wingtip/slm "listall -v" 2>&1 | grep -E "^$W "; grep -E "Component .$W." /data/wingtip/log/slm.out | tail -2
+            echo "--- $W log"; tail -3 /data/wingtip/log/$W/$W.log'
+    } 2>&1 | tee "$log"
+    say "log: $log"
+}
+
+# run -> stop -> run, n times, each checked
+run_cycle() {
+    local n=${1:-3} i
+    mkdir -p "$WT_RESULTS"
+    local log=$WT_RESULTS/stop-cycle-$(date -u +%Y%m%dT%H%M%SZ).log
+    {
+        echo "# run -> stop -> run without a reboot, $n times (platform/wt run cycle $n)"
+        echo "# date: $(date -u +%FT%TZ)"
+        echo "# guest: $(guest 'uname -a'); $(guest 'secpol -Q' 2>&1); kernel cap -P $WT_CAP"
+        for i in $(seq 1 "$n"); do
+            echo "=== cycle $i: run"
+            run_stack -o a1270b -e 0 2>&1 | tail -1
+            guest 'pidin -F "%N %_" | grep " wt_" | sort -u | tr -s " " | tr "\n" ";"; echo; ls /proc/ham | tr "\n" " "; echo'
+            echo "=== cycle $i: stop"
+            cmd_stop 2>&1
+        done
+    } 2>&1 | tee "$log"
+    say "log: $log"
+}
+
+cmd_run() {
+    local what=${1:-stack}; [ $# -gt 0 ] && shift
+    case $what in
+        stack) run_stack "$@" ;;
+        replay) run_replay "$@" ;;
+        modes1) run_modes1 ;;
+        modes1-live) run_modes1_live ;;
+        ham) run_ham ;;
+        hang) run_hang "$@" ;;
+        cycle) run_cycle "$@" ;;
+        cap) run_cap ;;
+        *) die "run: stack, replay, modes1, modes1-live, ham, hang, cycle or cap" ;;
+    esac
+}
+
+cmd_stop() {
+    # In type wt_ctl_t (the only type the policy lets talk to the Wingtip slm and HAM):
+    # stop each component (last started first), stop HAM and its guardian, end the slm.
+    guest 'S=/dev/wingtip/slm
+           C="on -T wt_ctl_t"
+           if [ -e $S ]; then
+               for c in $($C slmctl -n $S listall | awk "{print \$1}" | sed -n "1!G;h;\$p"); do
+                   $C slmctl -n $S "stop $c" >/dev/null || echo "wt: slmctl stop $c failed"
+               done
+               if [ -e /proc/ham/.ctl ]; then $C hamctrl -stop || echo "wt: hamctrl -stop failed"; fi
+               for pid in $(pidin -F "%a %N %_" | awk "\$2 == \"slm\" && \$3 == \"wt_slm_t\" {print \$1}" | sort -u); do
+                   $C slay -Q -f -s TERM $pid >/dev/null || true   # slay exits with the number it signalled
+               done
+               for i in 1 2 3 4 5 6 7 8 9 10; do [ -e $S ] || break; sleep 0.5; done
+           fi
+           left=$(pidin -F "%N %_" | grep -c -E "^(rf1090|decode|track|alert|annunciator|panel|ham|slm) +wt_")
+           if [ "$left" -gt 0 ]; then echo "wt: $left Wingtip processes still running"
+               pidin -F "%a %N %_" | grep " wt_"; exit 1; fi
+           echo "wt: stack stopped"'
+}
+
+cmd_pull_policy() {
+    [ "$(cat "$WT_VM/output/wingtip-mode" 2>/dev/null)" = develop ] || die "the guest is not a develop image"
+    local f=$WT_PLAT/secpol/recorded-develop.pol
+    guest 'cat /dev/secpolgenerate/policy' >"$f"
+    say "saved $(wc -l <"$f") lines to $f"
+}
+
+case ${1:-} in
+    fetch) shift; cmd_fetch "$@" ;;
+    image) shift; cmd_image "$@" ;;
+    boot) shift; cmd_boot "$@" ;;
+    deploy) shift; cmd_deploy "$@" ;;
+    run) shift; cmd_run "$@" ;;
+    stop) shift; cmd_stop "$@" ;;
+    off) shift; cmd_off "$@" ;;
+    ssh) shift; guest "$@" ;;
+    pull-policy) shift; cmd_pull_policy "$@" ;;
+    *) sed -n '2,/^set -euo/p' "$0" | grep '^#' | sed 's/^# \{0,1\}//'; exit 2 ;;
+esac

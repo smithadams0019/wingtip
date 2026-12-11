@@ -1,0 +1,9 @@
+# src_s  utc        range_nm  gap_ft  own_ft  heli_ft  note
+ 120.00  18:59:14Z    7.70    1900    2175      275  outside the 6 nm ring
+ 166.00  19:00:00Z    4.62    1280    1555      275  hollow diamond -13 on the glass (take frame, src 165.9)
+ 205.59  19:00:39Z    2.00     800    1075      275  TA by zone (alert log TA 205.590)
+         panel on glass: level=2 TA TRP2 12 O'CLOCK LOW 2.0 NM rel_alt=-798ft ZONE IN 26 S trip=ZONE
+ 220.98  19:00:54Z    1.02     639     889      250  TCAS test trips too (BY TCAS)
+         panel on glass: level=2 TA TRP2 1 O'CLOCK LOW 1.0 NM rel_alt=-625ft TAU 16 S trip=TCAS
+ 240.00  19:01:14Z    0.35     391     641      250  closest approach (results/dca_pairs.json)
+ 245.60  19:01:19Z    0.69     289     550      261  clear (alert log CLR 245.600)

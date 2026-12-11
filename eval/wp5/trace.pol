@@ -1,0 +1,11 @@
+# WP5 latency-measurement overlay, appended to platform/secpol/wingtip.pol ONLY for the trace
+# image built by eval/wp5/trace_image.sh. The shipped image grants `trace` to nobody, so on it
+# tracelogger is refused (tracelog_start: Operation not permitted) and TraceEvent() inserts
+# do nothing. This overlay adds exactly that: the five Wingtip processes on the frame-to-TA path
+# may insert their user events (codes 100-106), and root's login may run tracelogger.
+allow wt_rf1090_t self:ability { trace };
+allow wt_decode_t self:ability { trace };
+allow wt_track_t self:ability { trace };
+allow wt_alert_t self:ability { trace };
+allow wt_annunc_t self:ability { trace };
+allow user_root_t self:ability { trace mem_phys mem_special mem_lock };

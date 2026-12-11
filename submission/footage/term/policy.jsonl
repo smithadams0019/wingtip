@@ -1,0 +1,25 @@
+{"t": 1797000424.161, "src": "guest", "line": "# uname -a"}
+{"t": 1797000424.282, "src": "guest", "line": "QNX wingtip 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64"}
+{"t": 1797000424.807, "src": "guest", "line": "# secpol -Q"}
+{"t": 1797000424.927, "src": "guest", "line": "policy id:badf6a08 (immutable)"}
+{"t": 1797000425.45, "src": "guest", "line": "# pidin arg | grep -m1 procnto"}
+{"t": 1797000425.564, "src": "guest", "line": "       1 procnto-smp-instr -P 17 -mr -d 0777 -u 0777 "}
+{"t": 1797000426.089, "src": "host", "line": "host$ platform/wt run stack -o a53774 -e 15"}
+{"t": 1797000428.1, "src": "host", "line": "   20482 slm                slm_t                     0 RECEIVE       "}
+{"t": 1797000428.1, "src": "host", "line": "  876568 slm                wt_slm_t                  0 RECEIVE       "}
+{"t": 1797000428.1, "src": "host", "line": "  892956 track              wt_track_t             2303 RECEIVE       "}
+{"t": 1797000428.1, "src": "host", "line": "  892957 annunciator        wt_annunc_t            2306 RECEIVE       "}
+{"t": 1797000428.1, "src": "host", "line": "  892958 rf1090             wt_rf1090_t            2301 RECEIVE       "}
+{"t": 1797000428.1, "src": "host", "line": "  892959 alert              wt_alert_t             2304 RECEIVE       "}
+{"t": 1797000428.1, "src": "host", "line": "  892960 decode             wt_decode_t            2302 REPLY         "}
+{"t": 1797000428.1, "src": "host", "line": "  892961 panel              wt_panel_t             2305 NANOSLEEP     "}
+{"t": 1797000428.101, "src": "host", "line": "wt: stack up (ownship a53774, field elevation 15 ft)"}
+{"t": 1797000428.624, "src": "guest", "line": "# pidin -F \"%a %N %_ %U\" | grep -E \"rf1090|decode|track|alert|annunc|panel|ham\" | sort -u -k1,1 | sort -k2"}
+{"t": 1797000428.752, "src": "guest", "line": "  892959 alert              wt_alert_t             2304"}
+{"t": 1797000428.752, "src": "guest", "line": "  892957 annunciator        wt_annunc_t            2306"}
+{"t": 1797000428.752, "src": "guest", "line": "  892960 decode             wt_decode_t            2302"}
+{"t": 1797000428.752, "src": "guest", "line": "  892955 ham                wt_ham_t                  0"}
+{"t": 1797000428.752, "src": "guest", "line": "  888858 ham                wt_ham_t__run             0"}
+{"t": 1797000428.752, "src": "guest", "line": "  892961 panel              wt_panel_t             2305"}
+{"t": 1797000428.752, "src": "guest", "line": "  892958 rf1090             wt_rf1090_t            2301"}
+{"t": 1797000428.752, "src": "guest", "line": "  892956 track              wt_track_t             2303"}

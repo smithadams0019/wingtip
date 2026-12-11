@@ -1,0 +1,4 @@
+# 2026-12-11T19:59:23Z git 8625d1a
+# eval/wp5/mid_encounter.sh ./data/raw/replay/dca-190114-a53774-a46ef4.avr hang-decode 195 results/ablation/no-ham/run
+# WT_VM=~/wingtip-vm/vm17 WT_PORT=2289 WT_FEED_PRIO=default; action at source 195 s = 187.27 s after the first frame (7.730 s)
+# ablation: SLM template results/ablation/no-ham/wingtip-noham.slm

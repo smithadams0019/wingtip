@@ -1,0 +1,42 @@
+# Item 1: all 35 replays on QNX (secure image, combined mode, full stack under SLM), scored and compared
+# with the host wt_sim run of the same core code (after the own-gap fix 3b38ed0).
+# Commands:
+#   WT_SPEED=1 eval/wp5/run_all.sh results/wp5/replays data/raw/replay/ra-*.avr   (first 9 RA, stopped when the coordinator asked for speed)
+#   WT_SPEED=1 eval/wp5/run_all.sh results/wp5/replays data/raw/replay/dca-*.avr
+#   WT_SPEED=4 eval/wp5/run_all.sh results/wp5/replays data/raw/replay/ra-*.avr   (the remaining 24 RA)
+#   python3 eval/score_ra.py --pairs results/ra_pairs.json  --alerts results/wp5/replays --label "QNX secure combined ..." --out results/ra_scores.json
+#   python3 eval/score_ra.py --pairs results/dca_pairs.json --alerts results/wp5/replays --label "QNX secure combined (DCA pairs at 1x)" --out results/dca_scores.json
+#   python3 eval/wp5/compare_host.py --qnx results/ra_scores.json --host results/wp5/host-own-gap/ra_scores_combined.json --rates results/wp5/replays/rates.txt --out results/wp5/qnx_vs_host_ra.json
+#   (same for dca -> results/wp5/qnx_vs_host_dca.json)
+
+RA encounters (33): QNX 32 TA before the real RA, 1 after, 0 none; median lead 13.8 s (min 0.9, max 38.8).
+  Host, same code: 32 / 1 / 0, median 14.7 s.   (The brief's "32 of 33, median 11.9 s" is the host before
+  the own-gap fix; that fix alone moved the host median to 14.7 s, see results/wp5/host-own-gap/.)
+DCA pairs (2, both at 1x): TA 8.1 s and 34.4 s before closest approach, identical to the host.
+Every run: alerter deadline misses 0 (50 ms deadline, 100 ms tick), SLM kills 0, rf1090 bad lines 0.
+
+Per encounter (results/wp5/qnx_vs_host_ra.json):
+- All 11 runs at 1x (9 RA + 2 DCA): TA time identical to the host to the 0.1 s the scorer keeps.
+- 24 RA at 4x: 17 identical, 1 later by 0.4 s (one 4x tick = 0.4 s of source time), 6 later by 2.1-5.8 s:
+  ra-165518 +5.8, ra-181444 +3.0, ra-190521 +2.5, ra-203945 +2.1, ra-223559 +2.2, ra-224923 +2.3.
+
+Why the 6 differ: the tracker projects every track to "newest frame time + wall seconds since that
+frame arrived" (src/qnx/track.c send_snapshot). At 4x the frames come four times faster but the
+projection still advances one source second per wall second, so between two fixes the tracks are
+projected only a quarter as far as in real time. In those 6 encounters the host (and the 1x run) raised
+the TA from a projected state between fixes; at 4x it comes only at the next fix, which is the 2-6 s
+gap between ADS-B Exchange trace points. Each one is later by about one fix interval, never earlier, and
+no TA is missed. This is a property of replaying faster than real time, not of the QNX build.
+Check: the 6 are re-run at 1x into results/wp5/replays-1x-check/ (see that directory's alert logs and the
+comparison appended below when it finishes).
+
+## 1x re-check of the six (WT_SPEED=1 eval/wp5/run_all.sh results/wp5/replays-1x-check <the 6 replays>)
+id                        host TA   QNX 1x TA  QNX 4x TA
+ra-165518-ab3655-a4495c   201.560   201.560    207.400
+ra-181444-acaa1c-a09b53   219.480   219.480    222.490
+ra-190521-ac7fd8-a5a15c   226.040   226.040    228.490
+ra-203945-a16621-a433d2   230.250   230.250    232.340
+ra-223559-aab38f-a4870d   222.660   222.660    224.920
+ra-224923-ac1f98-a7df61   201.780   201.780    204.140
+All six match the host exactly at 1x: the 4x differences come from the replay rate, not from QNX.
+Scored with these six at 1x (results/wp5/ra_scores_with_1x_check.json): 32 of 33 before the RA, median 14.7 s as on the host; min 0.9 s vs 1.3 s on the host, from ra-195857 still at 4x (+0.4 s = one 4x tick). results/ra_scores.json stays the run as made (9 at 1x, 24 at 4x: median 13.8 s).

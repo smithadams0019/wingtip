@@ -1,0 +1,17 @@
+# 2026-12-11T19:59:23Z git 8625d1a eval/ablate/ablate.sh no-ham results/ablation/no-ham (WT_VM=~/wingtip-vm/vm17 WT_PORT=2289)
+# diff shipped -> ablated:
+#   22,29d21
+#   <   <SLM:component name="ham">
+#   <     <SLM:command>/bin/sh</SLM:command>
+#   <     <SLM:args>-c "umask 002; exec /system/bin/ham -G 2312 -f /data/wingtip/log/ham.log -t shortabs"</SLM:args>
+#   <     <SLM:user>0:2312</SLM:user>
+#   <     <SLM:type>wt_ham_t</SLM:type>
+#   <     <SLM:waitfor wait="pathname" polltime="50:10000">/proc/ham</SLM:waitfor>
+#   <     <SLM:repair backoff="1">restart</SLM:repair>
+#   <   </SLM:component>
+#   32d23
+#   <     <SLM:depend>ham</SLM:depend>
+#   44d34
+#   <     <SLM:depend>ham</SLM:depend>
+#   70d59
+#   <     <SLM:depend>ham</SLM:depend>

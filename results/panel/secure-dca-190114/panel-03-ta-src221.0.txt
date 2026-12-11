@@ -1,0 +1,4 @@
+screenshot /data/wingtip/log/panel/panel-03-ta-src221.0.ppm
+source screen_read_window() on the panel window, 1280x800
+src_s 220.980 tick 2149 mode COMBINED sl 2
+level=2 TA TRP2 1 O'CLOCK LOW 1.0 NM rel_alt=-625ft TAU 16 S trip=TCAS

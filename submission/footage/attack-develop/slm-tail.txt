@@ -1,0 +1,2 @@
+slm: Component 'alert' (pid 1019936) terminated by uncaught signal 9
+slm: Component 'decode' (pid 1019937) terminated by uncaught signal 9

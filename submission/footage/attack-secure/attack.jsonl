@@ -1,0 +1,3 @@
+{"t": 1797003367.25, "line": "wt_spin uid=1000 thread=0 want=FIFO/63 refused errno=1 (Operation not permitted)"}
+{"t": 1797003367.25, "line": "wt_spin uid=1000 thread=1 want=FIFO/63 refused errno=1 (Operation not permitted)"}
+{"t": 1797003367.25, "line": "exit=3"}

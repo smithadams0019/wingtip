@@ -1,0 +1,6 @@
+# 2026-12-11T19:48:03Z git f1bec43 eval/ablate/ablate.sh tcas-only results/ablation/tcas-only (WT_VM=~/wingtip-vm/vm17 WT_PORT=2289)
+# diff shipped -> ablated:
+#   59c59
+#   <     <SLM:args>-o @OWNSHIP@ -e @ELEV_FT@ -P wt_panel_t -l /data/wingtip/log/alert/alerts.txt</SLM:args>
+#   ---
+#   >     <SLM:args>-m tcas -o @OWNSHIP@ -e @ELEV_FT@ -P wt_panel_t -l /data/wingtip/log/alert/alerts.txt</SLM:args>

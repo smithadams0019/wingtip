@@ -1,0 +1,2 @@
+# 2026-12-11T10:02:31Z WT_MODE=lowalt src/tools/wp3_e2e.sh 2283 data/raw/replay/ra-023855-a1270b-a19b18.avr results/wp3/e2e-ra-023855-lowalt (collection step re-run by hand after the script stopped on slay exit status; fixed in the next commit)
+# git a8579b1

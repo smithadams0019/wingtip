@@ -1,0 +1,2 @@
+# 2026-12-11T10:33:48Z host: WT_VM=~/wingtip-vm/vm WT_PORT=2283 WT_RESULTS=results/wp3/secure platform/wt off; boot; run replay data/raw/replay/ra-023855-a1270b-a19b18.avr (binaries from git dea0b79, deployed with platform/wt deploy)
+# component logs are appended across guest boots of the same disk (earlier lines are from the probe run and the cached-verdict build)

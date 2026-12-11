@@ -1,0 +1,21 @@
+{"t": 1797000438.512, "src": "guest", "line": "# cd /data/wingtip/bin; id -u; ./wt_probe -f -s -a; echo exit=$?"}
+{"t": 1797000438.673, "src": "guest", "line": "0"}
+{"t": 1797000438.676, "src": "guest", "line": "wt_probe uid=0 type=(none)"}
+{"t": 1797000438.676, "src": "guest", "line": "connect wingtip/track: Operation not permitted"}
+{"t": 1797000438.676, "src": "guest", "line": "annunciator set: Operation not permitted"}
+{"t": 1797000438.676, "src": "guest", "line": "exit=2"}
+{"t": 1797000439.202, "src": "guest", "line": "# cd /data/wingtip/bin; on -T wt_slm_t on -T wt_alert_t ./wt_probe -f -s -a; echo exit=$?"}
+{"t": 1797000439.327, "src": "guest", "line": "wt_probe uid=0 type=(none)"}
+{"t": 1797000439.327, "src": "guest", "line": "feed to wingtip/track: Operation not permitted"}
+{"t": 1797000439.327, "src": "guest", "line": "snapshot from wingtip/track: accepted"}
+{"t": 1797000439.327, "src": "guest", "line": "annunciator set: accepted"}
+{"t": 1797000439.327, "src": "guest", "line": "exit=1"}
+{"t": 1797000439.853, "src": "guest", "line": "# cd /data/wingtip/bin; on -T wt_slm_t on -T wt_decode_t ./wt_probe -f -s -a; echo exit=$?"}
+{"t": 1797000439.972, "src": "guest", "line": "wt_probe uid=0 type=(none)"}
+{"t": 1797000439.973, "src": "guest", "line": "feed to wingtip/track: accepted"}
+{"t": 1797000439.973, "src": "guest", "line": "snapshot from wingtip/track: Operation not permitted"}
+{"t": 1797000439.973, "src": "guest", "line": "open /dev/annunciator: Operation not permitted"}
+{"t": 1797000439.973, "src": "guest", "line": "exit=2"}
+{"t": 1797000440.502, "src": "guest", "line": "# /data/wingtip/bin/wt_stat /dev/annunciator"}
+{"t": 1797000440.62, "src": "guest", "line": "/dev/rf1090 frames_in=0 bad_lines=0 long_lines=0 overruns=0 readers=2 blocked=1"}
+{"t": 1797000440.62, "src": "guest", "line": "/dev/annunciator level=0 icao=000000 chimes=0 speaker=1 commands=2 refused=1"}

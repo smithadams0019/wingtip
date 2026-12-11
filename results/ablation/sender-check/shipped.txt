@@ -1,0 +1,11 @@
+=== shipped build
+$ (root -> type wt_panel_t, uid 2305, gid 2311) wt_probe -a
+wt_probe uid=2305 type=(none)
+annunciator set: Operation not permitted
+exit=1
+$ cat /dev/annunciator; wt_stat /dev/annunciator
+NONE 000000 src=-1.000 n_ta=0 chimes=0 speaker=yes
+/dev/rf1090 frames_in=0 bad_lines=0 long_lines=0 overruns=0 readers=2 blocked=1
+/dev/annunciator level=0 icao=000000 chimes=0 speaker=1 commands=1 refused=1
+$ pidin: annunciator arguments
+ 5812253 annunciator -s -A wt_alert_t -o 2306 -g 2311 -m 0660 

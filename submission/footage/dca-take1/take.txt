@@ -1,0 +1,6 @@
+# take 2026-12-11T11:03:48Z window 0x1600009 replay dca-190114-a53774-a46ef4
+# guest: QNX wingtip 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64; policy id:badf6a08 (immutable)
+# host t0 1796987028.424160937
+# play start 1796987031.430418956
+# play end 1796987322.463429048
+# done 1796987334.558081214

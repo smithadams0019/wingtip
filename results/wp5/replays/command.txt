@@ -1,0 +1,7 @@
+# 2026-12-11T10:49:39Z git 3fd7395 eval/wp5/run_all.sh results/wp5/replays (35 replays)
+# 2026-12-11T14:22:14Z git b31b863 eval/wp5/run_all.sh results/wp5/replays (2 replays, WT_SPEED=1)
+# 2026-12-11T14:22:15Z git b31b863 eval/wp5/run_all.sh results/wp5/replays (33 replays, WT_SPEED=4)
+# 2026-12-11T14:52:33Z git 4e0d333 eval/wp5/run_all.sh results/wp5/replays (2 replays, WT_SPEED=1)
+# 2026-12-11T14:52:34Z git 4e0d333 eval/wp5/run_all.sh results/wp5/replays (33 replays, WT_SPEED=4)
+# 2026-12-11T14:52:53Z git 968b930 eval/wp5/run_all.sh results/wp5/replays (2 replays, WT_SPEED=1)
+# 2026-12-11T15:03:35Z git e6b5ac3 eval/wp5/run_all.sh results/wp5/replays (33 replays, WT_SPEED=4)

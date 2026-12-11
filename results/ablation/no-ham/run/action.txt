@@ -1,0 +1,9 @@
+$ on -T wt_ctl_t wt_faultwatch -n decode -s STOP -t 20      (at source 195 s)
+name=decode signal=STOP old_pid=929822 new_pid=0 signal_unix=1797019352.755 gone_ms=-1.0 new_ms=-1.0
+exit=1
+$ HAM entities and Wingtip processes 3 s later
+ls: /proc/ham: No such file or directory
+
+  929821 alert              wt_alert_t             2304
+  929822 decode             wt_decode_t            2302
+  929823 panel              wt_panel_t             2305

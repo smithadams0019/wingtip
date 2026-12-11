@@ -1,0 +1,4 @@
+QNX wingtip 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+policy id:badf6a08 (immutable)
+       1 procnto-smp-instr -P 17 -mr -d 0777 -u 0777 
+uid=1000(qnxuser) gid=1000(qnxuser) groups=1000(qnxuser)

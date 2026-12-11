@@ -1,0 +1,42 @@
+MIT License
+
+Copyright (c) 2026 the Wingtip contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+Third-party code and data (not part of this licence)
+
+This repository contains only Wingtip's own code. Nothing below is committed;
+`platform/wt fetch` and the scripts under data/ and eval/ download it, and each
+keeps its own licence and notices:
+
+- dump1090: the qnx-ports fork of antirez/dump1090, commit pinned in
+  platform/ports/sources.lock, BSD-3-Clause. Built unmodified from its own
+  checkout, so its LICENSE file and every copyright notice in its sources stay
+  with it. Its testfiles/modes1.bin (real 1090 MHz IQ samples) ships with it.
+- QNX packages from the QNX open-source package repository (Screen, EGL, GLES,
+  Vulkan, libdrm: LicenseRef-QDL-Non-Commercial; rtl-sdr: GPL-2.0-or-later;
+  libusb: LGPL-2.1-or-later), listed with checksums in
+  platform/ports/sources.lock. They go into the QEMU image only.
+- ADS-B Exchange sample data (1 Jan 2025): offered free "for testing and
+  evaluation" with no open licence stated, so it is never redistributed here;
+  data/adsbx.py fetches it. See data/SOURCES.md.
+- The DF17 test vectors in eval/df17enc/test_df17.c are quoted from Junzi Sun,
+  "The 1090 MHz Riddle" (https://mode-s.org/1090mhz/).

@@ -1,0 +1,6 @@
+# alert mode combined ownship a1aa4e elev_ft 487 period_ms 100 deadline_ms 50 prio 30
+# alert ticks=100 late_max_us=326 decide_max_us=435 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=5 n_ta=0 targets=2 src=74.200
+# alert ticks=200 late_max_us=306 decide_max_us=345 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=5 n_ta=0 targets=2 src=172.940
+TA 240.560 a1aa4e a59529 2.295 -522 27.6 sl=4 seq=235 t_entry=-1.0 by=tcas
+CLR 264.520 a1aa4e a59529
+# alert ticks=300 late_max_us=297 decide_max_us=411 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=4 n_ta=0 targets=2 src=274.580

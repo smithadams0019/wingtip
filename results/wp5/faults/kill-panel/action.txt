@@ -1,0 +1,8 @@
+$ on -T wt_ctl_t wt_faultwatch -n panel -s KILL -t 20      (at source 212 s)
+name=panel signal=KILL old_pid=42487841 new_pid=42684449 signal_unix=1797004687.148 gone_ms=9.8 new_ms=1005.8
+exit=0
+$ HAM entities and Wingtip processes 3 s later
+alert decode panel 
+42487839 alert              wt_alert_t             2304
+42487840 decode             wt_decode_t            2302
+42684449 panel              wt_panel_t             2305

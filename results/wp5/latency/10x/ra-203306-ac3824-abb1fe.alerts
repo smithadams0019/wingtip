@@ -1,0 +1,8 @@
+# alert mode combined ownship ac3824 elev_ft -115 period_ms 100 deadline_ms 50 prio 30
+# alert ticks=100 late_max_us=1809 decide_max_us=1830 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=6 n_ta=0 targets=1 src=79.100
+# alert ticks=200 late_max_us=620 decide_max_us=647 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=5 n_ta=0 targets=2 src=179.020
+TA 223.850 ac3824 abb1fe 4.857 -483 40.0 sl=5 seq=152 t_entry=-1.0 by=tcas
+CLR 252.720 ac3824 abb1fe
+TA 256.550 ac3824 abb1fe 1.210 -626 15.7 sl=5 seq=267 t_entry=-1.0 by=tcas
+CLR 270.420 ac3824 abb1fe
+# alert ticks=300 late_max_us=843 decide_max_us=865 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=5 n_ta=0 targets=2 src=281.230

@@ -1,0 +1,5 @@
+# alert mode combined ownship a58c2e elev_ft 13 period_ms 100 deadline_ms 50 prio 30
+# alert ticks=100 late_max_us=65 decide_max_us=269 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=5 n_ta=0 targets=2 src=72.410
+# alert ticks=200 late_max_us=53 decide_max_us=87 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=4 n_ta=0 targets=2 src=175.510
+TA 221.000 a58c2e a57796 1.004 -466 38.7 sl=4 seq=378 t_entry=-1.0 by=tcas
+# alert ticks=300 late_max_us=60 decide_max_us=191 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=3 n_ta=1 targets=2 src=275.420

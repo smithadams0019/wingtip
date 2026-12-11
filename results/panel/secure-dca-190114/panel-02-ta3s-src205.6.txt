@@ -1,0 +1,4 @@
+screenshot /data/wingtip/log/panel/panel-02-ta3s-src205.6.ppm
+source screen_read_window() on the panel window, 1280x800
+src_s 205.590 tick 2025 mode COMBINED sl 3
+level=2 TA TRP2 12 O'CLOCK LOW 1.8 NM rel_alt=-738ft ZONE IN 23 S trip=ZONE

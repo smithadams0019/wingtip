@@ -1,0 +1,50 @@
+{
+ "command": "python3 eval/wp5/compare_host.py --qnx results/dca_scores.json --host results/wp5/host-own-gap/dca_scores_combined.json --rates results/wp5/replays/rates.txt --out results/wp5/qnx_vs_host_dca.json",
+ "qnx_summary": {
+  "encounters_scored": 2,
+  "not_run": 0,
+  "ta_before_event": 2,
+  "ta_after_event": 0,
+  "no_ta": 0,
+  "lead_s_median": 21.2,
+  "lead_s_min": 8.1,
+  "lead_s_max": 34.4
+ },
+ "host_summary": {
+  "encounters_scored": 2,
+  "not_run": 0,
+  "ta_before_event": 2,
+  "ta_after_event": 0,
+  "no_ta": 0,
+  "lead_s_median": 21.2,
+  "lead_s_min": 8.1,
+  "lead_s_max": 34.4
+ },
+ "unexplained": [],
+ "encounters": [
+  {
+   "id": "dca-190008-a3f8a1-a46ef4",
+   "rate_x": 1.0,
+   "host_result": "ta_before_event",
+   "host_ta_src_s": 231.9,
+   "host_lead_s": 8.1,
+   "qnx_result": "ta_before_event",
+   "qnx_ta_src_s": 231.9,
+   "qnx_lead_s": 8.1,
+   "qnx_minus_host_s": 0.0,
+   "within_tick_quantisation": true
+  },
+  {
+   "id": "dca-190114-a53774-a46ef4",
+   "rate_x": 1.0,
+   "host_result": "ta_before_event",
+   "host_ta_src_s": 205.6,
+   "host_lead_s": 34.4,
+   "qnx_result": "ta_before_event",
+   "qnx_ta_src_s": 205.6,
+   "qnx_lead_s": 34.4,
+   "qnx_minus_host_s": 0.0,
+   "within_tick_quantisation": true
+  }
+ ]
+}

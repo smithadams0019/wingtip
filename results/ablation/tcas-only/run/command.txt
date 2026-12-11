@@ -1,0 +1,4 @@
+# 2026-12-11T19:48:03Z git f1bec43
+# eval/wp5/mid_encounter.sh ./data/raw/replay/dca-190114-a53774-a46ef4.avr none 0 results/ablation/tcas-only/run
+# WT_VM=~/wingtip-vm/vm17 WT_PORT=2289 WT_FEED_PRIO=default; action at source 0 s = 0.00 s after the first frame (7.730 s)
+# ablation: SLM template results/ablation/tcas-only/wingtip-tcas.slm

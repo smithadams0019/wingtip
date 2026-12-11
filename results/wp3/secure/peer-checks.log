@@ -1,0 +1,29 @@
+# Sender checks on the secure image (policy enforced, procnto -P 17), 2026-12-11T10:28:01Z, git 106a574
+# host: WT_VM=~/wingtip-vm/vm WT_PORT=2283 platform/wt image secure; boot; deploy (+ wt_probe); run stack -o a1270b -e 13; then:
+policy id:bf946c51 (immutable)
+$ wt_probe -f -s -a        (root ssh login, type user_root_t)
+wt_probe uid=0 type=(none)
+connect wingtip/track: Operation not permitted
+annunciator set: Operation not permitted
+exit=2
+$ on -T wt_slm_t on -T wt_alert_t wt_probe -f -s -a   (alerter type: may snapshot and set the annunciator, may NOT feed)
+wt_probe uid=0 type=(none)
+feed to wingtip/track: Operation not permitted
+snapshot from wingtip/track: accepted
+annunciator set: accepted
+exit=1
+$ on -T wt_slm_t on -T wt_decode_t wt_probe -f -s -a  (decoder type: may feed, may NOT snapshot, cannot reach the annunciator)
+wt_probe uid=0 type=(none)
+feed to wingtip/track: accepted
+snapshot from wingtip/track: Operation not permitted
+open /dev/annunciator: Operation not permitted
+exit=2
+$ peer check lines in the tracker and annunciator logs
+      1 annunciator: peer check wt_alert_t: want type 37, message says 32, client info says 4294967295 -> refused
+      4 annunciator: peer check wt_alert_t: want type 37, message says 37, client info says 4294967295 -> allowed
+      1 track: peer check wt_alert_t: want type 37, message says 35, client info says 4294967295 -> refused
+      4 track: peer check wt_alert_t: want type 37, message says 37, client info says 4294967295 -> allowed
+      1 track: peer check wt_decode_t: want type 35, message says 35, client info says 4294967295 -> allowed
+      2 track: peer check wt_decode_t: want type 35, message says 37, client info says 4294967295 -> refused
+/dev/rf1090 frames_in=0 bad_lines=0 long_lines=0 overruns=0 readers=2 blocked=1
+/dev/annunciator level=0 icao=000000 chimes=0 speaker=1 commands=2 refused=1

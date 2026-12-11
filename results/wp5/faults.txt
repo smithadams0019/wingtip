@@ -1,0 +1,31 @@
+# Item 3: faults mid-encounter on the secure image (policy enforced, procnto -P 17), full stack under SLM,
+# real encounter dca-190114 (United A320 landing at DCA vs the AW139 TRP2), replayed at 1x.
+# Commands (each run's command.txt has the exact line and git commit):
+#   eval/wp5/mid_encounter.sh data/raw/replay/dca-190114-a53774-a46ef4.avr kill-decode 195 results/wp5/faults/kill-decode
+#   eval/wp5/mid_encounter.sh data/raw/replay/dca-190114-a53774-a46ef4.avr hang-decode 195 results/wp5/faults/hang-decode
+#   eval/wp5/mid_encounter.sh data/raw/replay/dca-190114-a53774-a46ef4.avr kill-panel  212 results/wp5/faults/kill-panel
+# The fault is sent by eval/wp5/wt_faultwatch (root in type wt_ctl_t), which polls /proc every 5 ms for
+# the old process to go and a new one with the same name to appear. Baseline (no fault): the batch run
+# results/wp5/replays/dca-190114-a53774-a46ef4.alerts: TA 205.590 by=zone, CLR 245.600, 1 chime.
+
+fault (source time)            old process gone   replacement running   TA raised          alerting during the fault
+kill -9 decode (195 s,         8.7 ms             1,007.7 ms after      205.590, as        31 windows, 0 deadline misses,
+  10.6 s before the TA)                           SIGKILL (SLM)         baseline           worst decision 5.9 ms
+SIGSTOP decode (195 s)         2,849 ms: HAM's    3,852 ms after        205.590, as        31 windows, 0 misses,
+                               SIGKILL after 3    SIGSTOP (SLM)         baseline           worst decision 2.1 ms
+                               missed 250-ms-
+                               paced beats
+kill -9 panel (212 s, while    9.8 ms             1,005.8 ms after      205.590, as        31 windows, 0 misses,
+  the TA was showing)                             SIGKILL (SLM)         baseline;          worst decision 1.4 ms
+                                                                        new panel: link up,
+                                                                        TA back on glass
+
+In all three: one TA episode 205.59-245.60 (same as the baseline), annunciator chimes=1 refused=0,
+rf1090 frames_in=436 bad_lines=0 overruns=0, the replacement registered with HAM again (/proc/ham lists
+alert decode panel 3 s later). The ~1.0 s restart is SLM's repair backoff (backoff="1" in
+platform/slm/wingtip.slm). rf1090 starts a new reader at the next frame to arrive, so frames that came in while the decoder was
+down are not decoded: by the replay's timestamps 0 frames fell in the 1.0 s kill gap (195.0-196.0 s) and
+4 (one position fix, 4 messages) in the 3.9 s hang gap (195.0-198.9 s); counts from
+`awk` over the replay timestamps, the gap ends when the new decoder opens /dev/rf1090. The tracker coasted the two tracks over the gap and the
+alerter kept ticking on its state the whole time (it does not depend on the decoder or the panel being up).
+Panel restart (logs.txt): "panel: alerter link up", then "on glass ... level=2 TA TRP2 12 O'CLOCK LOW 1.5 NM".

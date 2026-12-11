@@ -1,0 +1,146 @@
+ra-001839-a19f29-a05458 TA 228.720 a19f29 a05458 2.083 -518 25.6 sl=3 seq=295 t_entry=-1.0 by=tcas CLR 256.930 a19f29 a05458 
+ra-020959-a3a5cf-ab473e TA 224.210 a3a5cf ab473e 1.453 -754 25.8 sl=3 seq=268 t_entry=-1.0 by=tcas CLR 258.050 a3a5cf ab473e 
+ra-023855-a1270b-a19b18 TA 104.780 a1270b a19b18 1.491 299 33.4 sl=4 seq=209 t_entry=-1.0 by=tcas CLR 135.860 a1270b a19b18 
+ra-032030-a1e9ac-ac9a72 TA 224.570 a1e9ac ac9a72 0.817 -849 29.4 sl=3 seq=146 t_entry=-1.0 by=tcas CLR 255.370 a1e9ac ac9a72 
+ra-044237-a3457b-a35e49 TA 229.640 a3457b a35e49 5.105 3275 34.1 sl=5 seq=380 t_entry=-1.0 by=tcas CLR 254.160 a3457b a35e49 
+ra-055822-a58c2e-a57796 TA 221.000 a58c2e a57796 1.005 -466 38.7 sl=4 seq=378 t_entry=-1.0 by=tcas CLR 297.100 a58c2e a57796 
+ra-124046-a92c9d-a02a0d TA 218.900 a92c9d a02a0d 0.644 293 32.9 sl=2 seq=222 t_entry=30.0 by=zone CLR 261.680 a92c9d a02a0d 
+ra-125849-a7cf16-a02a0d TA 224.620 a7cf16 a02a0d 0.589 221 26.9 sl=2 seq=197 t_entry=-1.0 by=tcas CLR 265.530 a7cf16 a02a0d 
+ra-130055-a1aa4e-a59529 TA 233.790 a1aa4e a59529 2.725 -501 30.9 sl=4 seq=228 t_entry=-1.0 by=tcas 
+scp: write remote "/data/wingtip/share/replays/ra-145255-a3acc3-a7e941.avr": Failure
+scp: remote fsetstat: Failure
+scp: failed to upload file ./data/raw/replay/ra-145255-a3acc3-a7e941.avr to /data/wingtip/share/replays/
+scp: dest open "/data/wingtip/share/replays/dca-190008-a3f8a1-a46ef4.avr": Failure
+scp: failed to upload file data/raw/replay/dca-190008-a3f8a1-a46ef4.avr to /data/wingtip/share/replays/
+scp: write remote "/data/wingtip/share/replays/ra-145255-a3acc3-a7e941.avr": Failure
+scp: remote fsetstat: Failure
+scp: failed to upload file data/raw/replay/ra-145255-a3acc3-a7e941.avr to /data/wingtip/share/replays/
+BATCH-DONE
+/data/wingtip/share/replays/ra-145255-a3acc3-a7e941.avr
+dca-190008-a3f8a1-a46ef4 TA 231.880 a3f8a1 a46ef4 1.097 -71 20.0 sl=2 seq=369 t_entry=-1.0 by=tcas CLR 242.840 a3f8a1 a46ef4 
+/data/wingtip/share/replays/dca-190008-a3f8a1-a46ef4.avr
+/data/wingtip/log/panel/panel-01-ta-src231.9.ppm
+/data/wingtip/log/panel/panel-02-ta3s-src234.7.ppm
+/data/wingtip/log/panel/panel-03-ta-src240.0.ppm
+/data/wingtip/log/panel/panel-04-ta3s-src242.8.ppm
+dca-190114-a53774-a46ef4 TA 205.590 a53774 a46ef4 1.996 -798 30.7 sl=3 seq=278 t_entry=26.4 by=zone CLR 245.600 a53774 a46ef4 
+/data/wingtip/share/replays/dca-190114-a53774-a46ef4.avr
+/data/wingtip/log/panel/panel-01-ta-src205.6.ppm
+/data/wingtip/log/panel/panel-02-ta3s-src205.6.ppm
+/data/wingtip/log/panel/panel-03-ta-src221.0.ppm
+/data/wingtip/log/panel/panel-04-ta3s-src221.0.ppm
+ra-145255-a3acc3-a7e941 TA 234.510 a3acc3 a7e941 1.703 -493 19.8 sl=3 seq=347 t_entry=-1.0 by=tcas CLR 260.790 a3acc3 a7e941 
+/data/wingtip/share/replays/ra-145255-a3acc3-a7e941.avr
+/data/wingtip/log/panel/panel-01-ta-src234.5.ppm
+/data/wingtip/log/panel/panel-02-ta3s-src246.8.ppm
+ra-164923-a5d1f7-ac1675 TA 232.990 a5d1f7 ac1675 1.280 560 28.9 sl=3 seq=260 t_entry=25.0 by=zone CLR 254.980 a5d1f7 ac1675 
+/data/wingtip/share/replays/ra-164923-a5d1f7-ac1675.avr
+/data/wingtip/log/panel/panel-01-ta-src233.0.ppm
+/data/wingtip/log/panel/panel-02-ta3s-src245.5.ppm
+ra-165518-ab3655-a4495c TA 207.400 ab3655 a4495c 1.105 -331 34.1 sl=4 seq=372 t_entry=29.1 by=both CLR 299.650 ab3655 a4495c 
+/data/wingtip/share/replays/ra-165518-ab3655-a4495c.avr
+/data/wingtip/log/panel/panel-01-ta-src207.4.ppm
+/data/wingtip/log/panel/panel-02-ta3s-src215.4.ppm
+ra-174519-a57e0e-ab89c1 TA 218.710 a57e0e ab89c1 0.732 -633 31.3 sl=3 seq=215 t_entry=-1.0 by=tcas CLR 234.380 a57e0e ab89c1 
+/data/wingtip/share/replays/ra-174519-a57e0e-ab89c1.avr
+/data/wingtip/log/panel/panel-01-ta-src218.7.ppm
+/data/wingtip/log/panel/panel-02-ta3s-src222.6.ppm
+/data/wingtip/log/panel/panel-03-ta-src250.9.ppm
+/data/wingtip/log/panel/panel-04-ta3s-src262.0.ppm
+ra-175013-a36212-a6da85 TA 230.440 a36212 a6da85 2.636 519 30.7 sl=4 seq=314 t_entry=-1.0 by=tcas CLR 271.240 a36212 a6da85 
+/data/wingtip/share/replays/ra-175013-a36212-a6da85.avr
+/data/wingtip/log/panel/panel-01-ta-src230.4.ppm
+/data/wingtip/log/panel/panel-02-ta3s-src242.3.ppm
+/data/wingtip/log/panel/panel-03-ta-src266.0.ppm
+ra-181444-acaa1c-a09b53 TA 222.490 acaa1c a09b53 3.935 -825 39.0 sl=5 seq=266 t_entry=-1.0 by=tcas CLR 261.910 acaa1c a09b53 
+/data/wingtip/share/replays/ra-181444-acaa1c-a09b53.avr
+/data/wingtip/log/panel/panel-01-ta-src222.5.ppm
+/data/wingtip/log/panel/panel-02-ta3s-src231.2.ppm
+/data/wingtip/log/panel/panel-03-ta-src245.4.ppm
+/data/wingtip/log/panel/panel-04-ta3s-src256.9.ppm
+ra-181719-a38d34-a4e4fc TA 240.070 a38d34 a4e4fc 2.809 -475 25.8 sl=4 seq=228 t_entry=-1.0 by=tcas CLR 276.350 a38d34 a4e4fc 
+/data/wingtip/share/replays/ra-181719-a38d34-a4e4fc.avr
+/data/wingtip/log/panel/panel-01-ta-src240.1.ppm
+/data/wingtip/log/panel/panel-02-ta3s-src252.5.ppm
+/data/wingtip/log/panel/panel-03-ta-src257.2.ppm
+/data/wingtip/log/panel/panel-04-ta-src265.9.ppm
+ra-184748-ab9b13-a54e8f TA 206.980 ab9b13 a54e8f 4.803 1024 39.9 sl=5 seq=401 t_entry=-1.0 by=tcas CLR 219.990 ab9b13 a54e8f 
+/data/wingtip/share/replays/ra-184748-ab9b13-a54e8f.avr
+/data/wingtip/log/panel/panel-01-ta-src207.0.ppm
+/data/wingtip/log/panel/panel-02-ta3s-src216.9.ppm
+/data/wingtip/log/panel/panel-03-ta-src220.7.ppm
+/data/wingtip/log/panel/panel-04-ta3s-src232.5.ppm
+ra-190521-ac7fd8-a5a15c TA 228.490 ac7fd8 a5a15c 2.127 -761 28.8 sl=4 seq=306 t_entry=-1.0 by=tcas CLR 259.360 ac7fd8 a5a15c 
+/data/wingtip/share/replays/ra-190521-ac7fd8-a5a15c.avr
+/data/wingtip/log/panel/panel-01-ta-src228.5.ppm
+/data/wingtip/log/panel/panel-02-ta3s-src240.7.ppm
+/data/wingtip/log/panel/panel-03-ta-src245.7.ppm
+/data/wingtip/log/panel/panel-04-ta-src256.9.ppm
+ra-191318-ace96d-a9848a TA 234.230 ace96d a9848a 3.916 -1730 29.0 sl=5 seq=317 t_entry=-1.0 by=tcas CLR 252.890 ace96d a9848a 
+/data/wingtip/share/replays/ra-191318-ace96d-a9848a.avr
+/data/wingtip/log/panel/panel-01-ta-src234.2.ppm
+/data/wingtip/log/panel/panel-02-ta3s-src246.1.ppm
+ra-193548-a3bebd-a92b1a TA 232.540 a3bebd a92b1a 2.314 493 21.7 sl=3 seq=267 t_entry=-1.0 by=tcas CLR 262.340 a3bebd a92b1a 
+/data/wingtip/share/replays/ra-193548-a3bebd-a92b1a.avr
+/data/wingtip/log/panel/panel-01-ta-src232.5.ppm
+/data/wingtip/log/panel/panel-02-ta-src241.1.ppm
+/data/wingtip/log/panel/panel-03-ta3s-src253.5.ppm
+/data/wingtip/log/panel/panel-04-ta-src256.2.ppm
+ra-194809-a34230-ad5147 TA 214.610 a34230 ad5147 0.439 81 33.4 sl=2 seq=222 t_entry=28.0 by=both CLR 251.840 a34230 ad5147 
+/data/wingtip/share/replays/ra-194809-a34230-ad5147.avr
+/data/wingtip/log/panel/panel-01-ta-src214.6.ppm
+/data/wingtip/log/panel/panel-02-ta3s-src226.8.ppm
+ra-195840-a01ca5-ad646e TA 201.170 a01ca5 ad646e 0.140 50 -1.0 sl=2 seq=67 t_entry=-1.0 by=tcas CLR 254.920 a01ca5 ad646e 
+/data/wingtip/share/replays/ra-195840-a01ca5-ad646e.avr
+/data/wingtip/log/panel/panel-01-ta-src201.2.ppm
+/data/wingtip/log/panel/panel-02-ta3s-src213.4.ppm
+ra-195857-a2da60-adf6f6 TA 239.090 a2da60 adf6f6 1.812 499 21.0 sl=4 seq=330 t_entry=-1.0 by=tcas CLR 254.400 a2da60 adf6f6 
+/data/wingtip/share/replays/ra-195857-a2da60-adf6f6.avr
+/data/wingtip/log/panel/panel-01-ta-src239.1.ppm
+/data/wingtip/log/panel/panel-02-ta3s-src251.3.ppm
+/data/wingtip/log/panel/panel-03-ta-src258.5.ppm
+ra-203306-ac3824-abb1fe TA 223.850 ac3824 abb1fe 4.862 -483 40.1 sl=5 seq=152 t_entry=-1.0 by=tcas CLR 252.420 ac3824 abb1fe 
+/data/wingtip/share/replays/ra-203306-ac3824-abb1fe.avr
+/data/wingtip/log/panel/panel-01-ta-src223.8.ppm
+/data/wingtip/log/panel/panel-02-ta3s-src228.2.ppm
+/data/wingtip/log/panel/panel-03-ta-src239.6.ppm
+/data/wingtip/log/panel/panel-04-ta3s-src251.8.ppm
+ra-203945-a16621-a433d2 TA 232.340 a16621 a433d2 1.270 471 24.0 sl=3 seq=309 t_entry=-1.0 by=tcas CLR 252.780 a16621 a433d2 
+/data/wingtip/share/replays/ra-203945-a16621-a433d2.avr
+/data/wingtip/log/panel/panel-01-ta-src232.3.ppm
+/data/wingtip/log/panel/panel-02-ta3s-src244.0.ppm
+ra-211654-a69b92-a46c8b TA 234.560 a69b92 a46c8b 3.068 -468 29.6 sl=5 seq=176 t_entry=-1.0 by=tcas CLR 250.230 a69b92 a46c8b 
+/data/wingtip/share/replays/ra-211654-a69b92-a46c8b.avr
+/data/wingtip/log/panel/panel-01-ta-src234.6.ppm
+/data/wingtip/log/panel/panel-02-ta3s-src246.3.ppm
+/data/wingtip/log/panel/panel-03-ta-src254.3.ppm
+/data/wingtip/log/panel/panel-04-ta3s-src266.1.ppm
+ra-215051-a3338c-a63d42 TA 235.060 a3338c a63d42 0.934 2581 17.7 sl=4 seq=409 t_entry=-1.0 by=tcas CLR 250.980 a3338c a63d42 
+/data/wingtip/share/replays/ra-215051-a3338c-a63d42.avr
+/data/wingtip/log/panel/panel-01-ta-src235.1.ppm
+/data/wingtip/log/panel/panel-02-ta3s-src247.0.ppm
+ra-222349-a496cb-ad4f98 TA 227.360 a496cb ad4f98 2.197 4 25.6 sl=3 seq=306 t_entry=22.9 by=both CLR 260.240 a496cb ad4f98 
+/data/wingtip/share/replays/ra-222349-a496cb-ad4f98.avr
+/data/wingtip/log/panel/panel-01-ta-src227.4.ppm
+/data/wingtip/log/panel/panel-02-ta3s-src239.7.ppm
+ra-223559-aab38f-a4870d TA 224.920 aab38f a4870d 1.176 -201 34.6 sl=4 seq=408 t_entry=-1.0 by=tcas CLR 257.330 aab38f a4870d 
+/data/wingtip/share/replays/ra-223559-aab38f-a4870d.avr
+/data/wingtip/log/panel/panel-01-ta-src224.9.ppm
+/data/wingtip/log/panel/panel-02-ta3s-src235.5.ppm
+ra-224608-a8a82f-a12ee0 TA 199.560 a8a82f a12ee0 0.284 25 -1.0 sl=2 seq=83 t_entry=-1.0 by=tcas CLR 213.840 a8a82f a12ee0 
+/data/wingtip/share/replays/ra-224608-a8a82f-a12ee0.avr
+/data/wingtip/log/panel/panel-01-ta-src199.6.ppm
+/data/wingtip/log/panel/panel-02-ta3s-src212.0.ppm
+/data/wingtip/log/panel/panel-03-ta-src214.2.ppm
+/data/wingtip/log/panel/panel-04-ta3s-src226.4.ppm
+ra-224923-ac1f98-a7df61 TA 204.140 ac1f98 a7df61 2.959 380 42.7 sl=5 seq=273 t_entry=-1.0 by=tcas CLR 213.810 ac1f98 a7df61 
+/data/wingtip/share/replays/ra-224923-ac1f98-a7df61.avr
+/data/wingtip/log/panel/panel-01-ta-src204.1.ppm
+/data/wingtip/log/panel/panel-02-ta-src241.1.ppm
+ra-231703-a7f308-a39245 TA 231.790 a7f308 a39245 2.147 -483 31.5 sl=4 seq=262 t_entry=-1.0 by=tcas CLR 260.050 a7f308 a39245 
+/data/wingtip/share/replays/ra-231703-a7f308-a39245.avr
+/data/wingtip/log/panel/panel-01-ta-src231.8.ppm
+/data/wingtip/log/panel/panel-02-ta-src235.7.ppm
+/data/wingtip/log/panel/panel-03-ta3s-src247.9.ppm
+ra-233957-ad7078-ac22a7 TA 236.760 ad7078 ac22a7 0.521 -496 21.7 sl=3 seq=275 t_entry=-1.0 by=tcas CLR 263.820 ad7078 ac22a7 
+BATCH-DONE

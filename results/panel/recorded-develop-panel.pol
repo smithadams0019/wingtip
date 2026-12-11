@@ -1,0 +1,818 @@
+# WARNING: Generated rules include some which may represent system or component
+# design issues. Search for WARNING in the output.
+
+# This represents a policy that should allow a system to perform all the
+# same actions as have been observed since the policy generator has been
+# running.
+
+# There have been one or more uses of secpol_resmgr_attach() that can have
+# permissions set for them in the policy. See the mount_point entries at
+# the end.
+
+# Don't want any default abilities
+type default_rules;
+allow default_rules self:ability {};
+
+type console_t;
+type default;
+type devb_t;
+type devb_t__run;
+type devc_con_t;
+type devc_con_t__run;
+type devc_pty_t;
+type devc_pty_t__run;
+type dhcpcd_t;
+type dumper_t;
+type dumper_t__run;
+type fsevmgr_t;
+type fsevmgr_t__run;
+type io_sock_t;
+type io_sock_t__run;
+type io_usb_t;
+type mqueue_t;
+type mqueue_t__run;
+type pci_server_t;
+type pipe_t;
+type pipe_t__run;
+type qconn_t;
+type random_t;
+type random_t__run;
+type screen_t;
+type screen_t__run;
+type slm_t;
+type slogger2_t;
+type slogger2_t__run;
+type ssh_t;
+type ssh_t__privsep;
+type user_root_t;
+type wt_alert_t;
+type wt_annunc_t;
+type wt_decode_t;
+type wt_feed_t;
+type wt_ham_t;
+type wt_ham_t__run;
+type wt_panel_t;
+type wt_rf1090_t;
+type wt_slm_t;
+type wt_track_t;
+
+ability iofunc/dup allow { root };
+ability vfs/mount-blk allow { root };
+ability vfs/pregrow allow { root };
+ability vfs/relearn allow { root };
+ability vfs/stats-clear allow { root };
+ability vfs/fs-control allow { root };
+ability network/privport allow { root };
+ability network/rawsocket allow { root };
+ability network/reuseport allow { root };
+ability network/ipsec allow { root };
+ability network/admin allow { root };
+ability network/jailroot allow { root nonroot };
+
+class slm {
+    query
+    control
+};
+
+# === Rules for type console_t ============
+allow console_t self:ability {
+    prot_exec
+    pgrp
+    map_fixed
+    channel_connect:devb_t,devc_con_t
+};
+
+# === Rules for type default ============
+allow_link default {
+    /proc/boot/libsecpol.so.1
+};
+
+# === Rules for type devb_t ============
+allow_attach devb_t {
+    mount:/
+    /dev/hd0
+    /dev/hd0t177
+    /dev/hd0t178
+    /dev/hd0t179
+    /boot
+    /system
+    /data
+};
+allow devb_t self:ability {
+    nonroot
+    pathspace
+    rsrcdbmgr
+    prot_exec
+    priority:0-30
+    map_fixed
+};
+allow devb_t self:ability {
+    setuid:20
+    setgid:20
+    mem_lock
+    interrupt:14-15
+    io:1
+    priority:0-21
+    public_channel
+    channel_connect:slogger2_t,pci_server_t
+    settypeid:devb_t__run
+};
+derive_type devb_t run devb_t__run;
+
+# === Rules for type devb_t__run ============
+allow_attach devb_t__run {
+    /boot
+    /system
+    /data
+};
+allow devb_t__run self:ability {
+    nonroot
+    pathspace
+    rsrcdbmgr
+    prot_exec
+    priority:0-30
+    map_fixed
+};
+allow devb_t__run self:ability {
+    setuid:20
+    setgid:20
+};
+
+# === Rules for type devc_con_t ============
+allow_attach devc_con_t {
+    /dev/ser1
+    /dev/ser2
+};
+allow devc_con_t self:ability {
+    nonroot
+    pathspace
+    rsrcdbmgr
+    prot_exec
+    interrupt:3-4
+    io:0
+    priority:0-30
+    map_fixed
+    public_channel
+    settypeid:devc_con_t__run
+};
+derive_type devc_con_t run devc_con_t__run;
+
+# === Rules for type devc_con_t__run ============
+allow devc_con_t__run self:ability {
+    nonroot
+    priority:0-30
+};
+
+# === Rules for type devc_pty_t ============
+allow_attach devc_pty_t {
+    /dev/ttyp0
+    /dev/ptyp0
+    /dev/ttyp1
+    /dev/ptyp1
+    /dev/ttyp2
+    /dev/ptyp2
+    /dev/ttyp3
+    /dev/ptyp3
+    /dev/ttyp4
+    /dev/ptyp4
+    /dev/ttyp5
+    /dev/ptyp5
+    /dev/ttyp6
+    /dev/ptyp6
+    /dev/ttyp7
+    /dev/ptyp7
+};
+allow devc_pty_t self:ability {
+    nonroot
+    pathspace
+    rsrcdbmgr
+    prot_exec
+    map_fixed
+    public_channel
+    settypeid:devc_pty_t__run
+};
+derive_type devc_pty_t run devc_pty_t__run;
+
+# === Rules for type dhcpcd_t ============
+allow dhcpcd_t self:ability {
+    nonroot
+    spawn
+    fork
+    prot_exec
+    pgrp
+    map_fixed
+    channel_connect:slogger2_t,devb_t,random_t,pipe_t,io_sock_t
+    network/privport
+    network/rawsocket
+    network/admin
+    network/jailroot
+};
+allow dhcpcd_t self:ability {
+    setuid:38
+    channel_connect:io_sock_t
+};
+
+# === Rules for type dumper_t ============
+allow_attach dumper_t {
+    dumper+:/proc/dumper
+};
+allow dumper_t self:ability {
+    nonroot
+    pathspace
+    mem_lock
+    prot_exec
+    dumper
+    priority:0-253
+    map_fixed
+    public_channel
+    channel_connect:slogger2_t,devb_t
+    settypeid:dumper_t__run
+};
+derive_type dumper_t run dumper_t__run;
+
+# === Rules for type dumper_t__run ============
+allow dumper_t__run self:ability {
+    nonroot
+    priority:0-253
+};
+
+# === Rules for type fsevmgr_t ============
+allow_attach fsevmgr_t {
+    /dev/fsmgr
+    /dev/fsnotify
+};
+allow fsevmgr_t self:ability {
+    nonroot
+    pathspace
+    prot_exec
+    map_fixed
+    public_channel
+    channel_connect:slogger2_t
+    settypeid:fsevmgr_t__run
+};
+derive_type fsevmgr_t run fsevmgr_t__run;
+
+# === Rules for type io_sock_t ============
+allow_attach io_sock_t {
+    socket+:/dev/socket/1
+    socket+:/dev/socket/2
+    socket+:/dev/socket/28
+    socket+:/dev/socket/17
+    socket+:/dev/socket/38
+    socket+:/dev/socket/27
+    /dev/tun
+    /dev/tap
+    /dev/vmnet
+    mount:/
+    /dev/io-sock
+    /dev/bpf
+    /dev/netmap
+    /dev/pfil
+    /dev/pf
+};
+allow io_sock_t self:ability {
+    nonroot
+    getid
+    pathspace
+    rlimit:14
+    mem_phys:4273537024-4273541119
+    mem_lock
+    prot_exec
+    interrupt:256-258
+    io:0
+    priority:0-21
+    map_fixed
+    public_channel
+    able_create
+    xprocess_query:33
+    channel_connect:slogger2_t,pci_server_t,devb_t,random_t,io_usb_t
+    settypeid:io_sock_t__run
+};
+derive_type io_sock_t run io_sock_t__run;
+
+# === Rules for type io_sock_t__run ============
+allow io_sock_t__run self:ability {
+    nonroot
+    getid
+    channel_connect:devb_t
+};
+
+# === Rules for type io_usb_t ============
+allow_attach io_usb_t {
+    mount+:/dev/usb/io-usb-otg
+    mount+:/dev/usb/ctrl
+    mount+:/dev/usb/devu-uhci.so
+    mount+:/dev/usb/devu-hcd-ehci.so
+    mount+:/dev/usb/devu-hcd-xhci.so
+};
+allow io_usb_t self:ability {
+    nonroot
+    pathspace
+    prot_exec
+    io:0
+    priority:0-21
+    map_fixed
+    public_channel
+    xprocess_query:44
+    channel_connect:slogger2_t,devb_t
+    xprocess_mem_read:33
+};
+
+# === Rules for type mqueue_t ============
+allow_attach mqueue_t {
+    mqueue:/
+    /dev/mqueue
+};
+allow mqueue_t self:ability {
+    nonroot
+    pathspace
+    confset:19-20,32
+    prot_exec
+    priority:0-30
+    map_fixed
+    public_channel
+    settypeid:mqueue_t__run
+};
+derive_type mqueue_t run mqueue_t__run;
+
+# === Rules for type mqueue_t__run ============
+allow mqueue_t__run self:ability {
+    nonroot
+    priority:0-30
+};
+
+# === Rules for type pci_server_t ============
+allow_attach pci_server_t {
+    all+:/dev/pci/server_id_1
+};
+allow pci_server_t self:ability {
+    nonroot
+    pathspace
+    rsrcdbmgr
+    mem_phys:0-4095,2147483648-2147487743,3758096384-3758100479,4026531840-4026535935,4273537024-4273541119
+    mem_peer:33
+    mem_lock
+    prot_exec
+    io:0
+    priority:0-21
+    map_fixed
+    public_channel
+    xprocess_query:34
+    channel_connect:slogger2_t
+};
+
+# === Rules for type pipe_t ============
+allow_attach pipe_t {
+    pipe:/
+    /dev/pipe
+};
+allow pipe_t self:ability {
+    nonroot
+    priority:0-30
+};
+allow pipe_t self:ability {
+    setuid:24
+    setgid:24
+    pathspace
+    prot_exec
+    map_fixed
+    public_channel
+    settypeid:pipe_t__run
+};
+derive_type pipe_t run pipe_t__run;
+
+# === Rules for type pipe_t__run ============
+allow pipe_t__run self:ability {
+    nonroot
+    priority:0-30
+};
+allow pipe_t__run self:ability {
+    setuid:24
+    setgid:24
+};
+
+# === Rules for type qconn_t ============
+allow_attach qconn_t {
+    /dev/profiler
+};
+allow qconn_t self:ability {
+    nonroot
+    pathspace
+    prot_exec
+    map_fixed
+    public_channel
+    channel_connect:devb_t,io_sock_t
+    xprocess_debug:29
+    xprocess_mem_read:29
+    network/jailroot
+};
+
+# === Rules for type random_t ============
+allow_attach random_t {
+    /dev/random
+    /dev/urandom
+};
+allow random_t self:ability {
+    nonroot
+    priority:0-30
+    srandom
+    channel_connect:devb_t
+    settypeid:random_t__run
+};
+allow random_t self:ability {
+    setuid:22
+    setgid:22
+    pathspace
+    mem_lock
+    prot_exec
+    map_fixed
+    public_channel
+    channel_connect:slogger2_t
+};
+derive_type random_t run random_t__run;
+
+# === Rules for type random_t__run ============
+allow random_t__run self:ability {
+    nonroot
+    priority:0-30
+    srandom
+};
+
+# === Rules for type screen_t ============
+allow_attach screen_t {
+    /dev/dri/qnxcommand
+    /sys
+    /dev/udmabuf
+    /dev/drisnd/timer
+    /dev/dri/renderD128
+    /dev/dri/card0
+    /dev/name/local/gltracelogger/wfd-217103-1
+    /dev/name/local/gltracelogger/egl-217103-0
+    /dev/name/local/gltracelogger/egl-217103-1
+    /dev/screen
+    /dev/name/local/gltracelogger/egl-217103-2
+};
+allow screen_t self:ability {
+    nonroot
+    # WARNING: Process drm-virtio mapped sysram addresses 0x3e95d000-0x3e97cfff using MAP_PHYS making it hard to secure
+    # WARNING: Process drm-virtio mapped sysram addresses 0x3e97d000-0x3e99cfff using MAP_PHYS making it hard to secure
+    # WARNING: Process drm-virtio mapped sysram addresses 0x6800000-0x6bfffff using MAP_PHYS making it hard to secure
+    # WARNING: Process drm-virtio mapped sysram addresses 0x3ac00000-0x3affffff using MAP_PHYS making it hard to secure
+    # WARNING: Process drm-virtio mapped sysram addresses 0x3b4e5000-0x3b4e5fff using MAP_PHYS making it hard to secure
+    # WARNING: Process screen mapped sysram addresses 0x3b4e5000-0x3b4e5fff using MAP_PHYS making it hard to secure
+    # WARNING: Process drm-virtio mapped sysram addresses 0x3b4e9000-0x3b4e9fff using MAP_PHYS making it hard to secure
+    # WARNING: Process screen mapped sysram addresses 0x3b4e9000-0x3b4e9fff using MAP_PHYS making it hard to secure
+    # WARNING: Process drm-virtio mapped sysram addresses 0x3b4ea000-0x3b4eafff using MAP_PHYS making it hard to secure
+    # WARNING: Process screen mapped sysram addresses 0x3b4ea000-0x3b4eafff using MAP_PHYS making it hard to secure
+    # WARNING: Process drm-virtio mapped sysram addresses 0x37000000-0x373fffff using MAP_PHYS making it hard to secure
+    # WARNING: Process drm-virtio mapped sysram addresses 0x38c00000-0x38ffffff using MAP_PHYS making it hard to secure
+    # WARNING: Process drm-virtio mapped sysram addresses 0x37c00000-0x37ffffff using MAP_PHYS making it hard to secure
+    # WARNING: Process drm-virtio mapped sysram addresses 0x35168000-0x35168fff using MAP_PHYS making it hard to secure
+    # WARNING: Process drm-virtio mapped sysram addresses 0x35169000-0x35169fff using MAP_PHYS making it hard to secure
+    mem_phys:855638016-855658495,855662592-855785471,855789568-855793663,855797760-855855103,855859200-855928831,855932928-855990271,855994368-856063999,856068096-856178687,856666112-856670207,856752128-856780799,856784896-856793087,856879104-856940543,856948736-856965119,856969216-856997887,857001984-857006079,857010176-857104383,857108480-857202687,857206784-857239551,857243648-857370623,857374720-857403391,857407488-857505791,857509888-857599999,857604096-857640959,857645056-857772031,857776128-857780223
+    mem_phys:880803840-884998143,892076032-892080127,892084224-892088319,892116992-892121087,892125184-892137471,892145664-892166143,892211200-892231679,892653568-892657663,893554688-893571071,893575168-893607935,893612032-893636607,893640704-893710335,893714432-893833215,893837312-893845503,893849600-893976575,893980672-894029823,894033920-894111743,894115840-894230527,894234624-894246911,894251008-894377983,894382080-894431231,894435328-894513151,894517248-894627839,894631936-894648319,894652416-894779391
+    mem_phys:894783488-894828543,894832640-894914559,894918656-895025151,895029248-895049727,895053824-895180799,895184896-895225855,895229952-895315967,895320064-895422463,895426560-895451135,895455232-895582207,895586304-895623167,895627264-895717375,895721472-895819775,895827968-895856639,895860736-895987711,895991808-896024575,896028672-896122879,896126976-896221183,896225280-896258047,896262144-896389119,896393216-896421887,896425984-896524287,896528384-896618495,896622592-896659455,896663552-896790527
+    mem_phys:896794624-896819199,896823296-896925695,896929792-897015807,897019904-897060863,897064960-897191935,897196032-897216511,897220608-897327103,897331200-897413119,897417216-897462271,897466368-897593343,897597440-897613823,897617920-897728511,897732608-897810431,897814528-897863679,897867776-897884159,897892352-897994751,897998848-898011135,898015232-898039807,898043904-898134015,898138112-898211839,898215936-898269183,898273280-898400255,898404352-898412543,898416640-898535423,898539520-898609151
+    mem_phys:898613248-898670591,898674688-898801663,898805760-898809855,898813952-898936831,898940928-899006463,899010560-899071999,899076096-899203071,899211264-899338239,899342336-899403775,899407872-899473407,899477504-899600383,899604480-899608575,899612672-899739647,899743744-899801087,899805184-899874815,899878912-899997695,900001792-900009983,900014080-900141055,900145152-900198399,900202496-900251647,900255744-900280319,900284416-900399103,900403200-900415487,900419584-900546559,900550656-900599807
+    mem_phys:900603904-900681727,900685824-900796415,900800512-900816895,900820992-900947967,900952064-900997119,901001216-901083135,901087232-901193727,901197824-901218303,901222400-901349375,901353472-901394431,901398528-901484543,901488640-901591039,901595136-901619711,901623808-901750783,901754880-901791743,901795840-901885951,901890048-901988351,901992448-902021119,902025216-902152191,902156288-902189055,902193152-902217727,902254592-902303743,902307840-902406143,902410240-902438911,902443008-902492159
+    mem_phys:902496256-902574079,902578176-902610943,902615040-902709247,902713344-902807551,902811648-902844415,902848512-902975487,902979584-903008255,903012352-903110655,903114752-903204863,903208960-903245823,903249920-903376895,903380992-903405567
+    mem_special
+    mem_peer
+    mem_lock
+    priority
+    public_channel
+    xprocess_query
+    xprocess_mem_read
+};
+allow screen_t self:ability {
+    setuid:36
+    setgid:36
+    pathspace
+    confset:205
+    rsrcdbmgr
+    rlimit:5
+    # WARNING: Process drm-virtio mapped sysram addresses 0x3e95d000-0x3e97cfff using MAP_PHYS making it hard to secure
+    # WARNING: Process drm-virtio mapped sysram addresses 0x3e97d000-0x3e99cfff using MAP_PHYS making it hard to secure
+    # WARNING: Process drm-virtio mapped sysram addresses 0x6800000-0x6bfffff using MAP_PHYS making it hard to secure
+    # WARNING: Process drm-virtio mapped sysram addresses 0x3ac00000-0x3affffff using MAP_PHYS making it hard to secure
+    # WARNING: Process drm-virtio mapped sysram addresses 0x3b4e5000-0x3b4e5fff using MAP_PHYS making it hard to secure
+    # WARNING: Process screen mapped sysram addresses 0x3b4e5000-0x3b4e5fff using MAP_PHYS making it hard to secure
+    # WARNING: Process drm-virtio mapped sysram addresses 0x3b4e9000-0x3b4e9fff using MAP_PHYS making it hard to secure
+    # WARNING: Process screen mapped sysram addresses 0x3b4e9000-0x3b4e9fff using MAP_PHYS making it hard to secure
+    # WARNING: Process drm-virtio mapped sysram addresses 0x3b4ea000-0x3b4eafff using MAP_PHYS making it hard to secure
+    # WARNING: Process screen mapped sysram addresses 0x3b4ea000-0x3b4eafff using MAP_PHYS making it hard to secure
+    # WARNING: Process drm-virtio mapped sysram addresses 0x37000000-0x373fffff using MAP_PHYS making it hard to secure
+    # WARNING: Process drm-virtio mapped sysram addresses 0x38c00000-0x38ffffff using MAP_PHYS making it hard to secure
+    # WARNING: Process drm-virtio mapped sysram addresses 0x37c00000-0x37ffffff using MAP_PHYS making it hard to secure
+    # WARNING: Process drm-virtio mapped sysram addresses 0x35168000-0x35168fff using MAP_PHYS making it hard to secure
+    # WARNING: Process drm-virtio mapped sysram addresses 0x35169000-0x35169fff using MAP_PHYS making it hard to secure
+    mem_phys:109051904-113246207,890667008-890687487,890691584-890732543,890736640-890822655,890826752-890925055,890929152-890957823,890961920-891088895,891092992-891125759,891129856-891224063,891228160-891322367,891326464-891359231,891363328-891490303,891494400-891523071,891527168-891625471,891629568-891719679,891723776-891760639,891764736-891777023,922746880-926941183,935329792-939524095,952107008-956301311,985661440-989855743,994988032-994992127,995004416-995012607,1050005504-1050267647,4269838336-4269850623
+    mem_peer:0
+    spawn
+    prot_exec
+    interrupt:11
+    io:0-1
+    priority:0-253
+    map_fixed
+    channel_connect:slogger2_t,pci_server_t,devb_t,random_t,screen_t
+    settypeid:screen_t__run
+};
+derive_type screen_t run screen_t__run;
+
+# === Rules for type screen_t__run ============
+allow_attach screen_t__run {
+    /dev/name/local/gltracelogger/egl-217103-2
+};
+allow screen_t__run self:ability {
+    nonroot
+    # WARNING: Process drm-virtio mapped sysram addresses 0x35429000-0x35429fff using MAP_PHYS making it hard to secure
+    # WARNING: Process drm-virtio mapped sysram addresses 0x3542a000-0x3542afff using MAP_PHYS making it hard to secure
+    # WARNING: Process drm-virtio mapped sysram addresses 0x3542b000-0x3542bfff using MAP_PHYS making it hard to secure
+    # WARNING: Process drm-virtio mapped sysram addresses 0x3542c000-0x3542cfff using MAP_PHYS making it hard to secure
+    # WARNING: Process drm-virtio mapped sysram addresses 0x3542e000-0x3542efff using MAP_PHYS making it hard to secure
+    # WARNING: Process drm-virtio mapped sysram addresses 0x3542f000-0x3542ffff using MAP_PHYS making it hard to secure
+    # WARNING: Process drm-virtio mapped sysram addresses 0x35430000-0x35430fff using MAP_PHYS making it hard to secure
+    # WARNING: Process drm-virtio mapped sysram addresses 0x35431000-0x35431fff using MAP_PHYS making it hard to secure
+    # WARNING: Process drm-virtio mapped sysram addresses 0x35432000-0x35432fff using MAP_PHYS making it hard to secure
+    # WARNING: Process drm-virtio mapped sysram addresses 0x35433000-0x35433fff using MAP_PHYS making it hard to secure
+    # WARNING: Process drm-virtio mapped sysram addresses 0x35434000-0x35434fff using MAP_PHYS making it hard to secure
+    # WARNING: Process drm-virtio mapped sysram addresses 0x35435000-0x35435fff using MAP_PHYS making it hard to secure
+    # WARNING: Process drm-virtio mapped sysram addresses 0x35437000-0x35437fff using MAP_PHYS making it hard to secure
+    # WARNING: Process drm-virtio mapped sysram addresses 0x35438000-0x35438fff using MAP_PHYS making it hard to secure
+    # WARNING: Process drm-virtio mapped sysram addresses 0x35439000-0x35439fff using MAP_PHYS making it hard to secure
+    mem_phys:855638016-855658495,855662592-855785471,855789568-855793663,855797760-855855103,855859200-855928831,855932928-855990271,855994368-856063999,856068096-856178687,856666112-856670207,856752128-856780799,856784896-856793087,856879104-856940543,856948736-856965119,856969216-856997887,857001984-857006079,857010176-857104383,857108480-857202687,857206784-857239551,857243648-857370623,857374720-857403391,857407488-857505791,857509888-857599999,857604096-857640959,857645056-857772031,857776128-857780223
+    mem_phys:880803840-884998143,892076032-892080127,892084224-892088319,892116992-892121087,892125184-892137471,892145664-892166143,892211200-892231679,892653568-892657663,893554688-893571071,893575168-893607935,893612032-893636607,893640704-893710335,893714432-893833215,893837312-893845503,893849600-893976575,893980672-894029823,894033920-894111743,894115840-894230527,894234624-894246911,894251008-894377983,894382080-894431231,894435328-894513151,894517248-894627839,894631936-894648319,894652416-894779391
+    mem_phys:894783488-894828543,894832640-894914559,894918656-895025151,895029248-895049727,895053824-895180799,895184896-895225855,895229952-895315967,895320064-895422463,895426560-895451135,895455232-895582207,895586304-895623167,895627264-895717375,895721472-895819775,895827968-895856639,895860736-895987711,895991808-896024575,896028672-896122879,896126976-896221183,896225280-896258047,896262144-896389119,896393216-896421887,896425984-896524287,896528384-896618495,896622592-896659455,896663552-896790527
+    mem_phys:896794624-896819199,896823296-896925695,896929792-897015807,897019904-897060863,897064960-897191935,897196032-897216511,897220608-897327103,897331200-897413119,897417216-897462271,897466368-897593343,897597440-897613823,897617920-897728511,897732608-897810431,897814528-897863679,897867776-897884159,897892352-897994751,897998848-898011135,898015232-898039807,898043904-898134015,898138112-898211839,898215936-898269183,898273280-898400255,898404352-898412543,898416640-898535423,898539520-898609151
+    mem_phys:898613248-898670591,898674688-898801663,898805760-898809855,898813952-898936831,898940928-899006463,899010560-899071999,899076096-899203071,899211264-899338239,899342336-899403775,899407872-899473407,899477504-899600383,899604480-899608575,899612672-899739647,899743744-899801087,899805184-899874815,899878912-899997695,900001792-900009983,900014080-900141055,900145152-900198399,900202496-900251647,900255744-900280319,900284416-900399103,900403200-900415487,900419584-900546559,900550656-900599807
+    mem_phys:900603904-900681727,900685824-900796415,900800512-900816895,900820992-900947967,900952064-900997119,901001216-901083135,901087232-901193727,901197824-901218303,901222400-901349375,901353472-901394431,901398528-901484543,901488640-901591039,901595136-901619711,901623808-901750783,901754880-901791743,901795840-901885951,901890048-901988351,901992448-902021119,902025216-902152191,902156288-902189055,902193152-902217727,902254592-902303743,902307840-902406143,902410240-902438911,902443008-902492159
+    mem_phys:902496256-902574079,902578176-902610943,902615040-902709247,902713344-902807551,902811648-902844415,902848512-902975487,902979584-903008255,903012352-903110655,903114752-903204863,903208960-903245823,903249920-903376895,903380992-903405567,903409664-903512063,903516160-903602175,903606272-903647231,903651328-903778303,903782400-903802879,903806976-903913471,903917568-903999487,904003584-904048639,904052736-904179711,904183808-904200191,904204288-904314879,904318976-904396799,904400896-904450047
+    mem_phys:904454144-904581119,904585216-904597503,904601600-904703999,904708096-904720383,904724480-904798207,904802304-904855551,904859648-904986623,904990720-904998911,905003008-905121791,905125888-905195519,905199616-905256959,905261056-905388031,905392128-905396223,905400320-905523199,905527296-905592831,905596928-905658367,905662464-905789439,905797632-905924607,905928704-910163967
+    mem_special
+    mem_peer:36
+    mem_lock
+    priority:0-253
+    public_channel
+    xprocess_query:2305
+    xprocess_mem_read:36
+};
+allow screen_t__run self:ability {
+    setuid:36
+    setgid:36
+};
+
+# === Rules for type slm_t ============
+allow_attach slm_t {
+    /dev/slm
+};
+allow slm_t self:ability {
+    spawn_setuid:21,25,29-30,33-34,37-38,43-44,48
+    spawn_setgid:21,25,29-30,33-34,37-38,43-44,48
+    pathspace
+    confset:2,206-207
+    spawn
+    fork
+    prot_exec
+    priority:0-30
+    map_fixed
+    child_newapp
+    public_channel
+    xprocess_query:20-22,24-25,29-30,33-34,36-38,43-44,48
+    channel_connect:slogger2_t,pci_server_t,devb_t,random_t,devc_con_t,pipe_t,io_sock_t,mqueue_t,io_usb_t,screen_t
+    settypeid:console_t,slm_t,slogger2_t,pci_server_t,devb_t,random_t,devc_con_t,pipe_t,dumper_t,devc_pty_t,io_sock_t,mqueue_t,io_usb_t,screen_t,fsevmgr_t,dhcpcd_t,ssh_t,qconn_t
+    vfs/mount-blk
+    network/admin
+    network/jailroot
+};
+
+# === Rules for type slogger2_t ============
+allow_attach slogger2_t {
+    /dev/slog
+    /dev/slog2/notify
+    /dev/slog2/stdout
+    /dev/slog2/stderr
+    /dev/console
+};
+allow slogger2_t self:ability {
+    nonroot
+    pathspace
+    prot_exec
+    priority:0-30
+    map_fixed
+    public_channel
+    xprocess_query:0,38
+    channel_connect:random_t
+    settypeid:slogger2_t__run
+};
+derive_type slogger2_t run slogger2_t__run;
+
+# === Rules for type slogger2_t__run ============
+allow slogger2_t__run self:ability {
+    nonroot
+    priority:0-21
+    xprocess_query:0,38
+    channel_connect:random_t
+};
+
+# === Rules for type ssh_t ============
+allow ssh_t self:ability {
+    setgid:0
+    spawn
+    fork
+    prot_exec
+    pgrp
+    map_fixed
+    chroot:0
+    channel_connect:slogger2_t,devb_t,random_t,pipe_t,io_sock_t
+    settypeid:ssh_t__privsep,user_root_t
+    network/privport
+    network/jailroot
+};
+derive_type ssh_t privsep ssh_t__privsep;
+
+# === Rules for type ssh_t__privsep ============
+allow ssh_t__privsep self:ability {
+    setuid:15
+    setgid:15
+};
+
+# === Rules for type user_root_t ============
+allow user_root_t self:ability {
+    spawn_setuid:2307
+    spawn_setgid:2310
+    setgid:0
+    spawn
+    fork
+    prot_exec
+    signal:16
+    pgrp
+    map_fixed
+    xprocess_query:20-22,24-25,29-30,33-34,36-38,43-44,48,2301-2307
+    channel_connect:slogger2_t,devb_t,pipe_t,io_sock_t,wt_slm_t,wt_annunc_t,wt_rf1090_t
+    settypeid:wt_slm_t,wt_feed_t
+    network/jailroot
+};
+allow user_root_t wt_slm_t:slm {
+    query
+    control
+};
+
+# === Rules for type wt_alert_t ============
+allow_attach wt_alert_t {
+    /dev/name/local/wingtip/alert
+};
+allow wt_alert_t self:ability {
+    nonroot
+    mem_lock
+    prot_exec
+    priority:0-30
+    map_fixed
+    public_channel
+    channel_connect:wt_ham_t,wt_track_t,wt_annunc_t
+};
+
+# === Rules for type wt_annunc_t ============
+allow_attach wt_annunc_t {
+    /dev/annunciator
+};
+allow wt_annunc_t self:ability {
+    nonroot
+    pathspace
+    mem_lock
+    prot_exec
+    io:0
+    priority:0-30
+    map_fixed
+    public_channel
+};
+
+# === Rules for type wt_decode_t ============
+allow wt_decode_t self:ability {
+    nonroot
+    mem_lock
+    prot_exec
+    priority:0-30
+    map_fixed
+    channel_connect:wt_ham_t,wt_track_t,wt_rf1090_t
+};
+
+# === Rules for type wt_feed_t ============
+allow wt_feed_t self:ability {
+    nonroot
+    prot_exec
+    map_fixed
+    channel_connect:devb_t,wt_rf1090_t
+};
+
+# === Rules for type wt_ham_t ============
+allow_attach wt_ham_t {
+    /proc/ham
+    /proc/ham/.ctl
+};
+allow wt_ham_t self:ability {
+    pathspace
+    mem_lock
+    spawn
+    prot_exec
+    priority:0-253
+    map_fixed
+    public_channel
+    channel_connect:devb_t,dumper_t,wt_ham_t
+    settypeid:wt_ham_t__run
+};
+derive_type wt_ham_t run wt_ham_t__run;
+
+# === Rules for type wt_ham_t__run ============
+allow wt_ham_t__run self:ability {
+    priority:0-30
+};
+
+# === Rules for type wt_panel_t ============
+allow wt_panel_t self:ability {
+    nonroot
+    mem_lock
+    prot_exec
+    priority:0-17
+    map_fixed
+    channel_connect:screen_t,wt_ham_t,wt_annunc_t,wt_alert_t
+};
+
+# === Rules for type wt_rf1090_t ============
+allow_attach wt_rf1090_t {
+    /dev/rf1090
+};
+allow wt_rf1090_t self:ability {
+    nonroot
+    pathspace
+    mem_lock
+    prot_exec
+    priority:0-30
+    map_fixed
+    public_channel
+};
+
+# === Rules for type wt_slm_t ============
+allow_attach wt_slm_t {
+    /dev/wingtip/slm
+};
+allow wt_slm_t self:ability {
+    spawn_setuid:2301-2306
+    spawn_setgid:2303,2306,2310-2311
+    pathspace
+    spawn
+    prot_exec
+    priority:0-30
+    signal:15
+    map_fixed
+    child_newapp
+    public_channel
+    channel_connect:random_t,wt_ham_t,wt_annunc_t,wt_rf1090_t
+    settypeid:wt_ham_t,wt_track_t,wt_annunc_t,wt_decode_t,wt_alert_t,wt_rf1090_t,wt_panel_t
+};
+
+# === Rules for type wt_track_t ============
+allow_attach wt_track_t {
+    /dev/name/local/wingtip/track
+};
+allow wt_track_t self:ability {
+    nonroot
+    mem_lock
+    prot_exec
+    priority:0-30
+    map_fixed
+    public_channel
+};
+
+# === Mount point permission rules ============
+# These represent uses of secpol_resmgr_attach(). By using mount_point
+# rules you can set the permissions used for these mount points.
+# mount_point ... /dev/console;
+# mount_point ... /dev/pci/server_id_1;
+# mount_point ... /dev/ser1;
+# mount_point ... /dev/ser2;
+# mount_point ... /dev/random;
+# mount_point ... /dev/socket/1;
+# mount_point ... /dev/socket/2;
+# mount_point ... /dev/socket/28;
+# mount_point ... /dev/socket/17;
+# mount_point ... /dev/socket/38;
+# mount_point ... /dev/socket/27;
+# mount_point ... /dev/tun;
+# mount_point ... /dev/tap;
+# mount_point ... /dev/vmnet;
+# mount_point ... /;
+# mount_point ... /dev/io-sock/;
+# mount_point ... /dev/bpf;
+# mount_point ... /dev/netmap;
+# mount_point ... /dev/pfil;
+# mount_point ... /dev/pf;
+# mount_point ... /dev/fsmgr;
+# mount_point ... /dev/fsnotify;
+# mount_point ... /dev/dri/qnxcommand;
+# mount_point ... /dev/udmabuf;
+# mount_point ... /dev/drisnd/timer;
+# mount_point ... /dev/dri/renderD128;
+# mount_point ... /dev/dri/card0;
+# mount_point ... /dev/screen;
+# mount_point ... /proc/ham;
+# mount_point ... /proc/ham/.ctl;

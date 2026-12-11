@@ -1,0 +1,15 @@
+# HAM heartbeat test: an entity that stops beating is killed by HAM (SIGKILL action)
+# date: 2026-12-11T10:05:35Z  host cmd: platform/wt run ham
+# guest: QNX wingtip 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64; policy id:bf946c51 (immutable); kernel cap -P 17
+# ham:  860186 ham wt_ham_t__run ; 860187 ham wt_ham_t ;
+$ wt_hambeat -b 3 -m 3   (1 s heartbeat, kill after 3 missed)
+41491 wt_hambeat pid=2830361 entity=wt_hambeat period=1000ms missed_high=3
+42492 wt_hambeat beat 1
+43493 wt_hambeat beat 2
+44494 wt_hambeat beat 3
+44494 wt_hambeat stops beating (still running)
+45495 wt_hambeat alive, not beating
+46496 wt_hambeat alive, not beating
+47497 wt_hambeat alive, not beating
+exit status 137
+Killed 

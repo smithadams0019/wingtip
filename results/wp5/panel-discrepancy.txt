@@ -1,0 +1,56 @@
+# Item 5: WP4's panel showed a TA at source 220.98 s while the alert log had 'CLR 220.980' and a new 'TA 225.490'
+# date 2026-12-11T15:07:31Z; cause found from the replay and the code, fixed in 3b38ed0 (src/core/wt_tcas.c + tests/test_tcas.c), re-verified on QNX
+
+## 1. Frames around the gap (source s, ICAO, DF17 type code). Command:
+##   awk '/^@/{t=strtonum("0x" substr($0,2,12))/12e6; if(t>212 && t<230) printf "%.3f %s %s\n", t, substr($0,16,6), substr($0,22,2)}' data/raw/replay/dca-190114-a53774-a46ef4.avr | uniq -c
+      1 216.780 A53774 23
+      2 216.780 A53774 58
+      1 216.780 A53774 99
+      1 220.980 A46EF4 27
+      2 220.980 A46EF4 58
+      1 220.980 A46EF4 99
+      1 225.490 A53774 23
+      2 225.490 A53774 58
+      1 225.490 A53774 99
+      1 226.960 A46EF4 27
+      2 226.960 A46EF4 58
+      1 226.960 A46EF4 99
+
+Ownship a53774 (the United A320) has no fix between 216.78 and 225.49 s (8.7 s). The intruder's last
+frame in the gap is 220.98 s, so from 220.98 to 225.49 the newest frame time (the "src" the panel shows
+and the alert log stamps events with, docs/replay-format.md) stays 220.98 while the alerter keeps ticking.
+
+## 2. What happened (WP4 run, results/panel/replay/dca-190114-a53774-a46ef4.alerts)
+- The tracker coasts a position for 8 s (WT_TRACK_COAST_S). Ownship's state went stale at about
+  216.78 + 8 = 224.8 s of evaluation time.
+- The alerter (old code) treated "no usable own state" like "ownship on the ground": every advisory
+  withdrawn at once. That is the CLR, stamped 220.980 because no newer frame had arrived.
+- At the 225.49 own fix the TA was raised again (by=tcas, second chime: annunciator chimes=2 in WP4's run).
+- WP4's two captures at src 220.98 (alert ticks 2149 and 2180, 3.1 s apart, ranges 1.0 and 0.8 nm) were
+  both taken inside the gap, before the withdrawal at ~224.8: the panel was right, the TA was still up.
+So: not a panel bug. An alerter behaviour: a 0.7 s ownship-position gap cleared a TA against an intruder
+0.8 nm away and chimed it again.
+
+## 3. Fix (one commit, 3b38ed0)
+Stale or missing own state: nothing new is judged, but advisories already up run out their 8 s hold, as
+for a target that drops out. Ownship reporting on the ground still clears at once. tests/test_tcas.c
+covers both (hold through a short gap, no second TA_ON; a gap longer than the hold clears once; on-ground
+clears at once). Host: 6/6 suites green with gcc and clang.
+
+## 4. Re-verified on QNX (secure image, full stack, 1x; results/wp5/replays/dca-190114-a53774-a46ef4.*)
+# alert mode combined ownship a53774 elev_ft 15 period_ms 100 deadline_ms 50 prio 30
+TA 205.590 a53774 a46ef4 1.996 -798 30.7 sl=3 seq=278 t_entry=26.4 by=zone
+CLR 245.600 a53774 a46ef4
+# wp5 drained wall_s=311 own=a53774 elev=15 speed=1
+/dev/annunciator level=0 icao=000000 chimes=1 speaker=1 commands=15 refused=0
+NONE 000000 src=298.620 n_ta=0 chimes=1 speaker=yes
+One TA from 205.59 to 245.60, one chime (was: CLR 220.98, TA 225.49, two chimes).
+Host effect of the same fix (results/wp5/host-own-gap/): same TA counts; the 6 encounters whose TA had
+been withdrawn and re-raised now keep their first TA: RA median lead 11.9 -> 14.7 s, DCA United
+14.5 -> 34.4 s before closest approach.
+
+## 5. What the panel still shows in that gap
+The panel's own screenshots in this run (panel-03 at src 221.0) show a second "new TA" capture: while
+ownship's state is stale the alerter keeps the TA level but sends no traffic symbols (relative bearing
+and range need an own position), so the panel's lead TA blinks out and back for ~0.7 s. The chime is not
+repeated (annunciator chimes=1). Left as is; noted for the panel owner.

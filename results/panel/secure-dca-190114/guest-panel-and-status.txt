@@ -1,0 +1,58 @@
+panel: window 1280x800 RGBX8888, 2 buffers
+panel: ham_attach_self: Permission denied
+panel: drawing every 100 ms at FIFO 17, screenshots to /data/wingtip/log/panel
+panel: connected to wingtip/alert
+panel: alerter link up
+panel: frames=101 draw_mean=2.9ms draw_max=5.1ms post_max=35.6ms
+panel: stopping after 114 frames
+panel: window 1280x800 RGBX8888, 2 buffers
+panel: ham_attach_self: Permission denied
+panel: drawing every 100 ms at FIFO 17, screenshots to /data/wingtip/log/panel
+panel: connected to wingtip/alert
+panel: alerter link up
+panel: frames=101 draw_mean=2.8ms draw_max=5.5ms post_max=32.7ms
+panel: frames=201 draw_mean=2.9ms draw_max=5.5ms post_max=32.7ms
+panel: frames=301 draw_mean=2.9ms draw_max=5.5ms post_max=32.7ms
+panel: frames=401 draw_mean=3.0ms draw_max=9.4ms post_max=32.7ms
+panel: frames=501 draw_mean=3.0ms draw_max=9.4ms post_max=32.7ms
+panel: frames=601 draw_mean=3.0ms draw_max=9.4ms post_max=32.7ms
+panel: frames=701 draw_mean=3.2ms draw_max=22.0ms post_max=32.7ms
+panel: frames=801 draw_mean=3.1ms draw_max=22.0ms post_max=32.7ms
+panel: frames=901 draw_mean=3.1ms draw_max=22.0ms post_max=32.7ms
+panel: frames=1001 draw_mean=3.1ms draw_max=22.0ms post_max=32.7ms
+panel: frames=1101 draw_mean=3.2ms draw_max=22.0ms post_max=32.7ms
+panel: frames=1201 draw_mean=3.2ms draw_max=22.0ms post_max=32.7ms
+panel: frames=1301 draw_mean=3.2ms draw_max=22.0ms post_max=32.7ms
+panel: frames=1401 draw_mean=3.2ms draw_max=22.0ms post_max=32.7ms
+panel: frames=1501 draw_mean=3.3ms draw_max=22.0ms post_max=32.7ms
+panel: frames=1601 draw_mean=3.3ms draw_max=22.0ms post_max=32.7ms
+panel: on glass src=170.470 tick=1657 level=1 targets=1 (fetch+draw 4.5 ms, post 2.6 ms)
+panel: on glass src=172.760 tick=1678 level=0 targets=0 (fetch+draw 3.8 ms, post 1.7 ms)
+panel: on glass src=174.020 tick=1679 level=1 targets=1 (fetch+draw 3.3 ms, post 1.6 ms)
+panel: frames=1701 draw_mean=3.3ms draw_max=22.0ms post_max=32.7ms
+panel: on glass src=180.080 tick=1759 level=0 targets=0 (fetch+draw 2.3 ms, post 1.6 ms)
+panel: frames=1801 draw_mean=3.3ms draw_max=22.0ms post_max=32.7ms
+panel: on glass src=190.730 tick=1846 level=1 targets=1 (fetch+draw 2.1 ms, post 1.2 ms)
+panel: frames=1901 draw_mean=3.3ms draw_max=22.0ms post_max=32.7ms
+panel: on glass src=196.640 tick=1926 level=0 targets=0 (fetch+draw 2.8 ms, post 1.1 ms)
+panel: on glass src=201.450 tick=1953 level=1 targets=1 (fetch+draw 4.5 ms, post 1.8 ms)
+panel: on glass src=205.590 tick=1995 level=2 TA TRP2 12 O'CLOCK LOW 2.0 NM rel_alt=-798ft ZONE IN 26 S trip=ZONE (fetch+draw 2.2 ms, post 1.4 ms)
+panel: screenshot /data/wingtip/log/panel/panel-01-ta-src205.6.ppm (level=2 TA TRP2 12 O'CLOCK LOW 2.0 NM rel_alt=-798ft ZONE IN 26 S trip=ZONE)
+panel: frames=2000 draw_mean=3.2ms draw_max=22.0ms post_max=32.7ms
+panel: screenshot /data/wingtip/log/panel/panel-02-ta3s-src205.6.ppm (level=2 TA TRP2 12 O'CLOCK LOW 1.8 NM rel_alt=-738ft ZONE IN 23 S trip=ZONE)
+screenshot /data/wingtip/log/panel/panel-01-ta-src205.6.ppm
+source screen_read_window() on the panel window, 1280x800
+src_s 205.590 tick 1995 mode COMBINED sl 3
+level=2 TA TRP2 12 O'CLOCK LOW 2.0 NM rel_alt=-798ft ZONE IN 26 S trip=ZONE
+screenshot /data/wingtip/log/panel/panel-02-ta3s-src205.6.ppm
+source screen_read_window() on the panel window, 1280x800
+src_s 205.590 tick 2025 mode COMBINED sl 3
+level=2 TA TRP2 12 O'CLOCK LOW 1.8 NM rel_alt=-738ft ZONE IN 23 S trip=ZONE
+alert: ham_attach_self: Permission denied
+alert: ham_attach_self: Permission denied
+decode: ham_attach_self: Permission denied
+decode: ham_attach_self: Permission denied
+panel: ham_attach_self: Permission denied
+panel: ham_attach_self: Permission denied
+policy id:fcfab6b5 (immutable)
+  884769 panel              wt_panel_t             2305 NANOSLEEP     

@@ -1,0 +1,8 @@
+# alert mode combined ownship ab9b13 elev_ft 607 period_ms 100 deadline_ms 50 prio 30
+# alert ticks=100 late_max_us=659 decide_max_us=752 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=4 n_ta=0 targets=2 src=72.890
+# alert ticks=200 late_max_us=1525 decide_max_us=1568 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=5 n_ta=0 targets=2 src=169.800
+TA 206.980 ab9b13 a54e8f 4.807 1025 40.0 sl=5 seq=401 t_entry=-1.0 by=tcas
+CLR 219.990 ab9b13 a54e8f
+TA 220.740 ab9b13 a54e8f 3.129 793 25.5 sl=5 seq=422 t_entry=-1.0 by=tcas
+CLR 260.660 ab9b13 a54e8f
+# alert ticks=300 late_max_us=652 decide_max_us=787 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=5 n_ta=0 targets=2 src=273.960

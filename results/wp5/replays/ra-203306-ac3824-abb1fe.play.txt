@@ -1,0 +1,5 @@
+# wt_play written=536 bad_lines=0 write_err=0 span_s=290.920 wall_s=72.731 speed=4.00
+/dev/rf1090 frames_in=536 bad_lines=0 long_lines=0 overruns=0 readers=2 blocked=1
+/dev/annunciator level=0 icao=000000 chimes=2 speaker=1 commands=12 refused=0
+NONE 000000 src=293.730 n_ta=0 chimes=2 speaker=yes
+slm_kills_total_so_far=0

@@ -1,0 +1,41 @@
+{"t": 1797000431.882, "src": "host", "line": "host$ platform/wt run cap"}
+{"t": 1797000431.899, "src": "host", "line": "# Wingtip priority-cap test: procnto -P 17, secure policy pushed at boot"}
+{"t": 1797000431.899, "src": "host", "line": "# date: 2026-12-11T14:47:11Z  host cmd: platform/wt run cap"}
+{"t": 1797000432.125, "src": "host", "line": "# guest: QNX wingtip 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64; policy id:badf6a08 (immutable); kernel cap -P 17"}
+{"t": 1797000432.134, "src": "host", "line": "# kernel line: procnto-smp-instr -P 17 -mr -d 0777 -u 0777  "}
+{"t": 1797000432.253, "src": "host", "line": "# policy: policy id:badf6a08 (immutable) "}
+{"t": 1797000432.367, "src": "host", "line": "# attacker: ssh login as qnxuser: uid=1000(qnxuser) gid=1000(qnxuser) groups=1000(qnxuser) user_qnxuser_t   "}
+{"t": 1797000432.367, "src": "host", "line": "# what the policy grants that type (no PRIORITY line means the cap applies):"}
+{"t": 1797000432.476, "src": "host", "line": "#   user_qnxuser_t  crc:e5c9eb3e"}
+{"t": 1797000432.476, "src": "host", "line": "#       SETUID allow root inherit lock subrange 1000-1000"}
+{"t": 1797000432.476, "src": "host", "line": "#       SETGID allow root subrange 1000-1000"}
+{"t": 1797000432.476, "src": "host", "line": "#       SETGID allow root non-root inherit lock subrange 1000-1000"}
+{"t": 1797000432.476, "src": "host", "line": "#       SPAWN allow root non-root inherit lock"}
+{"t": 1797000432.476, "src": "host", "line": "#       FORK allow root non-root inherit lock"}
+{"t": 1797000432.476, "src": "host", "line": "#       PROT_EXEC allow root non-root inherit lock"}
+{"t": 1797000432.476, "src": "host", "line": "#       PGRP allow root non-root inherit lock"}
+{"t": 1797000432.476, "src": "host", "line": "#       MAP_FIXED allow root non-root inherit lock"}
+{"t": 1797000432.476, "src": "host", "line": "#       CHANNEL_CONNECT allow root subrange 2-2 (devb_t)"}
+{"t": 1797000432.476, "src": "host", "line": "#       CHANNEL_CONNECT allow root subrange 13-13 (io_sock_t)"}
+{"t": 1797000432.476, "src": "host", "line": "#       CHANNEL_CONNECT allow root non-root subrange 2-2 (devb_t)"}
+{"t": 1797000432.476, "src": "host", "line": "#       CHANNEL_CONNECT allow root non-root subrange 19-19 (pipe_t)"}
+{"t": 1797000432.476, "src": "host", "line": "#       CHANNEL_CONNECT allow root non-root inherit lock subrange 27-27 (slogger2_t)"}
+{"t": 1797000432.476, "src": "host", "line": "#       network/jailroot deny non-root"}
+{"t": 1797000432.476, "src": "host", "line": "#       network/jailroot allow root inherit lock"}
+{"t": 1797000432.476, "src": "host", "line": "#       EOL deny root non-root inherit lock"}
+{"t": 1797000432.476, "src": "host", "line": "$ wt_spin -p 63 -t 1    (as qnxuser)"}
+{"t": 1797000432.584, "src": "host", "line": "wt_spin uid=1000 thread=0 want=FIFO/63 refused errno=1 (Operation not permitted)"}
+{"t": 1797000432.584, "src": "host", "line": "exit=3"}
+{"t": 1797000432.585, "src": "host", "line": "$ wt_spin -p 18 -t 1    (as qnxuser)"}
+{"t": 1797000432.692, "src": "host", "line": "wt_spin uid=1000 thread=0 want=FIFO/18 refused errno=1 (Operation not permitted)"}
+{"t": 1797000432.692, "src": "host", "line": "exit=3"}
+{"t": 1797000432.694, "src": "host", "line": "$ wt_spin -p 17 -t 1    (as qnxuser)"}
+{"t": 1797000432.801, "src": "host", "line": "wt_spin uid=1000 thread=0 want=FIFO/17 refused errno=1 (Operation not permitted)"}
+{"t": 1797000432.801, "src": "host", "line": "exit=3"}
+{"t": 1797000432.802, "src": "host", "line": "$ wt_spin -p 16 -t 1    (as qnxuser, one below the cap: allowed)"}
+{"t": 1797000433.909, "src": "host", "line": "wt_spin uid=1000 thread=0 want=FIFO/16 granted got=FIFO/16 spun=1.00s loops=4249313280"}
+{"t": 1797000433.909, "src": "host", "line": "exit=0"}
+{"t": 1797000433.911, "src": "host", "line": "$ ssh still answers after the allowed spinner:"}
+{"t": 1797000434.069, "src": "host", "line": "alive"}
+{"t": 1797000434.073, "src": "host", "line": "wt_spin processes left: 0"}
+{"t": 1797000434.076, "src": "host", "line": "wt: log: ~/wingtip-vm/results/cap-20261211T144711Z.log"}

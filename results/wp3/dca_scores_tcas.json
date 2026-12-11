@@ -1,0 +1,36 @@
+{
+ "generated_utc": "2026-12-11T10:06:26+00:00",
+ "command": "python3 eval/score_ra.py --pairs results/dca_pairs.json --alerts data/raw/alerts-wp3-dca-tcas --label 'Wingtip core (src/core @ c1ca238), mode tcas, host wt_sim 100 ms source-time ticks'",
+ "alerts_from": "Wingtip core (src/core @ c1ca238), mode tcas, host wt_sim 100 ms source-time ticks",
+ "definition": "lead_s = event time - start of the last TA naming the same intruder that began at or before the event, in replay source time (s); first_ta_lead_s uses the first TA instead; event = the real TCAS RA (ra_pairs) or the closest approach (dca_pairs); positive = TA first",
+ "altitude_note": "sensitivity level chosen from pressure altitude minus the field elevation in the replay header (elev_ft); real TCAS uses a radio altimeter, which the recording does not carry",
+ "summary": {
+  "encounters_scored": 2,
+  "not_run": 0,
+  "ta_before_event": 0,
+  "ta_after_event": 0,
+  "no_ta": 2
+ },
+ "encounters": [
+  {
+   "id": "dca-190008-a3f8a1-a46ef4",
+   "ownship": "a3f8a1",
+   "intruder": "a46ef4",
+   "event": "cpa",
+   "event_src_s": 240.0,
+   "result": "no_ta",
+   "closest_approach_nm": 0.698,
+   "closest_approach_vertical_ft": 24
+  },
+  {
+   "id": "dca-190114-a53774-a46ef4",
+   "ownship": "a53774",
+   "intruder": "a46ef4",
+   "event": "cpa",
+   "event_src_s": 240.0,
+   "result": "no_ta",
+   "closest_approach_nm": 0.351,
+   "closest_approach_vertical_ft": 391
+  }
+ ]
+}

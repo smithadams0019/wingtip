@@ -1,0 +1,3 @@
+{"t": 1797000401.728, "src": "host", "line": "host$ platform/wt boot --window"}
+{"t": 1797000401.947, "src": "host", "line": "wt: guest pid 883574, serial log ~/wingtip-vm/vm/output/serial.log"}
+{"t": 1797000414.092, "src": "host", "line": "wt: up: ssh on 127.0.0.1:2286"}

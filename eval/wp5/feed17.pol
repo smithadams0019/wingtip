@@ -1,0 +1,5 @@
+# WP5 test overlay (not shipped): the radio feeder type may run at 16-17, i.e. at or above what a
+# login can reach under procnto -P 17 (a login tops out at 16). Appended to wingtip.pol only for the
+# image built by `eval/wp5/trace_image.sh eval/wp5/feed17.pol`. With the shipped rule (priority:0-15)
+# a uid-1000 FIFO 16 spinner on both vCPUs starves the feeder (results/wp5/attack/dca-190114).
+allow wt_feed_t self:ability { priority:0-17 };

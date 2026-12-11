@@ -1,0 +1,32 @@
+decode: SCHED_SPORADIC prio 18 (low 8), budget 20 ms every 100 ms
+decode: no /proc/ham: not watched by HAM
+# decode frames=19 decoded=19 crc_bad=0 not_es=0 sends=17 send_fail=0
+# decode frames=36 decoded=36 crc_bad=0 not_es=0 sends=33 send_fail=0
+# decode frames=43 decoded=43 crc_bad=0 not_es=0 sends=38 send_fail=0
+# decode frames=58 decoded=58 crc_bad=0 not_es=0 sends=53 send_fail=0
+# decode frames=78 decoded=78 crc_bad=0 not_es=0 sends=72 send_fail=0
+# decode frames=86 decoded=86 crc_bad=0 not_es=0 sends=78 send_fail=0
+# decode frames=97 decoded=97 crc_bad=0 not_es=0 sends=88 send_fail=0
+# decode frames=111 decoded=111 crc_bad=0 not_es=0 sends=101 send_fail=0
+# decode frames=126 decoded=126 crc_bad=0 not_es=0 sends=114 send_fail=0
+# decode frames=141 decoded=141 crc_bad=0 not_es=0 sends=128 send_fail=0
+# decode frames=159 decoded=159 crc_bad=0 not_es=0 sends=144 send_fail=0
+# decode frames=170 decoded=170 crc_bad=0 not_es=0 sends=155 send_fail=0
+# decode frames=184 decoded=184 crc_bad=0 not_es=0 sends=168 send_fail=0
+# decode frames=195 decoded=195 crc_bad=0 not_es=0 sends=177 send_fail=0
+# decode frames=214 decoded=214 crc_bad=0 not_es=0 sends=192 send_fail=0
+# decode frames=225 decoded=225 crc_bad=0 not_es=0 sends=201 send_fail=0
+# decode frames=243 decoded=243 crc_bad=0 not_es=0 sends=217 send_fail=0
+# decode frames=250 decoded=250 crc_bad=0 not_es=0 sends=223 send_fail=0
+# decode frames=265 decoded=265 crc_bad=0 not_es=0 sends=236 send_fail=0
+# decode frames=279 decoded=279 crc_bad=0 not_es=0 sends=249 send_fail=0
+# decode frames=290 decoded=290 crc_bad=0 not_es=0 sends=259 send_fail=0
+# decode frames=302 decoded=302 crc_bad=0 not_es=0 sends=269 send_fail=0
+# decode frames=313 decoded=313 crc_bad=0 not_es=0 sends=279 send_fail=0
+# decode frames=328 decoded=328 crc_bad=0 not_es=0 sends=293 send_fail=0
+# decode frames=336 decoded=336 crc_bad=0 not_es=0 sends=298 send_fail=0
+# decode frames=351 decoded=351 crc_bad=0 not_es=0 sends=313 send_fail=0
+# decode frames=375 decoded=375 crc_bad=0 not_es=0 sends=333 send_fail=0
+# decode frames=403 decoded=403 crc_bad=0 not_es=0 sends=359 send_fail=0
+# decode frames=426 decoded=426 crc_bad=0 not_es=0 sends=381 send_fail=0
+decode: read /dev/rf1090: No such process

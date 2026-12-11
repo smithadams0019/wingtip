@@ -1,0 +1,9 @@
+# take 2026-12-11T15:38:32Z replay dca-190114-a53774-a46ef4 attack at src 195 s for 30 s (wall +187.27 s after the first frame)
+# attacker: ssh qnxuser, /data/wingtip/bin/wt_spin -p 63 -n 2 -t 30
+# host t0 1797003512.015602545 window none
+# play start 1797003515.022271153
+# attack start 1797003702.300748959
+# attack end 1797003732.466042109
+# play end 1797003806.048630749
+# SLM saw 2 Wingtip processes end by SIGKILL during the take (HAM kills)
+# done 1797003814.539604678

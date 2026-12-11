@@ -1,0 +1,5362 @@
+{
+ "generated_utc": "2026-12-11T09:45:45+00:00",
+ "day": "2025-01-01",
+ "command": "python3 eval/ra_pairs.py --day 2025-01-01",
+ "source": {
+  "acas": "https://samples.adsbexchange.com/acas/2025/01/01/acas.csv.gz",
+  "traces": "https://samples.adsbexchange.com/traces/2025/01/01/<xx>/trace_full_<icao>.json",
+  "terms": "ADS-B Exchange first-of-month sample, free for testing and evaluation; not redistributed here"
+ },
+ "selection": {
+  "us_box": {
+   "lat_min": 24.4,
+   "lat_max": 49.4,
+   "lon_min": -125.0,
+   "lon_max": -66.9
+  },
+  "low_altitude": "ownship below 10,000 ft at the first RA",
+  "encounter_split_gap_s": 300,
+  "replay_window_s": [
+   -240.0,
+   60.0
+  ],
+  "min_adsb_points_120s_before_ra": 5
+ },
+ "counts": {
+  "ra_reports_naming_threat": 2778,
+  "directed_pairs": 111,
+  "encounters": 102,
+  "low_altitude_us_encounters": 62,
+  "by_status": {
+   "above_10000ft": 22,
+   "no_position": 11,
+   "no_threat_id": 1,
+   "outside_us": 6,
+   "ownship_ground": 24,
+   "ownship_no_fix": 2,
+   "replayable": 33,
+   "sparse_trace": 3
+  }
+ },
+ "encounters": [
+  {
+   "id": "ra-000337-a51f0f-a4b96d",
+   "ownship": "a51f0f",
+   "intruder": "a4b96d",
+   "reported_by": [
+    "a51f0f"
+   ],
+   "first_ra_utc": "2025-01-01T00:03:37.400+00:00",
+   "first_ra_unix": 1735689817.4,
+   "last_report_unix": 1735689876.0,
+   "first_advisory": "RA: Level Off",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Level Off"
+   ],
+   "reports": 49,
+   "ownship_at_ra": {
+    "lat": 38.01558,
+    "lon": -120.34394,
+    "alt_ft": 32250
+   },
+   "status": "above_10000ft"
+  },
+  {
+   "id": "ra-001839-a19f29-a05458",
+   "ownship": "a19f29",
+   "intruder": "a05458",
+   "reported_by": [
+    "a19f29"
+   ],
+   "first_ra_utc": "2025-01-01T00:18:39.700+00:00",
+   "first_ra_unix": 1735690719.7,
+   "last_report_unix": 1735690756.7,
+   "first_advisory": "RA: Climb",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Climb",
+    "RA: Level Off"
+   ],
+   "reports": 21,
+   "ownship_at_ra": {
+    "lat": 32.825,
+    "lon": -96.72847,
+    "alt_ft": 2025
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a19f29",
+    "r": "N203WN",
+    "t": "B737",
+    "desc": "BOEING 737-700",
+    "ownOp": "SOUTHWEST AIRLINES CO"
+   },
+   "intruder_aircraft": {
+    "icao": "a05458",
+    "r": "N120GR",
+    "t": "C182",
+    "desc": "CESSNA 182 Skylane",
+    "ownOp": "WLTF LLC"
+   },
+   "at_first_ra": {
+    "range_nm": 1.207,
+    "vertical_ft": 325,
+    "intruder_alt_ft": 1700
+   },
+   "closest_approach": {
+    "unix": 1735690731.7,
+    "seconds_after_first_ra": 12.0,
+    "range_nm": 0.681,
+    "vertical_ft": 451
+   },
+   "replay_window_unix": [
+    1735690479.7,
+    1735690779.7
+   ],
+   "trace_points_in_window": {
+    "a19f29": {
+     "all": 149,
+     "adsb": 149
+    },
+    "a05458": {
+     "all": 66,
+     "adsb": 66
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "adsb_points_120s_before_ra": {
+    "a19f29": 17,
+    "a05458": 20
+   },
+   "status": "replayable",
+   "nearest_operation": {
+    "airport": "KDAL",
+    "operation": "landing",
+    "unix": 1735690938,
+    "seconds_from_event": 218,
+    "field_elev_ft": 487,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-002528-a55b7a-ac8588",
+   "ownship": "a55b7a",
+   "intruder": "ac8588",
+   "reported_by": [
+    "a55b7a"
+   ],
+   "first_ra_utc": "2025-01-01T00:25:28.500+00:00",
+   "first_ra_unix": 1735691128.5,
+   "last_report_unix": 1735691162.1,
+   "first_advisory": "RA: Level Off",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Level Off"
+   ],
+   "reports": 18,
+   "ownship_at_ra": {
+    "lat": 38.30011,
+    "lon": -77.65501,
+    "alt_ft": 29450
+   },
+   "status": "above_10000ft"
+  },
+  {
+   "id": "ra-003833-344503-a4959a",
+   "ownship": "344503",
+   "intruder": "a4959a",
+   "reported_by": [
+    "344503"
+   ],
+   "first_ra_utc": "2025-01-01T00:38:33.900+00:00",
+   "first_ra_unix": 1735691913.9,
+   "last_report_unix": 1735691928.8,
+   "first_advisory": "RA: Descend",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Descend"
+   ],
+   "reports": 6,
+   "ownship_at_ra": {
+    "lat": 25.80129,
+    "lon": -80.28736,
+    "alt_ft": -75
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "344503",
+    "r": "EC-MAA",
+    "t": "A333",
+    "desc": "AIRBUS A-330-300",
+    "ownOp": null
+   },
+   "intruder_aircraft": {
+    "icao": "a4959a",
+    "r": "N395CM",
+    "t": "B763",
+    "desc": "BOEING 767-300",
+    "ownOp": "CARGO AIRCRAFT MANAGEMENT INC"
+   },
+   "closest_approach": {
+    "unix": 1735691895.9,
+    "seconds_after_first_ra": -18.0,
+    "range_nm": 0.132,
+    "vertical_ft": 50
+   },
+   "replay_window_unix": [
+    1735691673.9,
+    1735691973.9
+   ],
+   "trace_points_in_window": {
+    "344503": {
+     "all": 76,
+     "adsb": 76
+    },
+    "a4959a": {
+     "all": 33,
+     "adsb": 33
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "status": "ownship_ground",
+   "nearest_operation": {
+    "airport": "KMIA",
+    "operation": "landing",
+    "unix": 1735691914,
+    "seconds_from_event": 0,
+    "field_elev_ft": 8,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-012314-c00b7c-a20df0",
+   "ownship": "c00b7c",
+   "intruder": "a20df0",
+   "reported_by": [
+    "c00b7c"
+   ],
+   "first_ra_utc": "2025-01-01T01:23:14.700+00:00",
+   "first_ra_unix": 1735694594.7,
+   "last_report_unix": 1735694634.3,
+   "first_advisory": "RA: Level Off",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Level Off"
+   ],
+   "reports": 25,
+   "ownship_at_ra": {
+    "lat": 42.64829,
+    "lon": -86.25866,
+    "alt_ft": 20225
+   },
+   "status": "above_10000ft"
+  },
+  {
+   "id": "ra-012409-a196f3-a0cfbd",
+   "ownship": "a196f3",
+   "intruder": "a0cfbd",
+   "reported_by": [
+    "a196f3"
+   ],
+   "first_ra_utc": "2025-01-01T01:24:09.300+00:00",
+   "first_ra_unix": 1735694649.3,
+   "last_report_unix": 1735694699.3,
+   "first_advisory": "RA: Level Off",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Level Off"
+   ],
+   "reports": 42,
+   "ownship_at_ra": {
+    "lat": 36.05853,
+    "lon": -96.21563,
+    "alt_ft": 27200
+   },
+   "status": "above_10000ft"
+  },
+  {
+   "id": "ra-020959-a3a5cf-ab473e",
+   "ownship": "a3a5cf",
+   "intruder": "ab473e",
+   "reported_by": [
+    "a3a5cf"
+   ],
+   "first_ra_utc": "2025-01-01T02:09:59.700+00:00",
+   "first_ra_unix": 1735697399.7,
+   "last_report_unix": 1735697465.6,
+   "first_advisory": "RA: Monitor vertical Speed",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Level Off",
+    "RA: Monitor vertical Speed"
+   ],
+   "reports": 64,
+   "ownship_at_ra": {
+    "lat": 33.93053,
+    "lon": -118.17421,
+    "alt_ft": 1875
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a3a5cf",
+    "r": "N334MS",
+    "t": "J328",
+    "desc": null,
+    "ownOp": "ADVANCED AIR LLC"
+   },
+   "intruder_aircraft": {
+    "icao": "ab473e",
+    "r": "N826B",
+    "t": "RV6",
+    "desc": "VANS RV-6",
+    "ownOp": "SMITH DARRIN M"
+   },
+   "at_first_ra": {
+    "range_nm": 0.616,
+    "vertical_ft": 676,
+    "intruder_alt_ft": 1200
+   },
+   "closest_approach": {
+    "unix": 1735697408.7,
+    "seconds_after_first_ra": 9.0,
+    "range_nm": 0.326,
+    "vertical_ft": 777
+   },
+   "replay_window_unix": [
+    1735697159.7,
+    1735697459.7
+   ],
+   "trace_points_in_window": {
+    "a3a5cf": {
+     "all": 164,
+     "adsb": 164
+    },
+    "ab473e": {
+     "all": 47,
+     "adsb": 47
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "adsb_points_120s_before_ra": {
+    "a3a5cf": 23,
+    "ab473e": 19
+   },
+   "status": "replayable",
+   "nearest_operation": {
+    "airport": "KHHR",
+    "operation": "landing",
+    "unix": 1735697617,
+    "seconds_from_event": 217,
+    "field_elev_ft": 66,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-022632-ab5f43-acb827",
+   "ownship": "ab5f43",
+   "intruder": "acb827",
+   "reported_by": [
+    "ab5f43"
+   ],
+   "first_ra_utc": "2025-01-01T02:26:32.000+00:00",
+   "first_ra_unix": 1735698392.0,
+   "last_report_unix": 1735698447.0,
+   "first_advisory": "RA: Level Off",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Level Off"
+   ],
+   "reports": 50,
+   "ownship_at_ra": {
+    "lat": 39.16672,
+    "lon": -91.44572,
+    "alt_ft": 32500
+   },
+   "status": "above_10000ft"
+  },
+  {
+   "id": "ra-023855-a1270b-a19b18",
+   "ownship": "a1270b",
+   "intruder": "a19b18",
+   "reported_by": [
+    "a1270b",
+    "a19b18"
+   ],
+   "first_ra_utc": "2025-01-01T02:38:55.600+00:00",
+   "first_ra_unix": 1735699135.6,
+   "last_report_unix": 1735699199.6,
+   "first_advisory": "RA: Climb; Crossing Climb",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Climb",
+    "RA: Climb; Crossing Climb",
+    "RA: Descend"
+   ],
+   "reports": 80,
+   "ownship_at_ra": {
+    "lat": 37.57288,
+    "lon": -122.27164,
+    "alt_ft": 1050
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a1270b",
+    "r": "N17322",
+    "t": "B38M",
+    "desc": "BOEING 737 MAX 8",
+    "ownOp": "UMB BANK NA TRUSTEE"
+   },
+   "intruder_aircraft": {
+    "icao": "a19b18",
+    "r": "N202SY",
+    "t": "E75L",
+    "desc": "EMBRAER ERJ-170-200 (long wing)",
+    "ownOp": "SKYWEST AIRLINES INC"
+   },
+   "at_first_ra": {
+    "range_nm": 0.267,
+    "vertical_ft": 270,
+    "intruder_alt_ft": 1320
+   },
+   "closest_approach": {
+    "unix": 1735699168.6,
+    "seconds_after_first_ra": 33.0,
+    "range_nm": 0.191,
+    "vertical_ft": 25
+   },
+   "replay_window_unix": [
+    1735698895.6,
+    1735699195.6
+   ],
+   "trace_points_in_window": {
+    "a1270b": {
+     "all": 175,
+     "adsb": 175
+    },
+    "a19b18": {
+     "all": 143,
+     "adsb": 143
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "adsb_points_120s_before_ra": {
+    "a1270b": 26,
+    "a19b18": 44
+   },
+   "status": "replayable",
+   "nearest_operation": {
+    "airport": "KSFO",
+    "operation": "landing",
+    "unix": 1735699294,
+    "seconds_from_event": 158,
+    "field_elev_ft": 13,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-024144-7580d0-75876f",
+   "ownship": "7580d0",
+   "intruder": "75876f",
+   "reported_by": [
+    "7580d0"
+   ],
+   "first_ra_utc": "2025-01-01T02:41:44.700+00:00",
+   "first_ra_unix": 1735699304.7,
+   "last_report_unix": 1735699304.7,
+   "first_advisory": "Clear of Conflict",
+   "advisories": [
+    "Clear of Conflict"
+   ],
+   "reports": 1,
+   "status": "no_position"
+  },
+  {
+   "id": "ra-031315-ab7b63-aacb19",
+   "ownship": "ab7b63",
+   "intruder": "aacb19",
+   "reported_by": [
+    "ab7b63"
+   ],
+   "first_ra_utc": "2025-01-01T03:13:15.300+00:00",
+   "first_ra_unix": 1735701195.3,
+   "last_report_unix": 1735701240.7,
+   "first_advisory": "RA: Level Off",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Level Off"
+   ],
+   "reports": 33,
+   "ownship_at_ra": {
+    "lat": 40.97836,
+    "lon": -83.4917,
+    "alt_ft": 29875
+   },
+   "status": "above_10000ft"
+  },
+  {
+   "id": "ra-031350-a2d5eb-a2e098",
+   "ownship": "a2d5eb",
+   "intruder": "a2e098",
+   "reported_by": [
+    "a2d5eb"
+   ],
+   "first_ra_utc": "2025-01-01T03:13:50.200+00:00",
+   "first_ra_unix": 1735701230.2,
+   "last_report_unix": 1735701280.3,
+   "first_advisory": "RA: Level Off",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Level Off"
+   ],
+   "reports": 46,
+   "ownship_at_ra": {
+    "lat": 38.61806,
+    "lon": -119.51025,
+    "alt_ft": 34775
+   },
+   "status": "above_10000ft"
+  },
+  {
+   "id": "ra-032030-a1e9ac-ac9a72",
+   "ownship": "a1e9ac",
+   "intruder": "ac9a72",
+   "reported_by": [
+    "a1e9ac"
+   ],
+   "first_ra_utc": "2025-01-01T03:20:30.600+00:00",
+   "first_ra_unix": 1735701630.6,
+   "last_report_unix": 1735701651.3,
+   "first_advisory": "RA: Monitor vertical Speed",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Monitor vertical Speed"
+   ],
+   "reports": 13,
+   "ownship_at_ra": {
+    "lat": 25.80432,
+    "lon": -80.21398,
+    "alt_ft": 900
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a1e9ac",
+    "r": "N222NS",
+    "t": "E75L",
+    "desc": "EMBRAER ERJ-170-200 (long wing)",
+    "ownOp": "AMERICAN AIRLINES INC"
+   },
+   "intruder_aircraft": {
+    "icao": "ac9a72",
+    "r": "N911AR",
+    "t": "A139",
+    "desc": "AGUSTA AW-139",
+    "ownOp": "MIAMI DADE FIRE RESCUE"
+   },
+   "at_first_ra": {
+    "range_nm": 0.242,
+    "vertical_ft": 597,
+    "intruder_alt_ft": 303
+   },
+   "closest_approach": {
+    "unix": 1735701633.6,
+    "seconds_after_first_ra": 3.0,
+    "range_nm": 0.198,
+    "vertical_ft": 530
+   },
+   "replay_window_unix": [
+    1735701390.6,
+    1735701690.6
+   ],
+   "trace_points_in_window": {
+    "a1e9ac": {
+     "all": 117,
+     "adsb": 117
+    },
+    "ac9a72": {
+     "all": 25,
+     "adsb": 25
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "adsb_points_120s_before_ra": {
+    "a1e9ac": 19,
+    "ac9a72": 14
+   },
+   "status": "replayable",
+   "nearest_operation": {
+    "airport": "KMIA",
+    "operation": "landing",
+    "unix": 1735701757,
+    "seconds_from_event": 126,
+    "field_elev_ft": 8,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-033904-c8277b-c829e4",
+   "ownship": "c8277b",
+   "intruder": "c829e4",
+   "reported_by": [
+    "c8277b"
+   ],
+   "first_ra_utc": "2025-01-01T03:39:04.600+00:00",
+   "first_ra_unix": 1735702744.6,
+   "last_report_unix": 1735702771.9,
+   "first_advisory": "RA: Level Off",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Level Off"
+   ],
+   "reports": 5,
+   "ownship_at_ra": {
+    "lat": -35.58257,
+    "lon": 174.17519,
+    "alt_ft": 1725
+   },
+   "status": "outside_us"
+  },
+  {
+   "id": "ra-043213-7c4ef2-7c2a9e",
+   "ownship": "7c4ef2",
+   "intruder": "7c2a9e",
+   "reported_by": [
+    "7c4ef2"
+   ],
+   "first_ra_utc": "2025-01-01T04:32:13.700+00:00",
+   "first_ra_unix": 1735705933.7,
+   "last_report_unix": 1735705963.4,
+   "first_advisory": "RA: Monitor vertical Speed",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Level Off",
+    "RA: Monitor vertical Speed"
+   ],
+   "reports": 23,
+   "ownship_at_ra": {
+    "lat": -37.88036,
+    "lon": 144.86993,
+    "alt_ft": 1425
+   },
+   "status": "outside_us"
+  },
+  {
+   "id": "ra-044237-a3457b-a35e49",
+   "ownship": "a3457b",
+   "intruder": "a35e49",
+   "reported_by": [
+    "a3457b",
+    "a35e49"
+   ],
+   "first_ra_utc": "2025-01-01T04:42:37.700+00:00",
+   "first_ra_unix": 1735706557.7,
+   "last_report_unix": 1735706602.3,
+   "first_advisory": "RA: Level Off",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Climb",
+    "RA: Level Off"
+   ],
+   "reports": 77,
+   "ownship_at_ra": {
+    "lat": 38.97871,
+    "lon": -77.59029,
+    "alt_ft": 6925
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a3457b",
+    "r": "N31LJ",
+    "t": "LJ31",
+    "desc": "LEARJET 31",
+    "ownOp": "DELTA NOVEMBER LLC"
+   },
+   "intruder_aircraft": {
+    "icao": "a35e49",
+    "r": "N316NB",
+    "t": "A319",
+    "desc": "AIRBUS A-319",
+    "ownOp": "DELTA AIR LINES INC"
+   },
+   "at_first_ra": {
+    "range_nm": 3.582,
+    "vertical_ft": 2261,
+    "intruder_alt_ft": 9200
+   },
+   "closest_approach": {
+    "unix": 1735706580.7,
+    "seconds_after_first_ra": 23.0,
+    "range_nm": 0.829,
+    "vertical_ft": 1725
+   },
+   "replay_window_unix": [
+    1735706317.7,
+    1735706617.7
+   ],
+   "trace_points_in_window": {
+    "a3457b": {
+     "all": 226,
+     "adsb": 226
+    },
+    "a35e49": {
+     "all": 153,
+     "adsb": 153
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "adsb_points_120s_before_ra": {
+    "a3457b": 80,
+    "a35e49": 22
+   },
+   "status": "replayable",
+   "nearest_operation": {
+    "airport": "KIAD",
+    "operation": "takeoff",
+    "unix": 1735706453,
+    "seconds_from_event": -105,
+    "field_elev_ft": 312,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-055822-a58c2e-a57796",
+   "ownship": "a58c2e",
+   "intruder": "a57796",
+   "reported_by": [
+    "a58c2e"
+   ],
+   "first_ra_utc": "2025-01-01T05:58:22.300+00:00",
+   "first_ra_unix": 1735711102.3,
+   "last_report_unix": 1735711120.1,
+   "first_advisory": "RA: Climb",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Climb"
+   ],
+   "reports": 5,
+   "ownship_at_ra": {
+    "lat": 37.54481,
+    "lon": -122.21899,
+    "alt_ft": 2550
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a58c2e",
+    "r": "N457AS",
+    "t": "B739",
+    "desc": "BOEING 737-900",
+    "ownOp": "ALASKA AIRLINES INC"
+   },
+   "intruder_aircraft": {
+    "icao": "a57796",
+    "r": "N451UA",
+    "t": "A320",
+    "desc": "AIRBUS A-320",
+    "ownOp": "UNITED AIRLINES INC"
+   },
+   "at_first_ra": {
+    "range_nm": 0.568,
+    "vertical_ft": 148,
+    "intruder_alt_ft": 2402
+   },
+   "closest_approach": {
+    "unix": 1735711162.3,
+    "seconds_after_first_ra": 60.0,
+    "range_nm": 0.17,
+    "vertical_ft": 52
+   },
+   "replay_window_unix": [
+    1735710862.3,
+    1735711162.3
+   ],
+   "trace_points_in_window": {
+    "a58c2e": {
+     "all": 122,
+     "adsb": 122
+    },
+    "a57796": {
+     "all": 73,
+     "adsb": 73
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "adsb_points_120s_before_ra": {
+    "a58c2e": 27,
+    "a57796": 32
+   },
+   "status": "replayable",
+   "nearest_operation": {
+    "airport": "KSFO",
+    "operation": "landing",
+    "unix": 1735711312,
+    "seconds_from_event": 210,
+    "field_elev_ft": 13,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-100633-7580d0-781503",
+   "ownship": "7580d0",
+   "intruder": "781503",
+   "reported_by": [
+    "7580d0"
+   ],
+   "first_ra_utc": "2025-01-01T10:06:33.400+00:00",
+   "first_ra_unix": 1735725993.4,
+   "last_report_unix": 1735725993.4,
+   "first_advisory": "Clear of Conflict",
+   "advisories": [
+    "Clear of Conflict"
+   ],
+   "reports": 1,
+   "ownship_at_ra": {
+    "lat": 14.51237,
+    "lon": 121.01434,
+    "alt_ft": null
+   },
+   "status": "outside_us"
+  },
+  {
+   "id": "ra-103537-896209-000000",
+   "ownship": "896209",
+   "intruder": "000000",
+   "reported_by": [
+    "896209"
+   ],
+   "first_ra_utc": "2025-01-01T10:35:37.900+00:00",
+   "first_ra_unix": 1735727737.9,
+   "last_report_unix": 1735727737.9,
+   "first_advisory": "Clear of Conflict",
+   "advisories": [
+    "Clear of Conflict"
+   ],
+   "reports": 1,
+   "status": "no_threat_id"
+  },
+  {
+   "id": "ra-111715-4cc56e-406755",
+   "ownship": "4cc56e",
+   "intruder": "406755",
+   "reported_by": [
+    "4cc56e"
+   ],
+   "first_ra_utc": "2025-01-01T11:17:15.700+00:00",
+   "first_ra_unix": 1735730235.7,
+   "last_report_unix": 1735730235.7,
+   "first_advisory": "Clear of Conflict",
+   "advisories": [
+    "Clear of Conflict"
+   ],
+   "reports": 1,
+   "status": "no_position"
+  },
+  {
+   "id": "ra-112019-3cf3a4-3d0aa6",
+   "ownship": "3cf3a4",
+   "intruder": "3d0aa6",
+   "reported_by": [
+    "3cf3a4"
+   ],
+   "first_ra_utc": "2025-01-01T11:20:19.600+00:00",
+   "first_ra_unix": 1735730419.6,
+   "last_report_unix": 1735730451.0,
+   "first_advisory": "RA: Monitor vertical Speed",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Level Off",
+    "RA: Monitor vertical Speed"
+   ],
+   "reports": 22,
+   "ownship_at_ra": {
+    "lat": 49.35603,
+    "lon": 8.4474,
+    "alt_ft": 1525
+   },
+   "status": "outside_us"
+  },
+  {
+   "id": "ra-121513-a7130c-ac72e4",
+   "ownship": "a7130c",
+   "intruder": "ac72e4",
+   "reported_by": [
+    "a7130c"
+   ],
+   "first_ra_utc": "2025-01-01T12:15:13.400+00:00",
+   "first_ra_unix": 1735733713.4,
+   "last_report_unix": 1735733768.2,
+   "first_advisory": "RA: Level Off",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Level Off"
+   ],
+   "reports": 52,
+   "ownship_at_ra": {
+    "lat": 35.59459,
+    "lon": -89.88973,
+    "alt_ft": 22650
+   },
+   "status": "above_10000ft"
+  },
+  {
+   "id": "ra-124046-a92c9d-a02a0d",
+   "ownship": "a92c9d",
+   "intruder": "a02a0d",
+   "reported_by": [
+    "a92c9d"
+   ],
+   "first_ra_utc": "2025-01-01T12:40:46.200+00:00",
+   "first_ra_unix": 1735735246.2,
+   "last_report_unix": 1735735272.0,
+   "first_advisory": "RA: Maintain vertical Speed",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Maintain vertical Speed"
+   ],
+   "reports": 16,
+   "ownship_at_ra": {
+    "lat": 33.85744,
+    "lon": -84.30828,
+    "alt_ft": 1875
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a92c9d",
+    "r": "N690VM",
+    "t": "C680",
+    "desc": "CESSNA 680 Citation Sovereign",
+    "ownOp": "TTX HOLDINGS LLC"
+   },
+   "intruder_aircraft": {
+    "icao": "a02a0d",
+    "r": "N11CA",
+    "t": "P28A",
+    "desc": "PIPER PA-28-140/150/160/180",
+    "ownOp": "SKY DRAGON LLC"
+   },
+   "at_first_ra": {
+    "range_nm": 0.224,
+    "vertical_ft": 371,
+    "intruder_alt_ft": 1527
+   },
+   "closest_approach": {
+    "unix": 1735735252.2,
+    "seconds_after_first_ra": 6.0,
+    "range_nm": 0.164,
+    "vertical_ft": 562
+   },
+   "replay_window_unix": [
+    1735735006.2,
+    1735735306.2
+   ],
+   "trace_points_in_window": {
+    "a92c9d": {
+     "all": 136,
+     "adsb": 136
+    },
+    "a02a0d": {
+     "all": 80,
+     "adsb": 80
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "adsb_points_120s_before_ra": {
+    "a92c9d": 25,
+    "a02a0d": 25
+   },
+   "status": "replayable",
+   "nearest_operation": {
+    "airport": "KPDK",
+    "operation": "takeoff",
+    "unix": 1735735230,
+    "seconds_from_event": -16,
+    "field_elev_ft": 1003,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-125849-a7cf16-a02a0d",
+   "ownship": "a7cf16",
+   "intruder": "a02a0d",
+   "reported_by": [
+    "a7cf16"
+   ],
+   "first_ra_utc": "2025-01-01T12:58:49.500+00:00",
+   "first_ra_unix": 1735736329.5,
+   "last_report_unix": 1735736367.3,
+   "first_advisory": "RA: Maintain vertical Speed",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Maintain vertical Speed"
+   ],
+   "reports": 24,
+   "ownship_at_ra": {
+    "lat": 33.85657,
+    "lon": -84.31043,
+    "alt_ft": 1850
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a7cf16",
+    "r": "N602EE",
+    "t": "E550",
+    "desc": "EMBRAER EMB-550 Praetor 600",
+    "ownOp": "BLS PHENOM LLC"
+   },
+   "intruder_aircraft": {
+    "icao": "a02a0d",
+    "r": "N11CA",
+    "t": "P28A",
+    "desc": "PIPER PA-28-140/150/160/180",
+    "ownOp": "SKY DRAGON LLC"
+   },
+   "at_first_ra": {
+    "range_nm": 0.233,
+    "vertical_ft": 270,
+    "intruder_alt_ft": 1595
+   },
+   "closest_approach": {
+    "unix": 1735736337.5,
+    "seconds_after_first_ra": 8.0,
+    "range_nm": 0.013,
+    "vertical_ft": 514
+   },
+   "replay_window_unix": [
+    1735736089.5,
+    1735736389.5
+   ],
+   "trace_points_in_window": {
+    "a7cf16": {
+     "all": 126,
+     "adsb": 126
+    },
+    "a02a0d": {
+     "all": 76,
+     "adsb": 76
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "adsb_points_120s_before_ra": {
+    "a7cf16": 13,
+    "a02a0d": 18
+   },
+   "status": "replayable",
+   "nearest_operation": {
+    "airport": "KPDK",
+    "operation": "takeoff",
+    "unix": 1735736320,
+    "seconds_from_event": -10,
+    "field_elev_ft": 1003,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-130055-a1aa4e-a59529",
+   "ownship": "a1aa4e",
+   "intruder": "a59529",
+   "reported_by": [
+    "a1aa4e"
+   ],
+   "first_ra_utc": "2025-01-01T13:00:55.700+00:00",
+   "first_ra_unix": 1735736455.7,
+   "last_report_unix": 1735736488.9,
+   "first_advisory": "RA: Climb",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Climb"
+   ],
+   "reports": 19,
+   "ownship_at_ra": {
+    "lat": 33.21372,
+    "lon": -96.93832,
+    "alt_ft": 4600
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a1aa4e",
+    "r": "N206WN",
+    "t": "B737",
+    "desc": "BOEING 737-700",
+    "ownOp": "SOUTHWEST AIRLINES CO"
+   },
+   "intruder_aircraft": {
+    "icao": "a59529",
+    "r": "N459SP",
+    "t": "C172",
+    "desc": "CESSNA 172 Skyhawk",
+    "ownOp": "AMERIFLYERS OF TEXAS INC"
+   },
+   "at_first_ra": {
+    "range_nm": 2.345,
+    "vertical_ft": 581,
+    "intruder_alt_ft": 4019
+   },
+   "closest_approach": {
+    "unix": 1735736476.7,
+    "seconds_after_first_ra": 21.0,
+    "range_nm": 1.165,
+    "vertical_ft": 900
+   },
+   "replay_window_unix": [
+    1735736215.7,
+    1735736515.7
+   ],
+   "trace_points_in_window": {
+    "a1aa4e": {
+     "all": 135,
+     "adsb": 135
+    },
+    "a59529": {
+     "all": 33,
+     "adsb": 33
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "adsb_points_120s_before_ra": {
+    "a1aa4e": 18,
+    "a59529": 10
+   },
+   "status": "replayable",
+   "nearest_operation": {
+    "airport": "KDAL",
+    "operation": "landing",
+    "unix": 1735737167,
+    "seconds_from_event": 711,
+    "field_elev_ft": 487,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-144016-ad50a9-a53001",
+   "ownship": "ad50a9",
+   "intruder": "a53001",
+   "reported_by": [
+    "ad50a9"
+   ],
+   "first_ra_utc": "2025-01-01T14:40:16.400+00:00",
+   "first_ra_unix": 1735742416.4,
+   "last_report_unix": 1735742461.2,
+   "first_advisory": "RA: Level Off",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Climb",
+    "RA: Level Off"
+   ],
+   "reports": 34,
+   "ownship_at_ra": {
+    "lat": 26.5405,
+    "lon": -79.84853,
+    "alt_ft": 10600
+   },
+   "status": "above_10000ft"
+  },
+  {
+   "id": "ra-144227-a7c582-a53001",
+   "ownship": "a7c582",
+   "intruder": "a53001",
+   "reported_by": [
+    "a7c582"
+   ],
+   "first_ra_utc": "2025-01-01T14:42:27.900+00:00",
+   "first_ra_unix": 1735742547.9,
+   "last_report_unix": 1735742602.0,
+   "first_advisory": "RA: Level Off",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Climb",
+    "RA: Level Off"
+   ],
+   "reports": 43,
+   "ownship_at_ra": {
+    "lat": 26.66289,
+    "lon": -79.79846,
+    "alt_ft": 12700
+   },
+   "status": "above_10000ft"
+  },
+  {
+   "id": "ra-145255-a3acc3-a7e941",
+   "ownship": "a3acc3",
+   "intruder": "a7e941",
+   "reported_by": [
+    "a3acc3",
+    "a7e941"
+   ],
+   "first_ra_utc": "2025-01-01T14:52:55.200+00:00",
+   "first_ra_unix": 1735743175.2,
+   "last_report_unix": 1735743212.6,
+   "first_advisory": "RA: Monitor vertical Speed",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Monitor vertical Speed"
+   ],
+   "reports": 49,
+   "ownship_at_ra": {
+    "lat": 26.35564,
+    "lon": -80.17801,
+    "alt_ft": 1800
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a3acc3",
+    "r": "N336GV",
+    "t": "E55P",
+    "desc": null,
+    "ownOp": "GRANDVIEW AVIATION LLC"
+   },
+   "intruder_aircraft": {
+    "icao": "a7e941",
+    "r": "N609FX",
+    "t": "E550",
+    "desc": null,
+    "ownOp": "FLEXJET LLC, GRIFFIN CAPITAL LLC"
+   },
+   "at_first_ra": {
+    "range_nm": 1.216,
+    "vertical_ft": 500,
+    "intruder_alt_ft": 1300
+   },
+   "closest_approach": {
+    "unix": 1735743187.2,
+    "seconds_after_first_ra": 12.0,
+    "range_nm": 0.313,
+    "vertical_ft": 550
+   },
+   "replay_window_unix": [
+    1735742935.2,
+    1735743235.2
+   ],
+   "trace_points_in_window": {
+    "a3acc3": {
+     "all": 137,
+     "adsb": 137
+    },
+    "a7e941": {
+     "all": 181,
+     "adsb": 181
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "adsb_points_120s_before_ra": {
+    "a3acc3": 22,
+    "a7e941": 36
+   },
+   "status": "replayable",
+   "nearest_operation": null
+  },
+  {
+   "id": "ra-150100-a4b5b3-a4e34b",
+   "ownship": "a4b5b3",
+   "intruder": "a4e34b",
+   "reported_by": [
+    "a4b5b3"
+   ],
+   "first_ra_utc": "2025-01-01T15:01:00.600+00:00",
+   "first_ra_unix": 1735743660.6,
+   "last_report_unix": 1735743706.6,
+   "first_advisory": "RA: Monitor vertical Speed",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Monitor vertical Speed"
+   ],
+   "reports": 39,
+   "ownship_at_ra": {
+    "lat": 26.42803,
+    "lon": -80.78527,
+    "alt_ft": 11850
+   },
+   "status": "above_10000ft"
+  },
+  {
+   "id": "ra-153016-a46702-a749c8",
+   "ownship": "a46702",
+   "intruder": "a749c8",
+   "reported_by": [
+    "a46702"
+   ],
+   "first_ra_utc": "2025-01-01T15:30:16.900+00:00",
+   "first_ra_unix": 1735745416.9,
+   "last_report_unix": 1735745439.3,
+   "first_advisory": "RA: Descend",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Descend"
+   ],
+   "reports": 11,
+   "ownship_at_ra": {
+    "lat": 43.59889,
+    "lon": -110.73903,
+    "alt_ft": 6275
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a46702",
+    "r": "N383FX",
+    "t": "E55P",
+    "desc": "EMBRAER EMB-505 Phenom 300",
+    "ownOp": "FLEXJET LLC, MADEIRA EAGLE LLC, JOHN MCSTAY INC, HIRE EXPRESS LT"
+   },
+   "intruder_aircraft": {
+    "icao": "a749c8",
+    "r": "N569QS",
+    "t": "C68A",
+    "desc": "CESSNA 680 Citation Latitude",
+    "ownOp": "NETJETS SALES INC, AUCTIONAIR LLC, BRIDGEVIEW LLC, FLYLAT LLC, K"
+   },
+   "replay_window_unix": [
+    1735745176.9,
+    1735745476.9
+   ],
+   "trace_points_in_window": {
+    "a46702": {
+     "all": 21,
+     "adsb": 21
+    },
+    "a749c8": {
+     "all": 46,
+     "adsb": 46
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "status": "ownship_ground",
+   "nearest_operation": null
+  },
+  {
+   "id": "ra-153603-a384ab-aaa71f",
+   "ownship": "a384ab",
+   "intruder": "aaa71f",
+   "reported_by": [
+    "a384ab"
+   ],
+   "first_ra_utc": "2025-01-01T15:36:03.900+00:00",
+   "first_ra_unix": 1735745763.9,
+   "last_report_unix": 1735745824.2,
+   "first_advisory": "RA: Descend",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Descend"
+   ],
+   "reports": 49,
+   "ownship_at_ra": {
+    "lat": 43.59977,
+    "lon": -110.73911,
+    "alt_ft": 6300
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a384ab",
+    "r": "N326AS",
+    "t": "E55P",
+    "desc": "EMBRAER EMB-505 Phenom 300",
+    "ownOp": "EXECUTIVE AIRSHARE LLC, BJAUP LLC, HG AVIATION LLC, JONES DEVELO"
+   },
+   "intruder_aircraft": {
+    "icao": "aaa71f",
+    "r": "N786DD",
+    "t": "BE20",
+    "desc": "BEECH 200 Super King Air",
+    "ownOp": "TRANSOUTH LEASING LLC"
+   },
+   "replay_window_unix": [
+    1735745523.9,
+    1735745823.9
+   ],
+   "trace_points_in_window": {
+    "a384ab": {
+     "all": 12,
+     "adsb": 12
+    },
+    "aaa71f": {
+     "all": 54,
+     "adsb": 54
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "status": "ownship_no_fix",
+   "nearest_operation": null
+  },
+  {
+   "id": "ra-154236-a384ab-acdc7b",
+   "ownship": "a384ab",
+   "intruder": "acdc7b",
+   "reported_by": [
+    "a384ab"
+   ],
+   "first_ra_utc": "2025-01-01T15:42:36.600+00:00",
+   "first_ra_unix": 1735746156.6,
+   "last_report_unix": 1735746212.3,
+   "first_advisory": "RA: Descend",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Descend"
+   ],
+   "reports": 50,
+   "ownship_at_ra": {
+    "lat": 43.59973,
+    "lon": -110.73921,
+    "alt_ft": 6300
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a384ab",
+    "r": "N326AS",
+    "t": "E55P",
+    "desc": "EMBRAER EMB-505 Phenom 300",
+    "ownOp": "EXECUTIVE AIRSHARE LLC, BJAUP LLC, HG AVIATION LLC, JONES DEVELO"
+   },
+   "intruder_aircraft": {
+    "icao": "acdc7b",
+    "r": "N928GC",
+    "t": "GLF5",
+    "desc": "GULFSTREAM 5",
+    "ownOp": "WILMINGTON TRUST CO TRUSTEE"
+   },
+   "replay_window_unix": [
+    1735745916.6,
+    1735746216.6
+   ],
+   "trace_points_in_window": {
+    "a384ab": {
+     "all": 17,
+     "adsb": 17
+    },
+    "acdc7b": {
+     "all": 57,
+     "adsb": 57
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "status": "ownship_ground",
+   "nearest_operation": {
+    "airport": "KJAC",
+    "operation": "landing",
+    "unix": 1735746221,
+    "seconds_from_event": 64,
+    "field_elev_ft": 6451,
+    "aircraft": "intruder"
+   }
+  },
+  {
+   "id": "ra-154722-a384ab-a814a2",
+   "ownship": "a384ab",
+   "intruder": "a814a2",
+   "reported_by": [
+    "a384ab"
+   ],
+   "first_ra_utc": "2025-01-01T15:47:22.800+00:00",
+   "first_ra_unix": 1735746442.8,
+   "last_report_unix": 1735746500.1,
+   "first_advisory": "RA: Descend",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Descend"
+   ],
+   "reports": 52,
+   "ownship_at_ra": {
+    "lat": 43.59974,
+    "lon": -110.73922,
+    "alt_ft": 6300
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a384ab",
+    "r": "N326AS",
+    "t": "E55P",
+    "desc": "EMBRAER EMB-505 Phenom 300",
+    "ownOp": "EXECUTIVE AIRSHARE LLC, BJAUP LLC, HG AVIATION LLC, JONES DEVELO"
+   },
+   "intruder_aircraft": {
+    "icao": "a814a2",
+    "r": "N62HQ",
+    "t": "B350",
+    "desc": "BEECHCRAFT Super King Air 350",
+    "ownOp": "GREEN AND WHITE AIR LLC"
+   },
+   "replay_window_unix": [
+    1735746202.8,
+    1735746502.8
+   ],
+   "trace_points_in_window": {
+    "a384ab": {
+     "all": 20,
+     "adsb": 20
+    },
+    "a814a2": {
+     "all": 56,
+     "adsb": 56
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "status": "ownship_ground",
+   "nearest_operation": {
+    "airport": "KJAC",
+    "operation": "landing",
+    "unix": 1735746502,
+    "seconds_from_event": 59,
+    "field_elev_ft": 6451,
+    "aircraft": "intruder"
+   }
+  },
+  {
+   "id": "ra-155604-a384ab-a3b454",
+   "ownship": "a384ab",
+   "intruder": "a3b454",
+   "reported_by": [
+    "a384ab"
+   ],
+   "first_ra_utc": "2025-01-01T15:56:04.300+00:00",
+   "first_ra_unix": 1735746964.3,
+   "last_report_unix": 1735747021.1,
+   "first_advisory": "RA: Descend",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Descend"
+   ],
+   "reports": 52,
+   "ownship_at_ra": {
+    "lat": 43.59973,
+    "lon": -110.73921,
+    "alt_ft": 6300
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a384ab",
+    "r": "N326AS",
+    "t": "E55P",
+    "desc": "EMBRAER EMB-505 Phenom 300",
+    "ownOp": "EXECUTIVE AIRSHARE LLC, BJAUP LLC, HG AVIATION LLC, JONES DEVELO"
+   },
+   "intruder_aircraft": {
+    "icao": "a3b454",
+    "r": "N338JE",
+    "t": "CL30",
+    "desc": "BOMBARDIER BD-100 Challenger 300",
+    "ownOp": "TVPX AIRCRAFT SOLUTIONS INC TRUSTEE"
+   },
+   "replay_window_unix": [
+    1735746724.3,
+    1735747024.3
+   ],
+   "trace_points_in_window": {
+    "a384ab": {
+     "all": 17,
+     "adsb": 17
+    },
+    "a3b454": {
+     "all": 48,
+     "adsb": 48
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "status": "ownship_ground",
+   "nearest_operation": {
+    "airport": "KJAC",
+    "operation": "landing",
+    "unix": 1735747026,
+    "seconds_from_event": 62,
+    "field_elev_ft": 6451,
+    "aircraft": "intruder"
+   }
+  },
+  {
+   "id": "ra-161905-a384ab-ab2c8e",
+   "ownship": "a384ab",
+   "intruder": "ab2c8e",
+   "reported_by": [
+    "a384ab"
+   ],
+   "first_ra_utc": "2025-01-01T16:19:05.200+00:00",
+   "first_ra_unix": 1735748345.2,
+   "last_report_unix": 1735748379.6,
+   "first_advisory": "RA: Descend",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Descend"
+   ],
+   "reports": 23,
+   "ownship_at_ra": {
+    "lat": 43.59974,
+    "lon": -110.73923,
+    "alt_ft": 6300
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a384ab",
+    "r": "N326AS",
+    "t": "E55P",
+    "desc": "EMBRAER EMB-505 Phenom 300",
+    "ownOp": "EXECUTIVE AIRSHARE LLC, BJAUP LLC, HG AVIATION LLC, JONES DEVELO"
+   },
+   "intruder_aircraft": {
+    "icao": "ab2c8e",
+    "r": "N819UA",
+    "t": "A319",
+    "desc": "AIRBUS A-319",
+    "ownOp": "UNITED AIRLINES INC"
+   },
+   "replay_window_unix": [
+    1735748105.2,
+    1735748405.2
+   ],
+   "trace_points_in_window": {
+    "a384ab": {
+     "all": 14,
+     "adsb": 14
+    },
+    "ab2c8e": {
+     "all": 62,
+     "adsb": 62
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "status": "ownship_ground",
+   "nearest_operation": {
+    "airport": "KJAC",
+    "operation": "landing",
+    "unix": 1735748395,
+    "seconds_from_event": 50,
+    "field_elev_ft": 6451,
+    "aircraft": "intruder"
+   }
+  },
+  {
+   "id": "ra-163213-a49441-a1c229",
+   "ownship": "a49441",
+   "intruder": "a1c229",
+   "reported_by": [
+    "a49441"
+   ],
+   "first_ra_utc": "2025-01-01T16:32:13.600+00:00",
+   "first_ra_unix": 1735749133.6,
+   "last_report_unix": 1735749193.6,
+   "first_advisory": "RA: Level Off",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Level Off"
+   ],
+   "reports": 56,
+   "ownship_at_ra": {
+    "lat": 30.79202,
+    "lon": -97.63748,
+    "alt_ft": 31975
+   },
+   "status": "above_10000ft"
+  },
+  {
+   "id": "ra-164923-a5d1f7-ac1675",
+   "ownship": "a5d1f7",
+   "intruder": "ac1675",
+   "reported_by": [
+    "a5d1f7",
+    "ac1675"
+   ],
+   "first_ra_utc": "2025-01-01T16:49:23.300+00:00",
+   "first_ra_unix": 1735750163.3,
+   "last_report_unix": 1735750229.3,
+   "first_advisory": "RA: Monitor vertical Speed",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Descend",
+    "RA: Level Off",
+    "RA: Monitor vertical Speed"
+   ],
+   "reports": 120,
+   "ownship_at_ra": {
+    "lat": 32.71248,
+    "lon": -96.70759,
+    "alt_ft": 2550
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a5d1f7",
+    "r": "N474WN",
+    "t": "B737",
+    "desc": "BOEING 737-700",
+    "ownOp": "SOUTHWEST AIRLINES CO"
+   },
+   "intruder_aircraft": {
+    "icao": "ac1675",
+    "r": "N8780Q",
+    "t": "B38M",
+    "desc": null,
+    "ownOp": "SOUTHWEST AIRLINES CO"
+   },
+   "at_first_ra": {
+    "range_nm": 0.977,
+    "vertical_ft": 525,
+    "intruder_alt_ft": 3075
+   },
+   "closest_approach": {
+    "unix": 1735750203.3,
+    "seconds_after_first_ra": 40.0,
+    "range_nm": 0.482,
+    "vertical_ft": 498
+   },
+   "replay_window_unix": [
+    1735749923.3,
+    1735750223.3
+   ],
+   "trace_points_in_window": {
+    "a5d1f7": {
+     "all": 139,
+     "adsb": 139
+    },
+    "ac1675": {
+     "all": 162,
+     "adsb": 162
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "adsb_points_120s_before_ra": {
+    "a5d1f7": 9,
+    "ac1675": 29
+   },
+   "status": "replayable",
+   "nearest_operation": {
+    "airport": "KDAL",
+    "operation": "landing",
+    "unix": 1735750438,
+    "seconds_from_event": 275,
+    "field_elev_ft": 487,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-165518-ab3655-a4495c",
+   "ownship": "ab3655",
+   "intruder": "a4495c",
+   "reported_by": [
+    "ab3655"
+   ],
+   "first_ra_utc": "2025-01-01T16:55:18.000+00:00",
+   "first_ra_unix": 1735750518.0,
+   "last_report_unix": 1735750614.5,
+   "first_advisory": "RA: Level Off",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Level Off"
+   ],
+   "reports": 130,
+   "ownship_at_ra": {
+    "lat": 37.56267,
+    "lon": -122.22021,
+    "alt_ft": 2225
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "ab3655",
+    "r": "N821UA",
+    "t": "A319",
+    "desc": "AIRBUS A-319",
+    "ownOp": "UNITED AIRLINES INC"
+   },
+   "intruder_aircraft": {
+    "icao": "a4495c",
+    "r": "N37541",
+    "t": "B39M",
+    "desc": "BOEING 737 MAX 9",
+    "ownOp": "UNITED AIRLINES INC"
+   },
+   "at_first_ra": {
+    "range_nm": 0.487,
+    "vertical_ft": 268,
+    "intruder_alt_ft": 1957
+   },
+   "closest_approach": {
+    "unix": 1735750578.0,
+    "seconds_after_first_ra": 60.0,
+    "range_nm": 0.142,
+    "vertical_ft": 997
+   },
+   "replay_window_unix": [
+    1735750278.0,
+    1735750578.0
+   ],
+   "trace_points_in_window": {
+    "ab3655": {
+     "all": 185,
+     "adsb": 185
+    },
+    "a4495c": {
+     "all": 60,
+     "adsb": 60
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "adsb_points_120s_before_ra": {
+    "ab3655": 37,
+    "a4495c": 23
+   },
+   "status": "replayable",
+   "nearest_operation": {
+    "airport": "KSFO",
+    "operation": "landing",
+    "unix": 1735751339,
+    "seconds_from_event": 821,
+    "field_elev_ft": 13,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-170153-a7e1d3-a47303",
+   "ownship": "a7e1d3",
+   "intruder": "a47303",
+   "reported_by": [
+    "a47303",
+    "a7e1d3"
+   ],
+   "first_ra_utc": "2025-01-01T17:01:53.300+00:00",
+   "first_ra_unix": 1735750913.3,
+   "last_report_unix": 1735750939.4,
+   "first_advisory": "RA: Monitor vertical Speed",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Level Off",
+    "RA: Monitor vertical Speed"
+   ],
+   "reports": 16,
+   "ownship_at_ra": {
+    "lat": 39.29298,
+    "lon": -106.90234,
+    "alt_ft": 10175
+   },
+   "status": "above_10000ft"
+  },
+  {
+   "id": "ra-170606-a79433-ac9256",
+   "ownship": "a79433",
+   "intruder": "ac9256",
+   "reported_by": [
+    "a79433"
+   ],
+   "first_ra_utc": "2025-01-01T17:06:06.100+00:00",
+   "first_ra_unix": 1735751166.1,
+   "last_report_unix": 1735751201.7,
+   "first_advisory": "RA: Level Off",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Level Off"
+   ],
+   "reports": 4,
+   "ownship_at_ra": {
+    "lat": 39.26308,
+    "lon": -106.88157,
+    "alt_ft": 9650
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a79433",
+    "r": "N588FX",
+    "t": "CL35",
+    "desc": "BOMBARDIER BD-100 Challenger 350",
+    "ownOp": "FLEXJET LLC, FIFTH THIRD BANK, SNOW MONKEY LLC, YHC INC, TVPX AI"
+   },
+   "intruder_aircraft": {
+    "icao": "ac9256",
+    "r": "N909TT",
+    "t": "E35L",
+    "desc": "EMBRAER EMB-135 Legacy",
+    "ownOp": "TRANSCON INTERNATIONAL INC"
+   },
+   "at_first_ra": {
+    "range_nm": 1.237,
+    "vertical_ft": 498,
+    "intruder_alt_ft": 9152
+   },
+   "closest_approach": {
+    "unix": 1735751178.1,
+    "seconds_after_first_ra": 12.0,
+    "range_nm": 0.303,
+    "vertical_ft": 1501
+   },
+   "replay_window_unix": [
+    1735750926.1,
+    1735751226.1
+   ],
+   "trace_points_in_window": {
+    "a79433": {
+     "all": 40,
+     "adsb": 40
+    },
+    "ac9256": {
+     "all": 36,
+     "adsb": 36
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "adsb_points_120s_before_ra": {
+    "a79433": 2,
+    "ac9256": 13
+   },
+   "status": "sparse_trace",
+   "nearest_operation": {
+    "airport": "KASE",
+    "operation": "landing",
+    "unix": 1735751484,
+    "seconds_from_event": 318,
+    "field_elev_ft": 7820,
+    "aircraft": "intruder"
+   }
+  },
+  {
+   "id": "ra-170644-a0c9fc-a7e276",
+   "ownship": "a0c9fc",
+   "intruder": "a7e276",
+   "reported_by": [
+    "a0c9fc"
+   ],
+   "first_ra_utc": "2025-01-01T17:06:44.600+00:00",
+   "first_ra_unix": 1735751204.6,
+   "last_report_unix": 1735751238.7,
+   "first_advisory": "RA: Climb",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Climb",
+    "RA: Descend; Descend NOW"
+   ],
+   "reports": 19,
+   "ownship_at_ra": {
+    "lat": 33.67229,
+    "lon": -117.86672,
+    "alt_ft": -125
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a0c9fc",
+    "r": "N15Y",
+    "t": "GLF4",
+    "desc": "GULFSTREAM 4",
+    "ownOp": "APA STREAM LLC"
+   },
+   "intruder_aircraft": {
+    "icao": "a7e276",
+    "r": "N607NK",
+    "t": "A320",
+    "desc": "AIRBUS A-320",
+    "ownOp": "WILMINGTON TRUST CO TRUSTEE"
+   },
+   "replay_window_unix": [
+    1735750964.6,
+    1735751264.6
+   ],
+   "trace_points_in_window": {
+    "a0c9fc": {
+     "all": 10,
+     "adsb": 10
+    },
+    "a7e276": {
+     "all": 63,
+     "adsb": 63
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "status": "ownship_ground",
+   "nearest_operation": {
+    "airport": "KSNA",
+    "operation": "takeoff",
+    "unix": 1735751213,
+    "seconds_from_event": 8,
+    "field_elev_ft": 56,
+    "aircraft": "intruder"
+   }
+  },
+  {
+   "id": "ra-170821-a0c9fc-ad01ab",
+   "ownship": "a0c9fc",
+   "intruder": "ad01ab",
+   "reported_by": [
+    "a0c9fc"
+   ],
+   "first_ra_utc": "2025-01-01T17:08:21.300+00:00",
+   "first_ra_unix": 1735751301.3,
+   "last_report_unix": 1735751331.1,
+   "first_advisory": "RA: Descend",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Descend"
+   ],
+   "reports": 16,
+   "ownship_at_ra": {
+    "lat": 33.67227,
+    "lon": -117.86671,
+    "alt_ft": -125
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a0c9fc",
+    "r": "N15Y",
+    "t": "GLF4",
+    "desc": "GULFSTREAM 4",
+    "ownOp": "APA STREAM LLC"
+   },
+   "intruder_aircraft": {
+    "icao": "ad01ab",
+    "r": "N937WN",
+    "t": "B737",
+    "desc": "BOEING 737-700",
+    "ownOp": "SOUTHWEST AIRLINES CO"
+   },
+   "replay_window_unix": [
+    1735751061.3,
+    1735751361.3
+   ],
+   "trace_points_in_window": {
+    "a0c9fc": {
+     "all": 20,
+     "adsb": 20
+    },
+    "ad01ab": {
+     "all": 61,
+     "adsb": 61
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "status": "ownship_ground",
+   "nearest_operation": {
+    "airport": "KSNA",
+    "operation": "takeoff",
+    "unix": 1735751317,
+    "seconds_from_event": 16,
+    "field_elev_ft": 56,
+    "aircraft": "intruder"
+   }
+  },
+  {
+   "id": "ra-170952-a0c9fc-a23030",
+   "ownship": "a0c9fc",
+   "intruder": "a23030",
+   "reported_by": [
+    "a0c9fc"
+   ],
+   "first_ra_utc": "2025-01-01T17:09:52.400+00:00",
+   "first_ra_unix": 1735751392.4,
+   "last_report_unix": 1735751419.6,
+   "first_advisory": "RA: Descend",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Descend"
+   ],
+   "reports": 12,
+   "ownship_at_ra": {
+    "lat": 33.67221,
+    "lon": -117.86674,
+    "alt_ft": -125
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a0c9fc",
+    "r": "N15Y",
+    "t": "GLF4",
+    "desc": "GULFSTREAM 4",
+    "ownOp": "APA STREAM LLC"
+   },
+   "intruder_aircraft": {
+    "icao": "a23030",
+    "r": "N240BZ",
+    "t": "BCS3",
+    "desc": null,
+    "ownOp": "BANK OF UTAH TRUSTEE"
+   },
+   "replay_window_unix": [
+    1735751152.4,
+    1735751452.4
+   ],
+   "trace_points_in_window": {
+    "a0c9fc": {
+     "all": 29,
+     "adsb": 29
+    },
+    "a23030": {
+     "all": 76,
+     "adsb": 76
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "status": "ownship_ground",
+   "nearest_operation": {
+    "airport": "KSNA",
+    "operation": "takeoff",
+    "unix": 1735751393,
+    "seconds_from_event": 1,
+    "field_elev_ft": 56,
+    "aircraft": "intruder"
+   }
+  },
+  {
+   "id": "ra-171249-a0c9fc-a4d9d8",
+   "ownship": "a0c9fc",
+   "intruder": "a4d9d8",
+   "reported_by": [
+    "a0c9fc"
+   ],
+   "first_ra_utc": "2025-01-01T17:12:49.200+00:00",
+   "first_ra_unix": 1735751569.2,
+   "last_report_unix": 1735751602.3,
+   "first_advisory": "RA: Climb",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Climb",
+    "RA: Descend; Descend NOW"
+   ],
+   "reports": 20,
+   "ownship_at_ra": {
+    "lat": 33.67223,
+    "lon": -117.86672,
+    "alt_ft": -125
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a0c9fc",
+    "r": "N15Y",
+    "t": "GLF4",
+    "desc": "GULFSTREAM 4",
+    "ownOp": "APA STREAM LLC"
+   },
+   "intruder_aircraft": {
+    "icao": "a4d9d8",
+    "r": "N411WN",
+    "t": "B737",
+    "desc": "BOEING 737-700",
+    "ownOp": "SOUTHWEST AIRLINES CO"
+   },
+   "replay_window_unix": [
+    1735751329.2,
+    1735751629.2
+   ],
+   "trace_points_in_window": {
+    "a0c9fc": {
+     "all": 25,
+     "adsb": 25
+    },
+    "a4d9d8": {
+     "all": 70,
+     "adsb": 70
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "status": "ownship_ground",
+   "nearest_operation": {
+    "airport": "KSNA",
+    "operation": "takeoff",
+    "unix": 1735751581,
+    "seconds_from_event": 12,
+    "field_elev_ft": 56,
+    "aircraft": "intruder"
+   }
+  },
+  {
+   "id": "ra-171609-a0c9fc-a12733",
+   "ownship": "a0c9fc",
+   "intruder": "a12733",
+   "reported_by": [
+    "a0c9fc"
+   ],
+   "first_ra_utc": "2025-01-01T17:16:09.600+00:00",
+   "first_ra_unix": 1735751769.6,
+   "last_report_unix": 1735751808.7,
+   "first_advisory": "RA: Climb",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Climb"
+   ],
+   "reports": 28,
+   "ownship_at_ra": {
+    "lat": 33.67225,
+    "lon": -117.86669,
+    "alt_ft": -125
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a0c9fc",
+    "r": "N15Y",
+    "t": "GLF4",
+    "desc": "GULFSTREAM 4",
+    "ownOp": "APA STREAM LLC"
+   },
+   "intruder_aircraft": {
+    "icao": "a12733",
+    "r": "N17337",
+    "t": "B38M",
+    "desc": "BOEING 737 MAX 8",
+    "ownOp": "UMB BANK NA TRUSTEE"
+   },
+   "replay_window_unix": [
+    1735751529.6,
+    1735751829.6
+   ],
+   "trace_points_in_window": {
+    "a0c9fc": {
+     "all": 23,
+     "adsb": 23
+    },
+    "a12733": {
+     "all": 72,
+     "adsb": 72
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "status": "ownship_ground",
+   "nearest_operation": {
+    "airport": "KSNA",
+    "operation": "landing",
+    "unix": 1735751793,
+    "seconds_from_event": 23,
+    "field_elev_ft": 56,
+    "aircraft": "intruder"
+   }
+  },
+  {
+   "id": "ra-171752-a0c9fc-a3adb9",
+   "ownship": "a0c9fc",
+   "intruder": "a3adb9",
+   "reported_by": [
+    "a0c9fc"
+   ],
+   "first_ra_utc": "2025-01-01T17:17:52.600+00:00",
+   "first_ra_unix": 1735751872.6,
+   "last_report_unix": 1735751916.9,
+   "first_advisory": "RA: Climb",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Climb"
+   ],
+   "reports": 32,
+   "ownship_at_ra": {
+    "lat": 33.67223,
+    "lon": -117.86671,
+    "alt_ft": -125
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a0c9fc",
+    "r": "N15Y",
+    "t": "GLF4",
+    "desc": "GULFSTREAM 4",
+    "ownOp": "APA STREAM LLC"
+   },
+   "intruder_aircraft": {
+    "icao": "a3adb9",
+    "r": "N336SR",
+    "t": "B38M",
+    "desc": "BOEING 737 MAX 8",
+    "ownOp": "WILMINGTON TRUST CO TRUSTEE"
+   },
+   "replay_window_unix": [
+    1735751632.6,
+    1735751932.6
+   ],
+   "trace_points_in_window": {
+    "a0c9fc": {
+     "all": 26,
+     "adsb": 26
+    },
+    "a3adb9": {
+     "all": 66,
+     "adsb": 66
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "status": "ownship_ground",
+   "nearest_operation": {
+    "airport": "KSNA",
+    "operation": "landing",
+    "unix": 1735751898,
+    "seconds_from_event": 25,
+    "field_elev_ft": 56,
+    "aircraft": "intruder"
+   }
+  },
+  {
+   "id": "ra-171910-a0c9fc-ac04c6",
+   "ownship": "a0c9fc",
+   "intruder": "ac04c6",
+   "reported_by": [
+    "a0c9fc"
+   ],
+   "first_ra_utc": "2025-01-01T17:19:10.700+00:00",
+   "first_ra_unix": 1735751950.7,
+   "last_report_unix": 1735751983.1,
+   "first_advisory": "RA: Climb",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Climb",
+    "RA: Descend; Descend NOW"
+   ],
+   "reports": 19,
+   "ownship_at_ra": {
+    "lat": 33.67225,
+    "lon": -117.86671,
+    "alt_ft": -125
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a0c9fc",
+    "r": "N15Y",
+    "t": "GLF4",
+    "desc": "GULFSTREAM 4",
+    "ownOp": "APA STREAM LLC"
+   },
+   "intruder_aircraft": {
+    "icao": "ac04c6",
+    "r": "N87368",
+    "t": "E75L",
+    "desc": "EMBRAER ERJ-170-200 (long wing)",
+    "ownOp": "UNITED AIRLINES INC"
+   },
+   "replay_window_unix": [
+    1735751710.7,
+    1735752010.7
+   ],
+   "trace_points_in_window": {
+    "a0c9fc": {
+     "all": 35,
+     "adsb": 35
+    },
+    "ac04c6": {
+     "all": 58,
+     "adsb": 58
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "status": "ownship_ground",
+   "nearest_operation": {
+    "airport": "KSNA",
+    "operation": "takeoff",
+    "unix": 1735751957,
+    "seconds_from_event": 6,
+    "field_elev_ft": 56,
+    "aircraft": "intruder"
+   }
+  },
+  {
+   "id": "ra-172155-a0c9fc-a0c32c",
+   "ownship": "a0c9fc",
+   "intruder": "a0c32c",
+   "reported_by": [
+    "a0c9fc"
+   ],
+   "first_ra_utc": "2025-01-01T17:21:55.100+00:00",
+   "first_ra_unix": 1735752115.1,
+   "last_report_unix": 1735752155.0,
+   "first_advisory": "RA: Climb",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Climb"
+   ],
+   "reports": 28,
+   "ownship_at_ra": {
+    "lat": 33.67225,
+    "lon": -117.86671,
+    "alt_ft": -125
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a0c9fc",
+    "r": "N15Y",
+    "t": "GLF4",
+    "desc": "GULFSTREAM 4",
+    "ownOp": "APA STREAM LLC"
+   },
+   "intruder_aircraft": {
+    "icao": "a0c32c",
+    "r": "N1483C",
+    "t": "C82S",
+    "desc": "CESSNA T182 Turbo Skylane",
+    "ownOp": "WANG HELIN"
+   },
+   "replay_window_unix": [
+    1735751875.1,
+    1735752175.1
+   ],
+   "trace_points_in_window": {
+    "a0c9fc": {
+     "all": 34,
+     "adsb": 34
+    },
+    "a0c32c": {
+     "all": 52,
+     "adsb": 52
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "status": "ownship_ground",
+   "nearest_operation": {
+    "airport": "KSNA",
+    "operation": "landing",
+    "unix": 1735752150,
+    "seconds_from_event": 35,
+    "field_elev_ft": 56,
+    "aircraft": "intruder"
+   }
+  },
+  {
+   "id": "ra-172546-a0c9fc-a880b0",
+   "ownship": "a0c9fc",
+   "intruder": "a880b0",
+   "reported_by": [
+    "a0c9fc"
+   ],
+   "first_ra_utc": "2025-01-01T17:25:46.600+00:00",
+   "first_ra_unix": 1735752346.6,
+   "last_report_unix": 1735752385.7,
+   "first_advisory": "RA: Climb",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Climb"
+   ],
+   "reports": 26,
+   "ownship_at_ra": {
+    "lat": 33.67224,
+    "lon": -117.86674,
+    "alt_ft": -125
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a0c9fc",
+    "r": "N15Y",
+    "t": "GLF4",
+    "desc": "GULFSTREAM 4",
+    "ownOp": "APA STREAM LLC"
+   },
+   "intruder_aircraft": {
+    "icao": "a880b0",
+    "r": "N647QX",
+    "t": "E75L",
+    "desc": "EMBRAER ERJ-170-200 (long wing)",
+    "ownOp": "HORIZON AIR INDUSTRIES INC"
+   },
+   "replay_window_unix": [
+    1735752106.6,
+    1735752406.6
+   ],
+   "trace_points_in_window": {
+    "a0c9fc": {
+     "all": 25,
+     "adsb": 25
+    },
+    "a880b0": {
+     "all": 71,
+     "adsb": 71
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "status": "ownship_ground",
+   "nearest_operation": {
+    "airport": "KSNA",
+    "operation": "landing",
+    "unix": 1735752371,
+    "seconds_from_event": 24,
+    "field_elev_ft": 56,
+    "aircraft": "intruder"
+   }
+  },
+  {
+   "id": "ra-174448-a72c10-aaf5df",
+   "ownship": "a72c10",
+   "intruder": "aaf5df",
+   "reported_by": [
+    "a72c10",
+    "aaf5df"
+   ],
+   "first_ra_utc": "2025-01-01T17:44:48.700+00:00",
+   "first_ra_unix": 1735753488.7,
+   "last_report_unix": 1735753503.7,
+   "first_advisory": "RA: Monitor vertical Speed",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Monitor vertical Speed"
+   ],
+   "reports": 4,
+   "ownship_at_ra": {
+    "lat": 39.26935,
+    "lon": -106.89178,
+    "alt_ft": 8675
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a72c10",
+    "r": "N561QS",
+    "t": "C68A",
+    "desc": "CESSNA 680 Citation Latitude",
+    "ownOp": "WALKER & DUNLOP LLC, CHARLOTTE PIPE AND FOUNDRY COMPANY, CLBOYS "
+   },
+   "intruder_aircraft": {
+    "icao": "aaf5df",
+    "r": "N805QS",
+    "t": "C700",
+    "desc": "CESSNA 700 Citation Longitude",
+    "ownOp": "NETJETS SALES INC, GLOOR ANDREW, BANK OF UTAH TRUSTEE, VOORHEES "
+   },
+   "at_first_ra": {
+    "range_nm": 0.625,
+    "vertical_ft": 2175,
+    "intruder_alt_ft": 10875
+   },
+   "closest_approach": {
+    "unix": 1735753474.7,
+    "seconds_after_first_ra": -14.0,
+    "range_nm": 0.625,
+    "vertical_ft": 2175
+   },
+   "replay_window_unix": [
+    1735753248.7,
+    1735753548.7
+   ],
+   "trace_points_in_window": {
+    "a72c10": {
+     "all": 21,
+     "adsb": 21
+    },
+    "aaf5df": {
+     "all": 29,
+     "adsb": 29
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "adsb_points_120s_before_ra": {
+    "a72c10": 7,
+    "aaf5df": 0
+   },
+   "status": "sparse_trace",
+   "nearest_operation": {
+    "airport": "KASE",
+    "operation": "landing",
+    "unix": 1735753599,
+    "seconds_from_event": 110,
+    "field_elev_ft": 7820,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-174519-a57e0e-ab89c1",
+   "ownship": "a57e0e",
+   "intruder": "ab89c1",
+   "reported_by": [
+    "a57e0e"
+   ],
+   "first_ra_utc": "2025-01-01T17:45:19.800+00:00",
+   "first_ra_unix": 1735753519.8,
+   "last_report_unix": 1735753544.8,
+   "first_advisory": "RA: Monitor vertical Speed",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Monitor vertical Speed"
+   ],
+   "reports": 15,
+   "ownship_at_ra": {
+    "lat": 26.09811,
+    "lon": -81.69713,
+    "alt_ft": 1325
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a57e0e",
+    "r": "N453JE",
+    "t": "HA4T",
+    "desc": "RAYTHEON 4000 Hawker Horizon",
+    "ownOp": "HAWKER ACQUISITION LLC"
+   },
+   "intruder_aircraft": {
+    "icao": "ab89c1",
+    "r": "N84209",
+    "t": "LA25",
+    "desc": "LAKE LA-250",
+    "ownOp": "ARWOOD RALPH TRUSTEE, SABERTSCHNIG GISELA TRUSTEE"
+   },
+   "at_first_ra": {
+    "range_nm": 0.178,
+    "vertical_ft": 555,
+    "intruder_alt_ft": 770
+   },
+   "closest_approach": {
+    "unix": 1735753529.8,
+    "seconds_after_first_ra": 10.0,
+    "range_nm": 0.07,
+    "vertical_ft": 514
+   },
+   "replay_window_unix": [
+    1735753279.8,
+    1735753579.8
+   ],
+   "trace_points_in_window": {
+    "a57e0e": {
+     "all": 123,
+     "adsb": 123
+    },
+    "ab89c1": {
+     "all": 21,
+     "adsb": 21
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "adsb_points_120s_before_ra": {
+    "a57e0e": 28,
+    "ab89c1": 13
+   },
+   "status": "replayable",
+   "nearest_operation": {
+    "airport": "FA37",
+    "operation": "takeoff",
+    "unix": 1735753459,
+    "seconds_from_event": -61,
+    "field_elev_ft": 9,
+    "aircraft": "intruder"
+   }
+  },
+  {
+   "id": "ra-175013-a36212-a6da85",
+   "ownship": "a36212",
+   "intruder": "a6da85",
+   "reported_by": [
+    "a36212"
+   ],
+   "first_ra_utc": "2025-01-01T17:50:13.300+00:00",
+   "first_ra_unix": 1735753813.3,
+   "last_report_unix": 1735753859.1,
+   "first_advisory": "RA: Monitor vertical Speed",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Monitor vertical Speed"
+   ],
+   "reports": 40,
+   "ownship_at_ra": {
+    "lat": 28.10536,
+    "lon": -82.67994,
+    "alt_ft": 3825
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a36212",
+    "r": "N317NV",
+    "t": "A319",
+    "desc": "AIRBUS A-319",
+    "ownOp": "UMB BANK NA TRUSTEE"
+   },
+   "intruder_aircraft": {
+    "icao": "a6da85",
+    "r": "N54015",
+    "t": "C172",
+    "desc": "CESSNA 172 Skyhawk",
+    "ownOp": "NORTHWOODS AIR LLC"
+   },
+   "at_first_ra": {
+    "range_nm": 1.808,
+    "vertical_ft": 525,
+    "intruder_alt_ft": 4350
+   },
+   "closest_approach": {
+    "unix": 1735753833.3,
+    "seconds_after_first_ra": 20.0,
+    "range_nm": 0.336,
+    "vertical_ft": 525
+   },
+   "replay_window_unix": [
+    1735753573.3,
+    1735753873.3
+   ],
+   "trace_points_in_window": {
+    "a36212": {
+     "all": 206,
+     "adsb": 206
+    },
+    "a6da85": {
+     "all": 29,
+     "adsb": 29
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "adsb_points_120s_before_ra": {
+    "a36212": 26,
+    "a6da85": 12
+   },
+   "status": "replayable",
+   "nearest_operation": {
+    "airport": "KPIE",
+    "operation": "takeoff",
+    "unix": 1735753633,
+    "seconds_from_event": -180,
+    "field_elev_ft": 11,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-175342-aa7d09-a49314",
+   "ownship": "aa7d09",
+   "intruder": "a49314",
+   "reported_by": [
+    "a49314",
+    "aa7d09"
+   ],
+   "first_ra_utc": "2025-01-01T17:53:42.900+00:00",
+   "first_ra_unix": 1735754022.9,
+   "last_report_unix": 1735754060.7,
+   "first_advisory": "RA: Level Off",
+   "advisories": [
+    "RA: Climb",
+    "RA: Descend",
+    "RA: Level Off"
+   ],
+   "reports": 4,
+   "ownship_at_ra": {
+    "lat": 39.24573,
+    "lon": -106.87757,
+    "alt_ft": 8700
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "aa7d09",
+    "r": "N775QS",
+    "t": "CL30",
+    "desc": "BOMBARDIER BD-100 Challenger 300",
+    "ownOp": "NETJETS SALES INC, JACKSON JOHN, JACKSON SUSAN, SMITH ASSET MANA"
+   },
+   "intruder_aircraft": {
+    "icao": "a49314",
+    "r": "N394QS",
+    "t": "E55P",
+    "desc": "EMBRAER EMB-505 Phenom 300",
+    "ownOp": "NETJETS SALES INC, CLARK ENTERPRISES INC, PINE BAY AVIATION LLC,"
+   },
+   "at_first_ra": {
+    "range_nm": 3.104,
+    "vertical_ft": 1999,
+    "intruder_alt_ft": 10699
+   },
+   "closest_approach": {
+    "unix": 1735754027.9,
+    "seconds_after_first_ra": 5.0,
+    "range_nm": 3.049,
+    "vertical_ft": 1975
+   },
+   "replay_window_unix": [
+    1735753782.9,
+    1735754082.9
+   ],
+   "trace_points_in_window": {
+    "aa7d09": {
+     "all": 1,
+     "adsb": 1
+    },
+    "a49314": {
+     "all": 25,
+     "adsb": 25
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "adsb_points_120s_before_ra": {
+    "aa7d09": 0,
+    "a49314": 10
+   },
+   "status": "sparse_trace",
+   "nearest_operation": {
+    "airport": "KASE",
+    "operation": "landing",
+    "unix": 1735755420,
+    "seconds_from_event": 1397,
+    "field_elev_ft": 7820,
+    "aircraft": "intruder"
+   }
+  },
+  {
+   "id": "ra-180720-abb271-acdc5a",
+   "ownship": "abb271",
+   "intruder": "acdc5a",
+   "reported_by": [
+    "abb271"
+   ],
+   "first_ra_utc": "2025-01-01T18:07:20.000+00:00",
+   "first_ra_unix": 1735754840.0,
+   "last_report_unix": 1735754876.9,
+   "first_advisory": "RA: Level Off",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Level Off"
+   ],
+   "reports": 28,
+   "ownship_at_ra": {
+    "lat": 38.25574,
+    "lon": -96.78615,
+    "alt_ft": 34850
+   },
+   "status": "above_10000ft"
+  },
+  {
+   "id": "ra-181444-acaa1c-a09b53",
+   "ownship": "acaa1c",
+   "intruder": "a09b53",
+   "reported_by": [
+    "acaa1c"
+   ],
+   "first_ra_utc": "2025-01-01T18:14:44.700+00:00",
+   "first_ra_unix": 1735755284.7,
+   "last_report_unix": 1735755316.0,
+   "first_advisory": "RA: Climb",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Climb"
+   ],
+   "reports": 17,
+   "ownship_at_ra": {
+    "lat": 26.00771,
+    "lon": -80.80035,
+    "alt_ft": 5075
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "acaa1c",
+    "r": "N915JX",
+    "t": "E145",
+    "desc": null,
+    "ownOp": "DELUX PUBLIC CHARTER LLC"
+   },
+   "intruder_aircraft": {
+    "icao": "a09b53",
+    "r": "N1380T",
+    "t": "PA34",
+    "desc": null,
+    "ownOp": "N1380T LLC"
+   },
+   "at_first_ra": {
+    "range_nm": 2.275,
+    "vertical_ft": 413,
+    "intruder_alt_ft": 4662
+   },
+   "closest_approach": {
+    "unix": 1735755300.7,
+    "seconds_after_first_ra": 16.0,
+    "range_nm": 1.331,
+    "vertical_ft": 609
+   },
+   "replay_window_unix": [
+    1735755044.7,
+    1735755344.7
+   ],
+   "trace_points_in_window": {
+    "acaa1c": {
+     "all": 128,
+     "adsb": 128
+    },
+    "a09b53": {
+     "all": 47,
+     "adsb": 47
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "adsb_points_120s_before_ra": {
+    "acaa1c": 18,
+    "a09b53": 17
+   },
+   "status": "replayable",
+   "nearest_operation": {
+    "airport": "KOPF",
+    "operation": "landing",
+    "unix": 1735756062,
+    "seconds_from_event": 777,
+    "field_elev_ft": 8,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-181555-ab9792-a43e63",
+   "ownship": "ab9792",
+   "intruder": "a43e63",
+   "reported_by": [
+    "ab9792"
+   ],
+   "first_ra_utc": "2025-01-01T18:15:55.400+00:00",
+   "first_ra_unix": 1735755355.4,
+   "last_report_unix": 1735755381.5,
+   "first_advisory": "RA: Monitor vertical Speed",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Descend",
+    "RA: Monitor vertical Speed"
+   ],
+   "reports": 11,
+   "ownship_at_ra": {
+    "lat": 40.84224,
+    "lon": -74.06469,
+    "alt_ft": null
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "ab9792",
+    "r": "N846QS",
+    "t": "C700",
+    "desc": "CESSNA 700 Citation Longitude",
+    "ownOp": "ALLOCATION STRATEGIES LLC, PETERSEN ANN WARBURTON, PETERSEN WILL"
+   },
+   "intruder_aircraft": {
+    "icao": "a43e63",
+    "r": "N3726",
+    "t": "CL60",
+    "desc": "BOMBARDIER CL-600 Challenger",
+    "ownOp": "CANYONS AVIATION GROUP LLC"
+   },
+   "replay_window_unix": [
+    1735755115.4,
+    1735755415.4
+   ],
+   "trace_points_in_window": {
+    "ab9792": {
+     "all": 48,
+     "adsb": 48
+    },
+    "a43e63": {
+     "all": 40,
+     "adsb": 40
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "status": "ownship_ground",
+   "nearest_operation": {
+    "airport": "KTEB",
+    "operation": "takeoff",
+    "unix": 1735756608,
+    "seconds_from_event": 1253,
+    "field_elev_ft": 9,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-181719-a38d34-a4e4fc",
+   "ownship": "a38d34",
+   "intruder": "a4e4fc",
+   "reported_by": [
+    "a38d34"
+   ],
+   "first_ra_utc": "2025-01-01T18:17:19.100+00:00",
+   "first_ra_unix": 1735755439.1,
+   "last_report_unix": 1735755483.8,
+   "first_advisory": "RA: Monitor vertical Speed",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Climb",
+    "RA: Level Off",
+    "RA: Monitor vertical Speed"
+   ],
+   "reports": 53,
+   "ownship_at_ra": {
+    "lat": 33.41263,
+    "lon": -112.01309,
+    "alt_ft": 4775
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a38d34",
+    "r": "N328N",
+    "t": "C68A",
+    "desc": "CESSNA 680 Citation Latitude",
+    "ownOp": "NICHOLAS SERVICES LLC, TAYLOR AIR LLC"
+   },
+   "intruder_aircraft": {
+    "icao": "a4e4fc",
+    "r": "N414WM",
+    "t": "P28R",
+    "desc": "PIPER PA-28R-180/200/201",
+    "ownOp": "CHRISTIANSEN AVIATION LLC"
+   },
+   "at_first_ra": {
+    "range_nm": 2.83,
+    "vertical_ft": 475,
+    "intruder_alt_ft": 4300
+   },
+   "closest_approach": {
+    "unix": 1735755464.1,
+    "seconds_after_first_ra": 25.0,
+    "range_nm": 0.638,
+    "vertical_ft": 725
+   },
+   "replay_window_unix": [
+    1735755199.1,
+    1735755499.1
+   ],
+   "trace_points_in_window": {
+    "a38d34": {
+     "all": 151,
+     "adsb": 151
+    },
+    "a4e4fc": {
+     "all": 36,
+     "adsb": 36
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "adsb_points_120s_before_ra": {
+    "a38d34": 15,
+    "a4e4fc": 12
+   },
+   "status": "replayable",
+   "nearest_operation": {
+    "airport": "KSDL",
+    "operation": "landing",
+    "unix": 1735755845,
+    "seconds_from_event": 406,
+    "field_elev_ft": 1510,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-182403-3a3311-ad526c",
+   "ownship": "3a3311",
+   "intruder": "ad526c",
+   "reported_by": [
+    "3a3311"
+   ],
+   "first_ra_utc": "2025-01-01T18:24:03.800+00:00",
+   "first_ra_unix": 1735755843.8,
+   "last_report_unix": 1735756092.0,
+   "first_advisory": "RA: Monitor vertical Speed",
+   "advisories": [
+    "RA: Monitor vertical Speed"
+   ],
+   "reports": 4,
+   "status": "no_position"
+  },
+  {
+   "id": "ra-182946-aaae1b-a029c2",
+   "ownship": "aaae1b",
+   "intruder": "a029c2",
+   "reported_by": [
+    "aaae1b"
+   ],
+   "first_ra_utc": "2025-01-01T18:29:46.800+00:00",
+   "first_ra_unix": 1735756186.8,
+   "last_report_unix": 1735756225.0,
+   "first_advisory": "RA: Climb",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Climb"
+   ],
+   "reports": 3,
+   "ownship_at_ra": {
+    "lat": 40.53873,
+    "lon": -107.61285,
+    "alt_ft": 10075
+   },
+   "status": "above_10000ft"
+  },
+  {
+   "id": "ra-184748-ab9b13-a54e8f",
+   "ownship": "ab9b13",
+   "intruder": "a54e8f",
+   "reported_by": [
+    "ab9b13"
+   ],
+   "first_ra_utc": "2025-01-01T18:47:48.600+00:00",
+   "first_ra_unix": 1735757268.6,
+   "last_report_unix": 1735757302.3,
+   "first_advisory": "RA: Monitor vertical Speed",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Monitor vertical Speed"
+   ],
+   "reports": 29,
+   "ownship_at_ra": {
+    "lat": 33.06482,
+    "lon": -96.80773,
+    "alt_ft": 9575
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "ab9b13",
+    "r": "N847NN",
+    "t": "B738",
+    "desc": "BOEING 737-800",
+    "ownOp": "WILMINGTON TRUST CO TRUSTEE"
+   },
+   "intruder_aircraft": {
+    "icao": "a54e8f",
+    "r": "N441CJ",
+    "t": "C441",
+    "desc": "CESSNA 441 Conquest",
+    "ownOp": "NV5 GEOSPATIAL INC"
+   },
+   "at_first_ra": {
+    "range_nm": 0.781,
+    "vertical_ft": 600,
+    "intruder_alt_ft": 10175
+   },
+   "closest_approach": {
+    "unix": 1735757274.6,
+    "seconds_after_first_ra": 6.0,
+    "range_nm": 0.054,
+    "vertical_ft": 575
+   },
+   "replay_window_unix": [
+    1735757028.6,
+    1735757328.6
+   ],
+   "trace_points_in_window": {
+    "ab9b13": {
+     "all": 189,
+     "adsb": 189
+    },
+    "a54e8f": {
+     "all": 53,
+     "adsb": 53
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "adsb_points_120s_before_ra": {
+    "ab9b13": 35,
+    "a54e8f": 19
+   },
+   "status": "replayable",
+   "nearest_operation": {
+    "airport": "KDFW",
+    "operation": "takeoff",
+    "unix": 1735756992,
+    "seconds_from_event": -277,
+    "field_elev_ft": 607,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-190336-a3a263-a894f2",
+   "ownship": "a3a263",
+   "intruder": "a894f2",
+   "reported_by": [
+    "a3a263"
+   ],
+   "first_ra_utc": "2025-01-01T19:03:36.800+00:00",
+   "first_ra_unix": 1735758216.8,
+   "last_report_unix": 1735758223.2,
+   "first_advisory": "Clear of Conflict",
+   "advisories": [
+    "Clear of Conflict"
+   ],
+   "reports": 2,
+   "status": "no_position"
+  },
+  {
+   "id": "ra-190429-ac015f-aa1aa8",
+   "ownship": "ac015f",
+   "intruder": "aa1aa8",
+   "reported_by": [
+    "ac015f"
+   ],
+   "first_ra_utc": "2025-01-01T19:04:29.400+00:00",
+   "first_ra_unix": 1735758269.4,
+   "last_report_unix": 1735758311.2,
+   "first_advisory": "RA: Descend",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Descend",
+    "RA: Descend; Crossing Descend"
+   ],
+   "reports": 31,
+   "ownship_at_ra": {
+    "lat": 35.76948,
+    "lon": -115.34803,
+    "alt_ft": 11350
+   },
+   "status": "above_10000ft"
+  },
+  {
+   "id": "ra-190521-ac7fd8-a5a15c",
+   "ownship": "ac7fd8",
+   "intruder": "a5a15c",
+   "reported_by": [
+    "ac7fd8"
+   ],
+   "first_ra_utc": "2025-01-01T19:05:21.100+00:00",
+   "first_ra_unix": 1735758321.1,
+   "last_report_unix": 1735758344.8,
+   "first_advisory": "RA: Climb",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Climb"
+   ],
+   "reports": 14,
+   "ownship_at_ra": {
+    "lat": 26.09344,
+    "lon": -80.01996,
+    "alt_ft": 4075
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "ac7fd8",
+    "r": "N904UP",
+    "t": "C750",
+    "desc": "CESSNA 750 Citation 10",
+    "ownOp": "WHEELS UP PARTNERS LLC"
+   },
+   "intruder_aircraft": {
+    "icao": "a5a15c",
+    "r": "N462DH",
+    "t": "PA31",
+    "desc": "PIPER PA-31-300/310/325/350/425",
+    "ownOp": "FLY LIVE CHARTER INC"
+   },
+   "at_first_ra": {
+    "range_nm": 1.29,
+    "vertical_ft": 338,
+    "intruder_alt_ft": 3737
+   },
+   "closest_approach": {
+    "unix": 1735758335.1,
+    "seconds_after_first_ra": 14.0,
+    "range_nm": 0.714,
+    "vertical_ft": 1
+   },
+   "replay_window_unix": [
+    1735758081.1,
+    1735758381.1
+   ],
+   "trace_points_in_window": {
+    "ac7fd8": {
+     "all": 117,
+     "adsb": 117
+    },
+    "a5a15c": {
+     "all": 57,
+     "adsb": 57
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "adsb_points_120s_before_ra": {
+    "ac7fd8": 22,
+    "a5a15c": 24
+   },
+   "status": "replayable",
+   "nearest_operation": {
+    "airport": "KOPF",
+    "operation": "landing",
+    "unix": 1735758733,
+    "seconds_from_event": 412,
+    "field_elev_ft": 8,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-190554-a3a263-a2b10d",
+   "ownship": "a3a263",
+   "intruder": "a2b10d",
+   "reported_by": [
+    "a3a263"
+   ],
+   "first_ra_utc": "2025-01-01T19:05:54.600+00:00",
+   "first_ra_unix": 1735758354.6,
+   "last_report_unix": 1735758376.8,
+   "first_advisory": "RA: Descend",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Descend"
+   ],
+   "reports": 6,
+   "status": "no_position"
+  },
+  {
+   "id": "ra-191318-ace96d-a9848a",
+   "ownship": "ace96d",
+   "intruder": "a9848a",
+   "reported_by": [
+    "a9848a",
+    "ace96d"
+   ],
+   "first_ra_utc": "2025-01-01T19:13:18.400+00:00",
+   "first_ra_unix": 1735758798.4,
+   "last_report_unix": 1735758828.6,
+   "first_advisory": "RA: Climb",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Climb",
+    "RA: Level Off"
+   ],
+   "reports": 34,
+   "ownship_at_ra": {
+    "lat": 34.12482,
+    "lon": -118.35123,
+    "alt_ft": 6025
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "ace96d",
+    "r": "N931AN",
+    "t": "B738",
+    "desc": "BOEING 737-800",
+    "ownOp": "AMERICAN AIRLINES INC"
+   },
+   "intruder_aircraft": {
+    "icao": "a9848a",
+    "r": "N712LW",
+    "t": "GLF5",
+    "desc": null,
+    "ownOp": "WANDERWEG HOLDINGS LLC"
+   },
+   "at_first_ra": {
+    "range_nm": 3.192,
+    "vertical_ft": 1393,
+    "intruder_alt_ft": 4632
+   },
+   "closest_approach": {
+    "unix": 1735758813.4,
+    "seconds_after_first_ra": 15.0,
+    "range_nm": 2.246,
+    "vertical_ft": 1200
+   },
+   "replay_window_unix": [
+    1735758558.4,
+    1735758858.4
+   ],
+   "trace_points_in_window": {
+    "ace96d": {
+     "all": 123,
+     "adsb": 123
+    },
+    "a9848a": {
+     "all": 170,
+     "adsb": 170
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "adsb_points_120s_before_ra": {
+    "ace96d": 18,
+    "a9848a": 59
+   },
+   "status": "replayable",
+   "nearest_operation": {
+    "airport": "KBUR",
+    "operation": "landing",
+    "unix": 1735759450,
+    "seconds_from_event": 652,
+    "field_elev_ft": 778,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-191802-a3a263-a34729",
+   "ownship": "a3a263",
+   "intruder": "a34729",
+   "reported_by": [
+    "a3a263"
+   ],
+   "first_ra_utc": "2025-01-01T19:18:02.700+00:00",
+   "first_ra_unix": 1735759082.7,
+   "last_report_unix": 1735759082.7,
+   "first_advisory": "Clear of Conflict",
+   "advisories": [
+    "Clear of Conflict"
+   ],
+   "reports": 1,
+   "ownship_at_ra": {
+    "lat": 26.69122,
+    "lon": -80.10782,
+    "alt_ft": -100
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a3a263",
+    "r": "N333QS",
+    "t": "E55P",
+    "desc": "EMBRAER EMB-505 Phenom 300",
+    "ownOp": "NETJETS SALES INC, BALLARD PARTNERS INC, J & EM LLC, SCHIFF FAMI"
+   },
+   "intruder_aircraft": {
+    "icao": "a34729",
+    "r": "N310DN",
+    "t": "A321",
+    "desc": "AIRBUS A-321",
+    "ownOp": "UMB BANK NA TRUSTEE"
+   },
+   "replay_window_unix": [
+    1735758842.7,
+    1735759142.7
+   ],
+   "trace_points_in_window": {
+    "a3a263": {
+     "all": 2,
+     "adsb": 2
+    },
+    "a34729": {
+     "all": 107,
+     "adsb": 107
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "status": "ownship_no_fix",
+   "nearest_operation": {
+    "airport": "KPBI",
+    "operation": "takeoff",
+    "unix": 1735759056,
+    "seconds_from_event": -27,
+    "field_elev_ft": 19,
+    "aircraft": "intruder"
+   }
+  },
+  {
+   "id": "ra-192053-7c4468-7c6342",
+   "ownship": "7c4468",
+   "intruder": "7c6342",
+   "reported_by": [
+    "7c4468"
+   ],
+   "first_ra_utc": "2025-01-01T19:20:53.400+00:00",
+   "first_ra_unix": 1735759253.4,
+   "last_report_unix": 1735759268.2,
+   "first_advisory": "RA: Descend",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Descend"
+   ],
+   "reports": 13,
+   "ownship_at_ra": {
+    "lat": -33.91768,
+    "lon": 150.98937,
+    "alt_ft": null
+   },
+   "status": "outside_us"
+  },
+  {
+   "id": "ra-192155-a3df50-a99b5f",
+   "ownship": "a3df50",
+   "intruder": "a99b5f",
+   "reported_by": [
+    "a3df50"
+   ],
+   "first_ra_utc": "2025-01-01T19:21:55.700+00:00",
+   "first_ra_unix": 1735759315.7,
+   "last_report_unix": 1735759326.7,
+   "first_advisory": "RA: Climb; Crossing Climb",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Climb",
+    "RA: Climb; Crossing Climb"
+   ],
+   "reports": 6,
+   "ownship_at_ra": {
+    "lat": 39.22097,
+    "lon": -106.86624,
+    "alt_ft": 7550
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a3df50",
+    "r": "N349FX",
+    "t": "E55P",
+    "desc": "EMBRAER EMB-505 Phenom 300",
+    "ownOp": "FLEXJET LLC"
+   },
+   "intruder_aircraft": {
+    "icao": "a99b5f",
+    "r": "N718SK",
+    "t": "CRJ7",
+    "desc": "BOMBARDIER Regional Jet CRJ-700",
+    "ownOp": "SKYWEST AIRLINES INC"
+   },
+   "replay_window_unix": [
+    1735759075.7,
+    1735759375.7
+   ],
+   "trace_points_in_window": {
+    "a3df50": {
+     "all": 4,
+     "adsb": 4
+    },
+    "a99b5f": {
+     "all": 31,
+     "adsb": 31
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "status": "ownship_ground",
+   "nearest_operation": {
+    "airport": "KASE",
+    "operation": "takeoff",
+    "unix": 1735760710,
+    "seconds_from_event": 1394,
+    "field_elev_ft": 7820,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-192635-a67258-ac3c40",
+   "ownship": "a67258",
+   "intruder": "ac3c40",
+   "reported_by": [
+    "a67258"
+   ],
+   "first_ra_utc": "2025-01-01T19:26:35.200+00:00",
+   "first_ra_unix": 1735759595.2,
+   "last_report_unix": 1735759617.0,
+   "first_advisory": "RA: Descend",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Descend"
+   ],
+   "reports": 9,
+   "ownship_at_ra": {
+    "lat": 33.67025,
+    "lon": -117.87387,
+    "alt_ft": -100
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a67258",
+    "r": "N514X",
+    "t": "C750",
+    "desc": "CESSNA 750 Citation 10",
+    "ownOp": "NEWPORT SEA PINES LLC"
+   },
+   "intruder_aircraft": {
+    "icao": "ac3c40",
+    "r": "N888HD",
+    "t": "BE33",
+    "desc": "BEECH 33 Bonanza",
+    "ownOp": "PHAM DOUG"
+   },
+   "closest_approach": {
+    "unix": 1735759513.2,
+    "seconds_after_first_ra": -82.0,
+    "range_nm": 0.548,
+    "vertical_ft": 37
+   },
+   "replay_window_unix": [
+    1735759355.2,
+    1735759655.2
+   ],
+   "trace_points_in_window": {
+    "a67258": {
+     "all": 90,
+     "adsb": 90
+    },
+    "ac3c40": {
+     "all": 14,
+     "adsb": 1
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao",
+    "tisb_icao"
+   ],
+   "status": "ownship_ground",
+   "nearest_operation": {
+    "airport": "KSNA",
+    "operation": "landing",
+    "unix": 1735759528,
+    "seconds_from_event": -67,
+    "field_elev_ft": 56,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-192757-a3df50-a9690d",
+   "ownship": "a3df50",
+   "intruder": "a9690d",
+   "reported_by": [
+    "a3df50"
+   ],
+   "first_ra_utc": "2025-01-01T19:27:57.800+00:00",
+   "first_ra_unix": 1735759677.8,
+   "last_report_unix": 1735759677.8,
+   "first_advisory": "Clear of Conflict",
+   "advisories": [
+    "Clear of Conflict"
+   ],
+   "reports": 1,
+   "status": "no_position"
+  },
+  {
+   "id": "ra-192822-a67258-a7da65",
+   "ownship": "a67258",
+   "intruder": "a7da65",
+   "reported_by": [
+    "a67258"
+   ],
+   "first_ra_utc": "2025-01-01T19:28:22.900+00:00",
+   "first_ra_unix": 1735759702.9,
+   "last_report_unix": 1735759718.0,
+   "first_advisory": "RA: Climb",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Climb"
+   ],
+   "reports": 3,
+   "ownship_at_ra": {
+    "lat": 33.67671,
+    "lon": -117.87058,
+    "alt_ft": -125
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a67258",
+    "r": "N514X",
+    "t": "C750",
+    "desc": "CESSNA 750 Citation 10",
+    "ownOp": "NEWPORT SEA PINES LLC"
+   },
+   "intruder_aircraft": {
+    "icao": "a7da65",
+    "r": "N605FX",
+    "t": "E550",
+    "desc": null,
+    "ownOp": "FLEXJET LLC, MACDOUGAL LLC, TVPX AIRCRAFT SOLUTIONS INC TRUSTEE,"
+   },
+   "replay_window_unix": [
+    1735759462.9,
+    1735759762.9
+   ],
+   "trace_points_in_window": {
+    "a67258": {
+     "all": 88,
+     "adsb": 88
+    },
+    "a7da65": {
+     "all": 13,
+     "adsb": 13
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "status": "ownship_ground",
+   "nearest_operation": {
+    "airport": "KSNA",
+    "operation": "landing",
+    "unix": 1735759528,
+    "seconds_from_event": -175,
+    "field_elev_ft": 56,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-192930-aa7b78-896451",
+   "ownship": "aa7b78",
+   "intruder": "896451",
+   "reported_by": [
+    "aa7b78"
+   ],
+   "first_ra_utc": "2025-01-01T19:29:30.700+00:00",
+   "first_ra_unix": 1735759770.7,
+   "last_report_unix": 1735759831.6,
+   "first_advisory": "RA: Level Off",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Level Off"
+   ],
+   "reports": 55,
+   "ownship_at_ra": {
+    "lat": 38.85208,
+    "lon": -78.41009,
+    "alt_ft": 28675
+   },
+   "status": "above_10000ft"
+  },
+  {
+   "id": "ra-193257-ac53be-a1f11d",
+   "ownship": "ac53be",
+   "intruder": "a1f11d",
+   "reported_by": [
+    "ac53be"
+   ],
+   "first_ra_utc": "2025-01-01T19:32:57.700+00:00",
+   "first_ra_unix": 1735759977.7,
+   "last_report_unix": 1735760024.9,
+   "first_advisory": "RA: Level Off",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Level Off"
+   ],
+   "reports": 48,
+   "ownship_at_ra": {
+    "lat": 35.95564,
+    "lon": -84.44361,
+    "alt_ft": 34150
+   },
+   "status": "above_10000ft"
+  },
+  {
+   "id": "ra-193548-a3bebd-a92b1a",
+   "ownship": "a3bebd",
+   "intruder": "a92b1a",
+   "reported_by": [
+    "a3bebd"
+   ],
+   "first_ra_utc": "2025-01-01T19:35:48.600+00:00",
+   "first_ra_unix": 1735760148.6,
+   "last_report_unix": 1735760183.7,
+   "first_advisory": "RA: Monitor vertical Speed",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Monitor vertical Speed"
+   ],
+   "reports": 27,
+   "ownship_at_ra": {
+    "lat": 39.95934,
+    "lon": -74.3371,
+    "alt_ft": 2300
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a3bebd",
+    "r": "N340QS",
+    "t": "E55P",
+    "desc": "EMBRAER EMB-505 Phenom 300",
+    "ownOp": "NETJETS SALES INC, ASSUREDPARTNERS AIR LLC, WENDORF ALAN, RUSCOR"
+   },
+   "intruder_aircraft": {
+    "icao": "a92b1a",
+    "r": "N690E",
+    "t": "PAY3",
+    "desc": "PIPER PA-42-720 Cheyenne 3",
+    "ownOp": "SOUTHERN AIRCRAFT CONSULTANCY INC TRUSTEE"
+   },
+   "at_first_ra": {
+    "range_nm": 1.512,
+    "vertical_ft": 500,
+    "intruder_alt_ft": 2800
+   },
+   "closest_approach": {
+    "unix": 1735760161.6,
+    "seconds_after_first_ra": 13.0,
+    "range_nm": 0.31,
+    "vertical_ft": 575
+   },
+   "replay_window_unix": [
+    1735759908.6,
+    1735760208.6
+   ],
+   "trace_points_in_window": {
+    "a3bebd": {
+     "all": 154,
+     "adsb": 154
+    },
+    "a92b1a": {
+     "all": 39,
+     "adsb": 39
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "adsb_points_120s_before_ra": {
+    "a3bebd": 50,
+    "a92b1a": 13
+   },
+   "status": "replayable",
+   "nearest_operation": {
+    "airport": "KMJX",
+    "operation": "takeoff",
+    "unix": 1735760053,
+    "seconds_from_event": -96,
+    "field_elev_ft": 82,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-194223-a67258-a4d97e",
+   "ownship": "a67258",
+   "intruder": "a4d97e",
+   "reported_by": [
+    "a67258"
+   ],
+   "first_ra_utc": "2025-01-01T19:42:23.100+00:00",
+   "first_ra_unix": 1735760543.1,
+   "last_report_unix": 1735760555.8,
+   "first_advisory": "Clear of Conflict",
+   "advisories": [
+    "Clear of Conflict"
+   ],
+   "reports": 3,
+   "ownship_at_ra": {
+    "lat": 33.67666,
+    "lon": -117.87044,
+    "alt_ft": -100
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a67258",
+    "r": "N514X",
+    "t": "C750",
+    "desc": "CESSNA 750 Citation 10",
+    "ownOp": "NEWPORT SEA PINES LLC"
+   },
+   "intruder_aircraft": {
+    "icao": "a4d97e",
+    "r": "N411SY",
+    "t": "E75L",
+    "desc": null,
+    "ownOp": "SKYWEST AIRLINES INC"
+   },
+   "replay_window_unix": [
+    1735760303.1,
+    1735760603.1
+   ],
+   "trace_points_in_window": {
+    "a67258": {
+     "all": 11,
+     "adsb": 10
+    },
+    "a4d97e": {
+     "all": 41,
+     "adsb": 41
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "status": "ownship_ground",
+   "nearest_operation": {
+    "airport": "KSNA",
+    "operation": "landing",
+    "unix": 1735759528,
+    "seconds_from_event": -1015,
+    "field_elev_ft": 56,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-194616-a1cf48-a2101f",
+   "ownship": "a1cf48",
+   "intruder": "a2101f",
+   "reported_by": [
+    "a1cf48"
+   ],
+   "first_ra_utc": "2025-01-01T19:46:16.100+00:00",
+   "first_ra_unix": 1735760776.1,
+   "last_report_unix": 1735760821.4,
+   "first_advisory": "RA: Level Off",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Level Off"
+   ],
+   "reports": 42,
+   "ownship_at_ra": {
+    "lat": 34.36633,
+    "lon": -113.73355,
+    "alt_ft": 33525
+   },
+   "status": "above_10000ft"
+  },
+  {
+   "id": "ra-194809-a34230-ad5147",
+   "ownship": "a34230",
+   "intruder": "ad5147",
+   "reported_by": [
+    "a34230"
+   ],
+   "first_ra_utc": "2025-01-01T19:48:09.500+00:00",
+   "first_ra_unix": 1735760889.5,
+   "last_report_unix": 1735760908.8,
+   "first_advisory": "RA: Monitor vertical Speed",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Monitor vertical Speed"
+   ],
+   "reports": 6,
+   "ownship_at_ra": {
+    "lat": 39.48756,
+    "lon": -119.76886,
+    "alt_ft": 5250
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a34230",
+    "r": "N309QS",
+    "t": "E55P",
+    "desc": "EMBRAER EMB-505 Phenom 300",
+    "ownOp": "NETJETS SALES INC, KOLASSA AVIATION LLC, WILMINGTON TRUST CO TRU"
+   },
+   "intruder_aircraft": {
+    "icao": "ad5147",
+    "r": "N9572A",
+    "t": "C82S",
+    "desc": "CESSNA T182 Turbo Skylane",
+    "ownOp": "EAGLE EYE MARKETING LLC"
+   },
+   "at_first_ra": {
+    "range_nm": 0.136,
+    "vertical_ft": 665,
+    "intruder_alt_ft": 4600
+   },
+   "closest_approach": {
+    "unix": 1735760886.5,
+    "seconds_after_first_ra": -3.0,
+    "range_nm": 0.112,
+    "vertical_ft": 531
+   },
+   "replay_window_unix": [
+    1735760649.5,
+    1735760949.5
+   ],
+   "trace_points_in_window": {
+    "a34230": {
+     "all": 124,
+     "adsb": 124
+    },
+    "ad5147": {
+     "all": 77,
+     "adsb": 77
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "adsb_points_120s_before_ra": {
+    "a34230": 32,
+    "ad5147": 29
+   },
+   "status": "replayable",
+   "nearest_operation": {
+    "airport": "KRNO",
+    "operation": "takeoff",
+    "unix": 1735760873,
+    "seconds_from_event": -16,
+    "field_elev_ft": 4415,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-195736-acfccc-a3e011",
+   "ownship": "acfccc",
+   "intruder": "a3e011",
+   "reported_by": [
+    "acfccc"
+   ],
+   "first_ra_utc": "2025-01-01T19:57:36.400+00:00",
+   "first_ra_unix": 1735761456.4,
+   "last_report_unix": 1735761470.8,
+   "first_advisory": "RA: Descend",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Descend"
+   ],
+   "reports": 10,
+   "ownship_at_ra": {
+    "lat": 33.65127,
+    "lon": -84.41108,
+    "alt_ft": 775
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "acfccc",
+    "r": "N936JS",
+    "t": "C680",
+    "desc": "CESSNA 680 Citation Sovereign",
+    "ownOp": "PDIA LLC, PERSIMMON INTERESTS LLC"
+   },
+   "intruder_aircraft": {
+    "icao": "a3e011",
+    "r": "N349PQ",
+    "t": "CRJ9",
+    "desc": "BOMBARDIER Regional Jet CRJ-900",
+    "ownOp": "BANK OF UTAH TRUSTEE"
+   },
+   "replay_window_unix": [
+    1735761216.4,
+    1735761516.4
+   ],
+   "trace_points_in_window": {
+    "acfccc": {
+     "all": 59,
+     "adsb": 59
+    },
+    "a3e011": {
+     "all": 63,
+     "adsb": 63
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "status": "ownship_ground",
+   "nearest_operation": {
+    "airport": "KATL",
+    "operation": "takeoff",
+    "unix": 1735762068,
+    "seconds_from_event": 612,
+    "field_elev_ft": 1026,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-195814-a67258-a037b2",
+   "ownship": "a67258",
+   "intruder": "a037b2",
+   "reported_by": [
+    "a67258"
+   ],
+   "first_ra_utc": "2025-01-01T19:58:14.300+00:00",
+   "first_ra_unix": 1735761494.3,
+   "last_report_unix": 1735761494.3,
+   "first_advisory": "Clear of Conflict",
+   "advisories": [
+    "Clear of Conflict"
+   ],
+   "reports": 1,
+   "ownship_at_ra": {
+    "lat": 33.68201,
+    "lon": -117.86618,
+    "alt_ft": null
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a67258",
+    "r": "N514X",
+    "t": "C750",
+    "desc": "CESSNA 750 Citation 10",
+    "ownOp": "NEWPORT SEA PINES LLC"
+   },
+   "intruder_aircraft": {
+    "icao": "a037b2",
+    "r": "N113DQ",
+    "t": "BCS1",
+    "desc": "AIRBUS A220-100",
+    "ownOp": "BANK OF UTAH TRUSTEE"
+   },
+   "replay_window_unix": [
+    1735761254.3,
+    1735761554.3
+   ],
+   "trace_points_in_window": {
+    "a67258": {
+     "all": 28,
+     "adsb": 28
+    },
+    "a037b2": {
+     "all": 61,
+     "adsb": 61
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "status": "ownship_ground",
+   "nearest_operation": {
+    "airport": "KSNA",
+    "operation": "takeoff",
+    "unix": 1735761572,
+    "seconds_from_event": 78,
+    "field_elev_ft": 56,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-195840-a01ca5-ad646e",
+   "ownship": "a01ca5",
+   "intruder": "ad646e",
+   "reported_by": [
+    "a01ca5"
+   ],
+   "first_ra_utc": "2025-01-01T19:58:40.000+00:00",
+   "first_ra_unix": 1735761520.0,
+   "last_report_unix": 1735761541.5,
+   "first_advisory": "RA: Monitor vertical Speed",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Monitor vertical Speed"
+   ],
+   "reports": 13,
+   "ownship_at_ra": {
+    "lat": 37.63527,
+    "lon": -122.36526,
+    "alt_ft": 875
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a01ca5",
+    "r": "N106SY",
+    "t": "E75L",
+    "desc": "EMBRAER ERJ-170-200 (long wing)",
+    "ownOp": "SKYWEST AIRLINES INC"
+   },
+   "intruder_aircraft": {
+    "icao": "ad646e",
+    "r": "N962JT",
+    "t": "A321",
+    "desc": "AIRBUS A-321",
+    "ownOp": "JETBLUE AIRWAYS CORP"
+   },
+   "at_first_ra": {
+    "range_nm": 0.146,
+    "vertical_ft": 223,
+    "intruder_alt_ft": 652
+   },
+   "closest_approach": {
+    "unix": 1735761514.0,
+    "seconds_after_first_ra": -6.0,
+    "range_nm": 0.102,
+    "vertical_ft": 278
+   },
+   "replay_window_unix": [
+    1735761280.0,
+    1735761580.0
+   ],
+   "trace_points_in_window": {
+    "a01ca5": {
+     "all": 166,
+     "adsb": 166
+    },
+    "ad646e": {
+     "all": 86,
+     "adsb": 86
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "adsb_points_120s_before_ra": {
+    "a01ca5": 52,
+    "ad646e": 52
+   },
+   "status": "replayable",
+   "nearest_operation": {
+    "airport": "KSFO",
+    "operation": "takeoff",
+    "unix": 1735761500,
+    "seconds_from_event": -20,
+    "field_elev_ft": 13,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-195857-a2da60-adf6f6",
+   "ownship": "a2da60",
+   "intruder": "adf6f6",
+   "reported_by": [
+    "a2da60"
+   ],
+   "first_ra_utc": "2025-01-01T19:58:57.200+00:00",
+   "first_ra_unix": 1735761537.2,
+   "last_report_unix": 1735761581.8,
+   "first_advisory": "RA: Descend",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Descend"
+   ],
+   "reports": 35,
+   "ownship_at_ra": {
+    "lat": 33.52588,
+    "lon": -117.94878,
+    "alt_ft": 5025
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a2da60",
+    "r": "N283NV",
+    "t": "A320",
+    "desc": "AIRBUS A-320",
+    "ownOp": "SUNRISE ASSET MANAGEMENT LLC"
+   },
+   "intruder_aircraft": {
+    "icao": "adf6f6",
+    "r": "N9994",
+    "t": "S22T",
+    "desc": null,
+    "ownOp": "HOLSTEIN GROUP INC"
+   },
+   "at_first_ra": {
+    "range_nm": 1.738,
+    "vertical_ft": 480,
+    "intruder_alt_ft": 5525
+   },
+   "closest_approach": {
+    "unix": 1735761557.2,
+    "seconds_after_first_ra": 20.0,
+    "range_nm": 0.592,
+    "vertical_ft": 325
+   },
+   "replay_window_unix": [
+    1735761297.2,
+    1735761597.2
+   ],
+   "trace_points_in_window": {
+    "a2da60": {
+     "all": 212,
+     "adsb": 212
+    },
+    "adf6f6": {
+     "all": 17,
+     "adsb": 17
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "adsb_points_120s_before_ra": {
+    "a2da60": 41,
+    "adf6f6": 8
+   },
+   "status": "replayable",
+   "nearest_operation": {
+    "airport": "KSNA",
+    "operation": "takeoff",
+    "unix": 1735761354,
+    "seconds_from_event": -183,
+    "field_elev_ft": 56,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-200329-ad19bc-a9b402",
+   "ownship": "ad19bc",
+   "intruder": "a9b402",
+   "reported_by": [
+    "ad19bc"
+   ],
+   "first_ra_utc": "2025-01-01T20:03:29.800+00:00",
+   "first_ra_unix": 1735761809.8,
+   "last_report_unix": 1735761867.5,
+   "first_advisory": "RA: Level Off",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Level Off"
+   ],
+   "reports": 71,
+   "ownship_at_ra": {
+    "lat": 40.13393,
+    "lon": -103.4906,
+    "alt_ft": 38150
+   },
+   "status": "above_10000ft"
+  },
+  {
+   "id": "ra-200759-a65ba0-a5ba10",
+   "ownship": "a65ba0",
+   "intruder": "a5ba10",
+   "reported_by": [
+    "a65ba0"
+   ],
+   "first_ra_utc": "2025-01-01T20:07:59.300+00:00",
+   "first_ra_unix": 1735762079.3,
+   "last_report_unix": 1735762114.5,
+   "first_advisory": "RA: Climb",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Climb"
+   ],
+   "reports": 19,
+   "ownship_at_ra": {
+    "lat": 34.21549,
+    "lon": -118.48522,
+    "alt_ft": null
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a65ba0",
+    "r": "N509CQ",
+    "t": "GLF4",
+    "desc": "GULFSTREAM 4",
+    "ownOp": "BWP AVIATION LLC"
+   },
+   "intruder_aircraft": {
+    "icao": "a5ba10",
+    "r": "N46826",
+    "t": "C152",
+    "desc": "CESSNA 152",
+    "ownOp": "JPO AVIATION LLC"
+   },
+   "replay_window_unix": [
+    1735761839.3,
+    1735762139.3
+   ],
+   "trace_points_in_window": {
+    "a65ba0": {
+     "all": 7,
+     "adsb": 7
+    },
+    "a5ba10": {
+     "all": 79,
+     "adsb": 76
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao",
+    "tisb_icao"
+   ],
+   "status": "ownship_ground",
+   "nearest_operation": {
+    "airport": "KVNY",
+    "operation": "landing",
+    "unix": 1735762122,
+    "seconds_from_event": 43,
+    "field_elev_ft": 802,
+    "aircraft": "intruder"
+   }
+  },
+  {
+   "id": "ra-202257-a3ccbd-a4aad3",
+   "ownship": "a3ccbd",
+   "intruder": "a4aad3",
+   "reported_by": [
+    "a3ccbd"
+   ],
+   "first_ra_utc": "2025-01-01T20:22:57.900+00:00",
+   "first_ra_unix": 1735762977.9,
+   "last_report_unix": 1735762998.7,
+   "first_advisory": "RA: Climb",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Climb",
+    "RA: Descend; Descend NOW"
+   ],
+   "reports": 18,
+   "status": "no_position"
+  },
+  {
+   "id": "ra-203306-ac3824-abb1fe",
+   "ownship": "ac3824",
+   "intruder": "abb1fe",
+   "reported_by": [
+    "ac3824"
+   ],
+   "first_ra_utc": "2025-01-01T20:33:06.400+00:00",
+   "first_ra_unix": 1735763586.4,
+   "last_report_unix": 1735763633.0,
+   "first_advisory": "RA: Monitor vertical Speed",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Monitor vertical Speed"
+   ],
+   "reports": 45,
+   "ownship_at_ra": {
+    "lat": 33.86475,
+    "lon": -116.45382,
+    "alt_ft": 8825
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "ac3824",
+    "r": "N887DC",
+    "t": "B350",
+    "desc": "BEECHCRAFT Super King Air 350",
+    "ownOp": "BLBIRD LLC"
+   },
+   "intruder_aircraft": {
+    "icao": "abb1fe",
+    "r": "N8526P",
+    "t": "PA24",
+    "desc": "PIPER PA-24 Comanche",
+    "ownOp": "FISHER ROBIN D"
+   },
+   "at_first_ra": {
+    "range_nm": 2.951,
+    "vertical_ft": 625,
+    "intruder_alt_ft": 8200
+   },
+   "closest_approach": {
+    "unix": 1735763609.4,
+    "seconds_after_first_ra": 23.0,
+    "range_nm": 0.945,
+    "vertical_ft": 600
+   },
+   "replay_window_unix": [
+    1735763346.4,
+    1735763646.4
+   ],
+   "trace_points_in_window": {
+    "ac3824": {
+     "all": 140,
+     "adsb": 140
+    },
+    "abb1fe": {
+     "all": 20,
+     "adsb": 20
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "adsb_points_120s_before_ra": {
+    "ac3824": 16,
+    "abb1fe": 8
+   },
+   "status": "replayable",
+   "nearest_operation": {
+    "airport": "KTRM",
+    "operation": "landing",
+    "unix": 1735764068,
+    "seconds_from_event": 482,
+    "field_elev_ft": -115,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-203945-a16621-a433d2",
+   "ownship": "a16621",
+   "intruder": "a433d2",
+   "reported_by": [
+    "a16621"
+   ],
+   "first_ra_utc": "2025-01-01T20:39:45.600+00:00",
+   "first_ra_unix": 1735763985.6,
+   "last_report_unix": 1735764018.3,
+   "first_advisory": "RA: Descend",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Descend"
+   ],
+   "reports": 20,
+   "ownship_at_ra": {
+    "lat": 33.06773,
+    "lon": -97.2308,
+    "alt_ft": 1825
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a16621",
+    "r": "N19DD",
+    "t": "CL30",
+    "desc": "BOMBARDIER BD-100 Challenger 300",
+    "ownOp": "CITATION X LLC"
+   },
+   "intruder_aircraft": {
+    "icao": "a433d2",
+    "r": "N370AG",
+    "t": null,
+    "desc": null,
+    "ownOp": "GARINGER AARON D"
+   },
+   "at_first_ra": {
+    "range_nm": 0.853,
+    "vertical_ft": 386,
+    "intruder_alt_ft": 2211
+   },
+   "closest_approach": {
+    "unix": 1735763992.6,
+    "seconds_after_first_ra": 7.0,
+    "range_nm": 0.636,
+    "vertical_ft": 443
+   },
+   "replay_window_unix": [
+    1735763745.6,
+    1735764045.6
+   ],
+   "trace_points_in_window": {
+    "a16621": {
+     "all": 137,
+     "adsb": 137
+    },
+    "a433d2": {
+     "all": 73,
+     "adsb": 73
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "adsb_points_120s_before_ra": {
+    "a16621": 17,
+    "a433d2": 30
+   },
+   "status": "replayable",
+   "nearest_operation": {
+    "airport": "KFTW",
+    "operation": "takeoff",
+    "unix": 1735763680,
+    "seconds_from_event": -306,
+    "field_elev_ft": 710,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-204212-a4845a-ac289f",
+   "ownship": "a4845a",
+   "intruder": "ac289f",
+   "reported_by": [
+    "a4845a"
+   ],
+   "first_ra_utc": "2025-01-01T20:42:12.100+00:00",
+   "first_ra_unix": 1735764132.1,
+   "last_report_unix": 1735764190.0,
+   "first_advisory": "RA: Level Off",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Level Off"
+   ],
+   "reports": 64,
+   "ownship_at_ra": {
+    "lat": 42.80452,
+    "lon": -96.86433,
+    "alt_ft": 37275
+   },
+   "status": "above_10000ft"
+  },
+  {
+   "id": "ra-204445-ac86e5-ab53b9",
+   "ownship": "ac86e5",
+   "intruder": "ab53b9",
+   "reported_by": [
+    "ac86e5"
+   ],
+   "first_ra_utc": "2025-01-01T20:44:45.500+00:00",
+   "first_ra_unix": 1735764285.5,
+   "last_report_unix": 1735764285.5,
+   "first_advisory": "RA: Descend",
+   "advisories": [
+    "RA: Descend"
+   ],
+   "reports": 1,
+   "status": "no_position"
+  },
+  {
+   "id": "ra-204644-ac86e5-ab64ee",
+   "ownship": "ac86e5",
+   "intruder": "ab64ee",
+   "reported_by": [
+    "ac86e5"
+   ],
+   "first_ra_utc": "2025-01-01T20:46:44.600+00:00",
+   "first_ra_unix": 1735764404.6,
+   "last_report_unix": 1735764404.6,
+   "first_advisory": "Clear of Conflict",
+   "advisories": [
+    "Clear of Conflict"
+   ],
+   "reports": 1,
+   "status": "no_position"
+  },
+  {
+   "id": "ra-204900-ac86e5-ab772b",
+   "ownship": "ac86e5",
+   "intruder": "ab772b",
+   "reported_by": [
+    "ac86e5"
+   ],
+   "first_ra_utc": "2025-01-01T20:49:00.800+00:00",
+   "first_ra_unix": 1735764540.8,
+   "last_report_unix": 1735764540.8,
+   "first_advisory": "Clear of Conflict",
+   "advisories": [
+    "Clear of Conflict"
+   ],
+   "reports": 1,
+   "status": "no_position"
+  },
+  {
+   "id": "ra-205226-ac86e5-a6f149",
+   "ownship": "ac86e5",
+   "intruder": "a6f149",
+   "reported_by": [
+    "ac86e5"
+   ],
+   "first_ra_utc": "2025-01-01T20:52:26.800+00:00",
+   "first_ra_unix": 1735764746.8,
+   "last_report_unix": 1735764746.8,
+   "first_advisory": "RA: Descend",
+   "advisories": [
+    "RA: Descend"
+   ],
+   "reports": 1,
+   "status": "no_position"
+  },
+  {
+   "id": "ra-211654-a69b92-a46c8b",
+   "ownship": "a69b92",
+   "intruder": "a46c8b",
+   "reported_by": [
+    "a69b92"
+   ],
+   "first_ra_utc": "2025-01-01T21:16:54.200+00:00",
+   "first_ra_unix": 1735766214.2,
+   "last_report_unix": 1735766242.2,
+   "first_advisory": "RA: Monitor vertical Speed",
+   "advisories": [
+    "RA: Monitor vertical Speed"
+   ],
+   "reports": 39,
+   "ownship_at_ra": {
+    "lat": 34.25518,
+    "lon": -118.75814,
+    "alt_ft": 6875
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a69b92",
+    "r": "N525AS",
+    "t": "B738",
+    "desc": "BOEING 737-800",
+    "ownOp": "ALASKA AIRLINES INC"
+   },
+   "intruder_aircraft": {
+    "icao": "a46c8b",
+    "r": "N3840N",
+    "t": "M20P",
+    "desc": "MOONEY M-20",
+    "ownOp": "WANG JIARUI"
+   },
+   "at_first_ra": {
+    "range_nm": 2.514,
+    "vertical_ft": 475,
+    "intruder_alt_ft": 6400
+   },
+   "closest_approach": {
+    "unix": 1735766238.2,
+    "seconds_after_first_ra": 24.0,
+    "range_nm": 0.577,
+    "vertical_ft": 475
+   },
+   "replay_window_unix": [
+    1735765974.2,
+    1735766274.2
+   ],
+   "trace_points_in_window": {
+    "a69b92": {
+     "all": 153,
+     "adsb": 153
+    },
+    "a46c8b": {
+     "all": 15,
+     "adsb": 15
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "adsb_points_120s_before_ra": {
+    "a69b92": 19,
+    "a46c8b": 6
+   },
+   "status": "replayable",
+   "nearest_operation": {
+    "airport": "KBUR",
+    "operation": "landing",
+    "unix": 1735766610,
+    "seconds_from_event": 396,
+    "field_elev_ft": 778,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-214955-abc09e-a75ac7",
+   "ownship": "abc09e",
+   "intruder": "a75ac7",
+   "reported_by": [
+    "abc09e"
+   ],
+   "first_ra_utc": "2025-01-01T21:49:55.300+00:00",
+   "first_ra_unix": 1735768195.3,
+   "last_report_unix": 1735768243.2,
+   "first_advisory": "RA: Level Off",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Level Off"
+   ],
+   "reports": 40,
+   "ownship_at_ra": {
+    "lat": 35.62219,
+    "lon": -85.9492,
+    "alt_ft": 35975
+   },
+   "status": "above_10000ft"
+  },
+  {
+   "id": "ra-215051-a3338c-a63d42",
+   "ownship": "a3338c",
+   "intruder": "a63d42",
+   "reported_by": [
+    "a3338c"
+   ],
+   "first_ra_utc": "2025-01-01T21:50:51.800+00:00",
+   "first_ra_unix": 1735768251.8,
+   "last_report_unix": 1735768275.5,
+   "first_advisory": "RA: Level Off",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Level Off"
+   ],
+   "reports": 13,
+   "ownship_at_ra": {
+    "lat": 42.04966,
+    "lon": -87.96568,
+    "alt_ft": 5025
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a3338c",
+    "r": "N305SY",
+    "t": "E75L",
+    "desc": "EMBRAER ERJ-170-200 (long wing)",
+    "ownOp": "SKYWEST AIRLINES INC"
+   },
+   "intruder_aircraft": {
+    "icao": "a63d42",
+    "r": "N5007E",
+    "t": "A319",
+    "desc": "AIRBUS A-319",
+    "ownOp": "AMERICAN AIRLINES INC"
+   },
+   "at_first_ra": {
+    "range_nm": 0.755,
+    "vertical_ft": 2153,
+    "intruder_alt_ft": 7224
+   },
+   "closest_approach": {
+    "unix": 1735768253.8,
+    "seconds_after_first_ra": 2.0,
+    "range_nm": 0.725,
+    "vertical_ft": 2052
+   },
+   "replay_window_unix": [
+    1735768011.8,
+    1735768311.8
+   ],
+   "trace_points_in_window": {
+    "a3338c": {
+     "all": 192,
+     "adsb": 192
+    },
+    "a63d42": {
+     "all": 39,
+     "adsb": 39
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "adsb_points_120s_before_ra": {
+    "a3338c": 54,
+    "a63d42": 21
+   },
+   "status": "replayable",
+   "nearest_operation": {
+    "airport": "KORD",
+    "operation": "takeoff",
+    "unix": 1735768128,
+    "seconds_from_event": -124,
+    "field_elev_ft": 672,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-222349-a496cb-ad4f98",
+   "ownship": "a496cb",
+   "intruder": "ad4f98",
+   "reported_by": [
+    "a496cb"
+   ],
+   "first_ra_utc": "2025-01-01T22:23:49.300+00:00",
+   "first_ra_unix": 1735770229.3,
+   "last_report_unix": 1735770263.9,
+   "first_advisory": "RA: Descend",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Descend"
+   ],
+   "reports": 23,
+   "ownship_at_ra": {
+    "lat": 33.67735,
+    "lon": -111.96458,
+    "alt_ft": 3050
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a496cb",
+    "r": "N395QS",
+    "t": "E55P",
+    "desc": "EMBRAER EMB-505 Phenom 300",
+    "ownOp": "NEJETS SALES INC, CAVNESS PAMELA K TRUSTEE, DUNKIN' BRANDS INC, "
+   },
+   "intruder_aircraft": {
+    "icao": "ad4f98",
+    "r": "N957KQ",
+    "t": "KODI",
+    "desc": "DAHER Kodiak 100",
+    "ownOp": "SC AVIATION SERVICES LLC"
+   },
+   "at_first_ra": {
+    "range_nm": 1.137,
+    "vertical_ft": 132,
+    "intruder_alt_ft": 3182
+   },
+   "closest_approach": {
+    "unix": 1735770241.3,
+    "seconds_after_first_ra": 12.0,
+    "range_nm": 0.372,
+    "vertical_ft": 371
+   },
+   "replay_window_unix": [
+    1735769989.3,
+    1735770289.3
+   ],
+   "trace_points_in_window": {
+    "a496cb": {
+     "all": 152,
+     "adsb": 152
+    },
+    "ad4f98": {
+     "all": 60,
+     "adsb": 60
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "adsb_points_120s_before_ra": {
+    "a496cb": 21,
+    "ad4f98": 20
+   },
+   "status": "replayable",
+   "nearest_operation": {
+    "airport": "KSDL",
+    "operation": "landing",
+    "unix": 1735770408,
+    "seconds_from_event": 179,
+    "field_elev_ft": 1510,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-222545-8411c1-840169",
+   "ownship": "8411c1",
+   "intruder": "840169",
+   "reported_by": [
+    "8411c1"
+   ],
+   "first_ra_utc": "2025-01-01T22:25:45.100+00:00",
+   "first_ra_unix": 1735770345.1,
+   "last_report_unix": 1735770384.4,
+   "first_advisory": "RA: Monitor vertical Speed",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Monitor vertical Speed"
+   ],
+   "reports": 29,
+   "ownship_at_ra": {
+    "lat": 35.67833,
+    "lon": 139.74232,
+    "alt_ft": 2500
+   },
+   "status": "outside_us"
+  },
+  {
+   "id": "ra-223559-aab38f-a4870d",
+   "ownship": "aab38f",
+   "intruder": "a4870d",
+   "reported_by": [
+    "aab38f"
+   ],
+   "first_ra_utc": "2025-01-01T22:35:59.400+00:00",
+   "first_ra_unix": 1735770959.4,
+   "last_report_unix": 1735770990.4,
+   "first_advisory": "RA: Monitor vertical Speed",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Level Off",
+    "RA: Monitor vertical Speed"
+   ],
+   "reports": 22,
+   "ownship_at_ra": {
+    "lat": 37.55341,
+    "lon": -122.20057,
+    "alt_ft": 2550
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "aab38f",
+    "r": "N789SK",
+    "t": "CRJ7",
+    "desc": "BOMBARDIER Regional Jet CRJ-700",
+    "ownOp": "SKYWEST AIRLINES INC"
+   },
+   "intruder_aircraft": {
+    "icao": "a4870d",
+    "r": "N391FR",
+    "t": "A20N",
+    "desc": "AIRBUS A-320neo",
+    "ownOp": "BANK OF UTAH TRUSTEE"
+   },
+   "at_first_ra": {
+    "range_nm": 0.722,
+    "vertical_ft": 365,
+    "intruder_alt_ft": 2176
+   },
+   "closest_approach": {
+    "unix": 1735770970.4,
+    "seconds_after_first_ra": 11.0,
+    "range_nm": 0.582,
+    "vertical_ft": 390
+   },
+   "replay_window_unix": [
+    1735770719.4,
+    1735771019.4
+   ],
+   "trace_points_in_window": {
+    "aab38f": {
+     "all": 167,
+     "adsb": 167
+    },
+    "a4870d": {
+     "all": 69,
+     "adsb": 69
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "adsb_points_120s_before_ra": {
+    "aab38f": 37,
+    "a4870d": 28
+   },
+   "status": "replayable",
+   "nearest_operation": {
+    "airport": "KSFO",
+    "operation": "landing",
+    "unix": 1735771223,
+    "seconds_from_event": 264,
+    "field_elev_ft": 13,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-223950-a37a3f-a9607d",
+   "ownship": "a37a3f",
+   "intruder": "a9607d",
+   "reported_by": [
+    "a37a3f"
+   ],
+   "first_ra_utc": "2025-01-01T22:39:50.200+00:00",
+   "first_ra_unix": 1735771190.2,
+   "last_report_unix": 1735771227.0,
+   "first_advisory": "RA: Climb",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Climb"
+   ],
+   "reports": 29,
+   "ownship_at_ra": {
+    "lat": 42.3569,
+    "lon": -70.9972,
+    "alt_ft": 500
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a37a3f",
+    "r": "N323JB",
+    "t": "E190",
+    "desc": "EMBRAER ERJ-190-100",
+    "ownOp": "JETBLUE AIRWAYS CORP"
+   },
+   "intruder_aircraft": {
+    "icao": "a9607d",
+    "r": "N703JB",
+    "t": "A320",
+    "desc": "AIRBUS A-320",
+    "ownOp": "JETBLUE AIRWAYS CORP"
+   },
+   "replay_window_unix": [
+    1735770950.2,
+    1735771250.2
+   ],
+   "trace_points_in_window": {
+    "a37a3f": {
+     "all": 147,
+     "adsb": 147
+    },
+    "a9607d": {
+     "all": 72,
+     "adsb": 72
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "status": "ownship_ground",
+   "nearest_operation": {
+    "airport": "KBOS",
+    "operation": "takeoff",
+    "unix": 1735771343,
+    "seconds_from_event": 153,
+    "field_elev_ft": 20,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-224608-a8a82f-a12ee0",
+   "ownship": "a8a82f",
+   "intruder": "a12ee0",
+   "reported_by": [
+    "a8a82f"
+   ],
+   "first_ra_utc": "2025-01-01T22:46:08.000+00:00",
+   "first_ra_unix": 1735771568.0,
+   "last_report_unix": 1735771588.0,
+   "first_advisory": "RA: Monitor vertical Speed",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Monitor vertical Speed"
+   ],
+   "reports": 8,
+   "ownship_at_ra": {
+    "lat": 37.63774,
+    "lon": -122.36438,
+    "alt_ft": 900
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a8a82f",
+    "r": "N657QX",
+    "t": "E75L",
+    "desc": "EMBRAER ERJ-170-200 (long wing)",
+    "ownOp": "HORIZON AIR INDUSTRIES INC"
+   },
+   "intruder_aircraft": {
+    "icao": "a12ee0",
+    "r": "N17550",
+    "t": "B39M",
+    "desc": "BOEING 737 MAX 9",
+    "ownOp": "UNITED AIRLINES INC"
+   },
+   "at_first_ra": {
+    "range_nm": 0.2,
+    "vertical_ft": 360,
+    "intruder_alt_ft": 540
+   },
+   "closest_approach": {
+    "unix": 1735771564.0,
+    "seconds_after_first_ra": -4.0,
+    "range_nm": 0.183,
+    "vertical_ft": 386
+   },
+   "replay_window_unix": [
+    1735771328.0,
+    1735771628.0
+   ],
+   "trace_points_in_window": {
+    "a8a82f": {
+     "all": 135,
+     "adsb": 135
+    },
+    "a12ee0": {
+     "all": 120,
+     "adsb": 120
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "adsb_points_120s_before_ra": {
+    "a8a82f": 39,
+    "a12ee0": 63
+   },
+   "status": "replayable",
+   "nearest_operation": {
+    "airport": "KSFO",
+    "operation": "takeoff",
+    "unix": 1735771542,
+    "seconds_from_event": -26,
+    "field_elev_ft": 13,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-224923-ac1f98-a7df61",
+   "ownship": "ac1f98",
+   "intruder": "a7df61",
+   "reported_by": [
+    "a7df61",
+    "ac1f98"
+   ],
+   "first_ra_utc": "2025-01-01T22:49:23.100+00:00",
+   "first_ra_unix": 1735771763.1,
+   "last_report_unix": 1735771829.0,
+   "first_advisory": "RA: Descend",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Descend",
+    "RA: Level Off",
+    "RA: Monitor vertical Speed"
+   ],
+   "reports": 90,
+   "ownship_at_ra": {
+    "lat": 40.00648,
+    "lon": -104.71155,
+    "alt_ft": 6950
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "ac1f98",
+    "r": "N880UA",
+    "t": "A319",
+    "desc": "AIRBUS A-319",
+    "ownOp": "UMB BANK NA TRUSTEE"
+   },
+   "intruder_aircraft": {
+    "icao": "a7df61",
+    "r": "N606UX",
+    "t": "E75L",
+    "desc": "EMBRAER ERJ-170-200 (long wing)",
+    "ownOp": "UNITED AIRLINES INC"
+   },
+   "at_first_ra": {
+    "range_nm": 1.163,
+    "vertical_ft": 500,
+    "intruder_alt_ft": 7450
+   },
+   "closest_approach": {
+    "unix": 1735771799.1,
+    "seconds_after_first_ra": 36.0,
+    "range_nm": 0.631,
+    "vertical_ft": 748
+   },
+   "replay_window_unix": [
+    1735771523.1,
+    1735771823.1
+   ],
+   "trace_points_in_window": {
+    "ac1f98": {
+     "all": 170,
+     "adsb": 170
+    },
+    "a7df61": {
+     "all": 146,
+     "adsb": 146
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "adsb_points_120s_before_ra": {
+    "ac1f98": 34,
+    "a7df61": 15
+   },
+   "status": "replayable",
+   "nearest_operation": {
+    "airport": "KDEN",
+    "operation": "landing",
+    "unix": 1735771960,
+    "seconds_from_event": 197,
+    "field_elev_ft": 5431,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-231703-a7f308-a39245",
+   "ownship": "a7f308",
+   "intruder": "a39245",
+   "reported_by": [
+    "a7f308"
+   ],
+   "first_ra_utc": "2025-01-01T23:17:03.100+00:00",
+   "first_ra_unix": 1735773423.1,
+   "last_report_unix": 1735773467.7,
+   "first_advisory": "RA: Monitor vertical Speed",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Monitor vertical Speed"
+   ],
+   "reports": 30,
+   "ownship_at_ra": {
+    "lat": 34.41998,
+    "lon": -118.64859,
+    "alt_ft": 4900
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "a7f308",
+    "r": "N611FX",
+    "t": "E550",
+    "desc": "EMBRAER EMB-550 Praetor 600",
+    "ownOp": "FLEXJET LLC"
+   },
+   "intruder_aircraft": {
+    "icao": "a39245",
+    "r": "N3291L",
+    "t": "C172",
+    "desc": "CESSNA 172 Skyhawk",
+    "ownOp": "SUN BARON"
+   },
+   "at_first_ra": {
+    "range_nm": 1.54,
+    "vertical_ft": 500,
+    "intruder_alt_ft": 4400
+   },
+   "closest_approach": {
+    "unix": 1735773440.1,
+    "seconds_after_first_ra": 17.0,
+    "range_nm": 0.351,
+    "vertical_ft": 975
+   },
+   "replay_window_unix": [
+    1735773183.1,
+    1735773483.1
+   ],
+   "trace_points_in_window": {
+    "a7f308": {
+     "all": 148,
+     "adsb": 148
+    },
+    "a39245": {
+     "all": 63,
+     "adsb": 63
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "adsb_points_120s_before_ra": {
+    "a7f308": 17,
+    "a39245": 36
+   },
+   "status": "replayable",
+   "nearest_operation": {
+    "airport": "KVNY",
+    "operation": "landing",
+    "unix": 1735773845,
+    "seconds_from_event": 422,
+    "field_elev_ft": 802,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "ra-233957-ad7078-ac22a7",
+   "ownship": "ad7078",
+   "intruder": "ac22a7",
+   "reported_by": [
+    "ad7078"
+   ],
+   "first_ra_utc": "2025-01-01T23:39:57.500+00:00",
+   "first_ra_unix": 1735774797.5,
+   "last_report_unix": 1735774829.1,
+   "first_advisory": "RA: Level Off",
+   "advisories": [
+    "Clear of Conflict",
+    "RA: Level Off"
+   ],
+   "reports": 24,
+   "ownship_at_ra": {
+    "lat": 36.16443,
+    "lon": -115.1089,
+    "alt_ft": 3300
+   },
+   "low_altitude_us": true,
+   "ownship_aircraft": {
+    "icao": "ad7078",
+    "r": "N965TX",
+    "t": "C750",
+    "desc": "CESSNA 750 Citation 10",
+    "ownOp": "RYAN AIR LLC"
+   },
+   "intruder_aircraft": {
+    "icao": "ac22a7",
+    "r": "N881MH",
+    "t": "EC30",
+    "desc": "AIRBUS HELICOPTERS EC-130",
+    "ownOp": "MUSTANG LEASING LLC"
+   },
+   "at_first_ra": {
+    "range_nm": 0.436,
+    "vertical_ft": 428,
+    "intruder_alt_ft": 2850
+   },
+   "closest_approach": {
+    "unix": 1735774808.5,
+    "seconds_after_first_ra": 11.0,
+    "range_nm": 0.22,
+    "vertical_ft": 452
+   },
+   "replay_window_unix": [
+    1735774557.5,
+    1735774857.5
+   ],
+   "trace_points_in_window": {
+    "ad7078": {
+     "all": 152,
+     "adsb": 152
+    },
+    "ac22a7": {
+     "all": 35,
+     "adsb": 35
+    }
+   },
+   "intruder_sources": [
+    "adsb_icao"
+   ],
+   "adsb_points_120s_before_ra": {
+    "ad7078": 25,
+    "ac22a7": 9
+   },
+   "status": "replayable",
+   "nearest_operation": {
+    "airport": "KLAS",
+    "operation": "landing",
+    "unix": 1735774930,
+    "seconds_from_event": 132,
+    "field_elev_ft": 2181,
+    "aircraft": "ownship"
+   }
+  }
+ ]
+}

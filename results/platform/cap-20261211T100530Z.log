@@ -1,0 +1,39 @@
+# Wingtip priority-cap test: procnto -P 17, secure policy pushed at boot
+# date: 2026-12-11T10:05:30Z  host cmd: platform/wt run cap
+# guest: QNX wingtip 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64; policy id:bf946c51 (immutable); kernel cap -P 17
+# kernel line: procnto-smp-instr -P 17 -mr -d 0777 -u 0777  
+# policy: policy id:bf946c51 (immutable) 
+# attacker: ssh login as qnxuser: uid=1000(qnxuser) gid=1000(qnxuser) groups=1000(qnxuser) user_qnxuser_t   
+# what the policy grants that type (no PRIORITY line means the cap applies):
+#   user_qnxuser_t  crc:e5c9eb3e
+#       SETUID allow root inherit lock subrange 1000-1000
+#       SETGID allow root subrange 1000-1000
+#       SETGID allow root non-root inherit lock subrange 1000-1000
+#       SPAWN allow root non-root inherit lock
+#       FORK allow root non-root inherit lock
+#       PROT_EXEC allow root non-root inherit lock
+#       PGRP allow root non-root inherit lock
+#       MAP_FIXED allow root non-root inherit lock
+#       CHANNEL_CONNECT allow root subrange 2-2 (devb_t)
+#       CHANNEL_CONNECT allow root subrange 13-13 (io_sock_t)
+#       CHANNEL_CONNECT allow root non-root subrange 2-2 (devb_t)
+#       CHANNEL_CONNECT allow root non-root subrange 19-19 (pipe_t)
+#       CHANNEL_CONNECT allow root non-root inherit lock subrange 27-27 (slogger2_t)
+#       network/jailroot deny non-root
+#       network/jailroot allow root inherit lock
+#       EOL deny root non-root inherit lock
+$ wt_spin -p 63 -t 1    (as qnxuser)
+wt_spin uid=1000 thread=0 want=FIFO/63 refused errno=1 (Operation not permitted)
+exit=3
+$ wt_spin -p 18 -t 1    (as qnxuser)
+wt_spin uid=1000 thread=0 want=FIFO/18 refused errno=1 (Operation not permitted)
+exit=3
+$ wt_spin -p 17 -t 1    (as qnxuser)
+wt_spin uid=1000 thread=0 want=FIFO/17 refused errno=1 (Operation not permitted)
+exit=3
+$ wt_spin -p 16 -t 1    (as qnxuser, one below the cap: allowed)
+wt_spin uid=1000 thread=0 want=FIFO/16 granted got=FIFO/16 spun=1.00s loops=3418243072
+exit=0
+$ ssh still answers after the allowed spinner:
+alive
+wt_spin processes left: 0

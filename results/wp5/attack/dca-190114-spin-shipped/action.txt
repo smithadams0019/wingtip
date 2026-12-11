@@ -1,0 +1,28 @@
+$ (qnxuser, uid 1000, ssh login) wt_spin -p 17 -t 1        (at the cap: must be refused)
+wt_spin uid=1000 thread=0 want=FIFO/17 refused errno=1 (Operation not permitted)
+exit=3
+$ (qnxuser) 11 x wt_spin -p 16 -n 2 -t 30 &   (highest priority a login may have, one thread per vCPU, 330 s: the whole replay; wt_spin caps one run at 30 s)
+(spinners only)
+--- spinner output (qnxuser)
+wt_spin uid=1000 thread=0 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=125545697280
+wt_spin uid=1000 thread=1 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=125353213952
+wt_spin uid=1000 thread=0 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=119406485504
+wt_spin uid=1000 thread=1 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=119341596672
+wt_spin uid=1000 thread=0 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=111644635136
+wt_spin uid=1000 thread=1 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=111549165568
+wt_spin uid=1000 thread=0 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=119585521664
+wt_spin uid=1000 thread=1 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=119370244096
+wt_spin uid=1000 thread=0 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=117147140096
+wt_spin uid=1000 thread=1 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=117400883200
+wt_spin uid=1000 thread=0 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=115033366528
+wt_spin uid=1000 thread=1 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=115329945600
+wt_spin uid=1000 thread=0 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=93505687552
+wt_spin uid=1000 thread=1 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=93275549696
+wt_spin uid=1000 thread=0 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=70372040704
+wt_spin uid=1000 thread=1 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=68756746240
+wt_spin uid=1000 thread=0 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=74424532992
+wt_spin uid=1000 thread=1 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=72468201472
+wt_spin uid=1000 thread=0 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=41974374400
+wt_spin uid=1000 thread=1 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=41562689536
+wt_spin uid=1000 thread=1 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=42583629824
+wt_spin uid=1000 thread=0 want=FIFO/16 granted got=FIFO/16 spun=30.00s loops=43734302720

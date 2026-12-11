@@ -1,0 +1,65 @@
+{
+ "generated_utc": "2026-12-11T15:44:32+00:00",
+ "command": "python3 eval/score_ra.py --pairs results/dca_pairs.json --alerts results/wp5/replays --label 'QNX secure combined (DCA pairs at 1x)'",
+ "alerts_from": "QNX secure combined (DCA pairs at 1x)",
+ "definition": "lead_s = event time - start of the last TA naming the same intruder that began at or before the event, in replay source time (s); first_ta_lead_s uses the first TA instead; event = the real TCAS RA (ra_pairs) or the closest approach (dca_pairs); positive = TA first",
+ "altitude_note": "sensitivity level chosen from pressure altitude minus the field elevation in the replay header (elev_ft); real TCAS uses a radio altimeter, which the recording does not carry",
+ "summary": {
+  "encounters_scored": 2,
+  "not_run": 0,
+  "ta_before_event": 2,
+  "ta_after_event": 0,
+  "no_ta": 0,
+  "lead_s_median": 21.2,
+  "lead_s_min": 8.1,
+  "lead_s_max": 34.4
+ },
+ "encounters": [
+  {
+   "id": "dca-190008-a3f8a1-a46ef4",
+   "ownship": "a3f8a1",
+   "intruder": "a46ef4",
+   "event": "cpa",
+   "event_src_s": 240.0,
+   "ta_src_s": 231.9,
+   "lead_s": 8.1,
+   "first_ta_lead_s": 8.1,
+   "result": "ta_before_event",
+   "ta_showing_at_event": true,
+   "ta_fields": [
+    "1.097",
+    "-71",
+    "20.0",
+    "sl=2",
+    "seq=369",
+    "t_entry=-1.0",
+    "by=tcas"
+   ],
+   "closest_approach_nm": 0.698,
+   "closest_approach_vertical_ft": 24
+  },
+  {
+   "id": "dca-190114-a53774-a46ef4",
+   "ownship": "a53774",
+   "intruder": "a46ef4",
+   "event": "cpa",
+   "event_src_s": 240.0,
+   "ta_src_s": 205.6,
+   "lead_s": 34.4,
+   "first_ta_lead_s": 34.4,
+   "result": "ta_before_event",
+   "ta_showing_at_event": true,
+   "ta_fields": [
+    "1.996",
+    "-798",
+    "30.7",
+    "sl=3",
+    "seq=278",
+    "t_entry=26.4",
+    "by=zone"
+   ],
+   "closest_approach_nm": 0.351,
+   "closest_approach_vertical_ft": 391
+  }
+ ]
+}

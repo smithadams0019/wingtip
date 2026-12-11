@@ -1,0 +1,4 @@
+{"t": 1796987322.451, "line": "# wt_play written=436 bad_lines=0 write_err=0 span_s=290.890 wall_s=290.890 speed=1.00"}
+{"t": 1796987322.451, "line": "wt_play exit=0"}
+{"t": 1796987322.454, "line": "/dev/rf1090 frames_in=436 bad_lines=0 long_lines=0 overruns=0 readers=2 blocked=1"}
+{"t": 1796987322.454, "line": "/dev/annunciator level=1 icao=000000 chimes=1 speaker=1 commands=14 refused=0"}

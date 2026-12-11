@@ -1,0 +1,13 @@
+# alert mode combined ownship aab38f elev_ft 13 period_ms 100 deadline_ms 50 prio 30
+# alert ticks=100 late_max_us=1077 decide_max_us=1097 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=5 n_ta=0 targets=2 src=32.730
+# alert ticks=200 late_max_us=943 decide_max_us=971 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=5 n_ta=0 targets=2 src=71.740
+# alert ticks=300 late_max_us=945 decide_max_us=974 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=5 n_ta=0 targets=2 src=114.130
+# alert ticks=400 late_max_us=1037 decide_max_us=1059 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=4 n_ta=0 targets=2 src=150.920
+# alert ticks=500 late_max_us=937 decide_max_us=970 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=4 n_ta=0 targets=2 src=193.470
+TA 224.920 aab38f a4870d 1.176 -201 34.6 sl=4 seq=408 t_entry=-1.0 by=tcas
+# alert ticks=600 late_max_us=1019 decide_max_us=1056 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=4 n_ta=1 targets=2 src=233.710
+CLR 257.330 aab38f a4870d
+# alert ticks=700 late_max_us=936 decide_max_us=1012 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=3 n_ta=0 targets=2 src=273.920
+# alert ticks=800 late_max_us=2127 decide_max_us=2168 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=3 n_ta=0 targets=2 src=299.210
+# alert ticks=900 late_max_us=1095 decide_max_us=1128 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=3 n_ta=0 targets=2 src=299.210
+# wp5 drained wall_s=95 own=aab38f elev=13 speed=4

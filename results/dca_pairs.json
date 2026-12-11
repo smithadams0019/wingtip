@@ -1,0 +1,175 @@
+{
+ "generated_utc": "2026-12-11T09:50:31+00:00",
+ "day": "2025-01-01",
+ "command": "python3 eval/dca_pairs.py --day 2025-01-01 --step 120",
+ "source": {
+  "snapshots": "https://samples.adsbexchange.com/readsb-hist/2025/01/01/HHMMSSZ.json.gz",
+  "operations": "https://samples.adsbexchange.com/operations-ax-v2/2025/01/01/operations.csv.gz",
+  "traces": "https://samples.adsbexchange.com/traces/2025/01/01/<xx>/trace_full_<icao>.json",
+  "terms": "ADS-B Exchange first-of-month sample, free for testing and evaluation; not redistributed here"
+ },
+ "criteria": {
+  "reference": "NTSB AIR-25-01: lateral < 1 nm and vertical < 400 ft between commercial airplanes and helicopters near DCA",
+  "center": {
+   "name": "KDCA",
+   "lat": 38.8512,
+   "lon": -77.0402
+  },
+  "pair_radius_nm": 6.0,
+  "scan_radius_nm": 8.0,
+  "scan_ceiling_ft": 3500,
+  "scan_step_s": 120,
+  "airplane": "any non-helicopter with a trace (not limited to airline flights)"
+ },
+ "counts": {
+  "candidates": 248,
+  "helicopters": 8,
+  "airplanes": 240,
+  "events": 2,
+  "both_broadcast_adsb": 2
+ },
+ "helicopters_seen": [
+  {
+   "icao": "a1bdcc",
+   "type": "B429",
+   "operator": "COUNTY OF FAIRFAX"
+  },
+  {
+   "icao": "a1dffb",
+   "type": "B412",
+   "operator": "DEPARTMENT OF INTERIOR, OFFICE OF AVIATION SERVICES"
+  },
+  {
+   "icao": "a32456",
+   "type": "EC35",
+   "operator": "PHI HEALTH LLC"
+  },
+  {
+   "icao": "a46ef4",
+   "type": "A139",
+   "operator": "MARYLAND STATE POLICE AVIATION COMMAND"
+  },
+  {
+   "icao": "a472ab",
+   "type": "A139",
+   "operator": "MARYLAND STATE POLICE AVIATION COMMAND"
+  },
+  {
+   "icao": "a5e648",
+   "type": "AS50",
+   "operator": "MAYOR AND CITY COUNCIL OF WASHINGTON DC"
+  },
+  {
+   "icao": "a9f3a5",
+   "type": "EC35",
+   "operator": "METRO AVIATION INC"
+  },
+  {
+   "icao": "abf515",
+   "type": "EC45",
+   "operator": "CENTER FOR EMERGENCY MEDICINE OF WESTERN PA"
+  }
+ ],
+ "encounters": [
+  {
+   "id": "dca-190008-a3f8a1-a46ef4",
+   "ownship": "a3f8a1",
+   "intruder": "a46ef4",
+   "ownship_aircraft": {
+    "icao": "a3f8a1",
+    "r": "N355NW",
+    "t": "A320",
+    "desc": "AIRBUS A-320",
+    "ownOp": "DELTA AIR LINES INC"
+   },
+   "intruder_aircraft": {
+    "icao": "a46ef4",
+    "r": "N385MD",
+    "t": "A139",
+    "desc": "AGUSTA AW-139",
+    "ownOp": "MARYLAND STATE POLICE AVIATION COMMAND"
+   },
+   "closest_approach": {
+    "utc": "2025-01-01T19:00:08+00:00",
+    "unix": 1735758008,
+    "range_nm": 0.698,
+    "vertical_ft": 24,
+    "ownship_alt_ft": 251,
+    "ownship_from_dca_nm": 0.99
+   },
+   "inside_threshold_s": 7,
+   "sources_near_cpa": {
+    "a3f8a1": [
+     "adsb_icao"
+    ],
+    "a46ef4": [
+     "adsb_icao"
+    ]
+   },
+   "both_broadcast_adsb": true,
+   "replay_window_unix": [
+    1735757768.0,
+    1735758068.0
+   ],
+   "status": "replayable",
+   "nearest_operation": {
+    "airport": "KDCA",
+    "operation": "landing",
+    "unix": 1735758048,
+    "seconds_from_event": 40,
+    "field_elev_ft": 15,
+    "aircraft": "ownship"
+   }
+  },
+  {
+   "id": "dca-190114-a53774-a46ef4",
+   "ownship": "a53774",
+   "intruder": "a46ef4",
+   "ownship_aircraft": {
+    "icao": "a53774",
+    "r": "N435UA",
+    "t": "A320",
+    "desc": "AIRBUS A-320",
+    "ownOp": "UNITED AIRLINES INC"
+   },
+   "intruder_aircraft": {
+    "icao": "a46ef4",
+    "r": "N385MD",
+    "t": "A139",
+    "desc": "AGUSTA AW-139",
+    "ownOp": "MARYLAND STATE POLICE AVIATION COMMAND"
+   },
+   "closest_approach": {
+    "utc": "2025-01-01T19:01:14+00:00",
+    "unix": 1735758074,
+    "range_nm": 0.351,
+    "vertical_ft": 391,
+    "ownship_alt_ft": 641,
+    "ownship_from_dca_nm": 2.15
+   },
+   "inside_threshold_s": 1,
+   "sources_near_cpa": {
+    "a53774": [
+     "adsb_icao"
+    ],
+    "a46ef4": [
+     "adsb_icao"
+    ]
+   },
+   "both_broadcast_adsb": true,
+   "replay_window_unix": [
+    1735757834.0,
+    1735758134.0
+   ],
+   "status": "replayable",
+   "nearest_operation": {
+    "airport": "KDCA",
+    "operation": "landing",
+    "unix": 1735758145,
+    "seconds_from_event": 71,
+    "field_elev_ft": 15,
+    "aircraft": "ownship"
+   }
+  }
+ ]
+}

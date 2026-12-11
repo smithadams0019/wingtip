@@ -1,0 +1,123 @@
+== /data/wingtip/log/track/track.log
+track: serving wingtip/track
+track: peer check wt_alert_t: want type 37, message says 37, client info says 4294967295 -> allowed
+track: serving wingtip/track
+track: peer check wt_alert_t: want type 37, message says 37, client info says 4294967295 -> allowed
+track: peer check wt_decode_t: want type 35, message says 35, client info says 4294967295 -> allowed
+track: serving wingtip/track
+track: peer check wt_alert_t: want type 37, message says 37, client info says 4294967295 -> allowed
+track: peer check wt_decode_t: want type 35, message says 37, client info says 4294967295 -> refused
+track: serving wingtip/track
+track: peer check wt_alert_t: want type 37, message says 37, client info says 4294967295 -> allowed
+track: peer check wt_decode_t: want type 35, message says 37, client info says 4294967295 -> refused
+track: peer check wt_alert_t: want type 37, message says 35, client info says 4294967295 -> refused
+track: serving wingtip/track
+track: peer check wt_alert_t: want type 37, message says 37, client info says 4294967295 -> allowed
+track: peer check wt_decode_t: want type 35, message says 35, client info says 4294967295 -> allowed
+== /data/wingtip/log/annunciator/annunciator.log
+annunciator: serving /dev/annunciator (speaker requested)
+annunciator: peer check wt_alert_t: want type 37, message says 37, client info says 4294967295 -> allowed
+annunciator: serving /dev/annunciator (speaker requested)
+annunciator: peer check wt_alert_t: want type 37, message says 37, client info says 4294967295 -> allowed
+TONE TA a19b18 src=104.780 seq=209 n_ta=1 speaker
+TONE TA a19b18 src=203.130 seq=389 n_ta=1 speaker
+annunciator: serving /dev/annunciator (speaker requested)
+annunciator: peer check wt_alert_t: want type 37, message says 37, client info says 4294967295 -> allowed
+annunciator: serving /dev/annunciator (speaker requested)
+annunciator: peer check wt_alert_t: want type 37, message says 37, client info says 4294967295 -> allowed
+annunciator: peer check wt_alert_t: want type 37, message says 32, client info says 4294967295 -> refused
+annunciator: serving /dev/annunciator (speaker requested)
+annunciator: peer check wt_alert_t: want type 37, message says 37, client info says 4294967295 -> allowed
+TONE TA a19b18 src=104.780 seq=209 n_ta=1 speaker
+TONE TA a19b18 src=203.130 seq=389 n_ta=1 speaker
+== /data/wingtip/log/alert/alert.log
+alert: ham_attach_self: Permission denied
+alert: ham_attach_self: Permission denied
+alert: ham_attach_self: Permission denied
+alert: ham_attach_self: Permission denied
+alert: ham_attach_self: Permission denied
+== /data/wingtip/log/decode/decode.log
+decode: SCHED_SPORADIC prio 18 (low 8), budget 20 ms every 100 ms
+decode: ham_attach_self: Permission denied
+decode: SCHED_SPORADIC prio 18 (low 8), budget 20 ms every 100 ms
+decode: ham_attach_self: Permission denied
+# decode frames=22 decoded=22 crc_bad=0 not_es=0 sends=20 send_fail=0
+# decode frames=43 decoded=43 crc_bad=0 not_es=0 sends=37 send_fail=0
+# decode frames=67 decoded=67 crc_bad=0 not_es=0 sends=58 send_fail=0
+# decode frames=85 decoded=85 crc_bad=0 not_es=0 sends=74 send_fail=0
+# decode frames=102 decoded=102 crc_bad=0 not_es=0 sends=90 send_fail=0
+# decode frames=127 decoded=127 crc_bad=0 not_es=0 sends=110 send_fail=0
+# decode frames=151 decoded=151 crc_bad=0 not_es=0 sends=133 send_fail=0
+# decode frames=173 decoded=173 crc_bad=0 not_es=0 sends=153 send_fail=0
+# decode frames=187 decoded=187 crc_bad=0 not_es=0 sends=166 send_fail=0
+# decode frames=202 decoded=202 crc_bad=0 not_es=0 sends=180 send_fail=0
+# decode frames=210 decoded=210 crc_bad=0 not_es=0 sends=186 send_fail=0
+# decode frames=228 decoded=228 crc_bad=0 not_es=0 sends=200 send_fail=0
+# decode frames=249 decoded=249 crc_bad=0 not_es=0 sends=220 send_fail=0
+# decode frames=272 decoded=272 crc_bad=0 not_es=0 sends=241 send_fail=0
+# decode frames=283 decoded=283 crc_bad=0 not_es=0 sends=250 send_fail=0
+# decode frames=297 decoded=297 crc_bad=0 not_es=0 sends=261 send_fail=0
+# decode frames=316 decoded=316 crc_bad=0 not_es=0 sends=276 send_fail=0
+# decode frames=331 decoded=331 crc_bad=0 not_es=0 sends=288 send_fail=0
+# decode frames=352 decoded=352 crc_bad=0 not_es=0 sends=305 send_fail=0
+# decode frames=380 decoded=380 crc_bad=0 not_es=0 sends=329 send_fail=0
+# decode frames=404 decoded=404 crc_bad=0 not_es=0 sends=350 send_fail=0
+# decode frames=426 decoded=426 crc_bad=0 not_es=0 sends=369 send_fail=0
+# decode frames=447 decoded=447 crc_bad=0 not_es=0 sends=388 send_fail=0
+# decode frames=471 decoded=471 crc_bad=0 not_es=0 sends=411 send_fail=0
+# decode frames=540 decoded=540 crc_bad=0 not_es=0 sends=477 send_fail=0
+# decode frames=615 decoded=615 crc_bad=0 not_es=0 sends=548 send_fail=0
+# decode frames=690 decoded=690 crc_bad=0 not_es=0 sends=620 send_fail=0
+# decode frames=796 decoded=796 crc_bad=0 not_es=0 sends=720 send_fail=0
+# decode frames=913 decoded=913 crc_bad=0 not_es=0 sends=831 send_fail=0
+# decode frames=1034 decoded=1034 crc_bad=0 not_es=0 sends=945 send_fail=0
+decode: SCHED_SPORADIC prio 18 (low 8), budget 20 ms every 100 ms
+decode: ham_attach_self: Permission denied
+decode: SCHED_SPORADIC prio 18 (low 8), budget 20 ms every 100 ms
+decode: ham_attach_self: Permission denied
+decode: SCHED_SPORADIC prio 18 (low 8), budget 20 ms every 100 ms
+decode: ham_attach_self: Permission denied
+# decode frames=22 decoded=22 crc_bad=0 not_es=0 sends=18 send_fail=0
+# decode frames=43 decoded=43 crc_bad=0 not_es=0 sends=34 send_fail=0
+# decode frames=67 decoded=67 crc_bad=0 not_es=0 sends=54 send_fail=0
+# decode frames=85 decoded=85 crc_bad=0 not_es=0 sends=67 send_fail=0
+# decode frames=102 decoded=102 crc_bad=0 not_es=0 sends=82 send_fail=0
+# decode frames=127 decoded=127 crc_bad=0 not_es=0 sends=100 send_fail=0
+# decode frames=151 decoded=151 crc_bad=0 not_es=0 sends=120 send_fail=0
+# decode frames=173 decoded=173 crc_bad=0 not_es=0 sends=139 send_fail=0
+# decode frames=187 decoded=187 crc_bad=0 not_es=0 sends=150 send_fail=0
+# decode frames=202 decoded=202 crc_bad=0 not_es=0 sends=160 send_fail=0
+# decode frames=210 decoded=210 crc_bad=0 not_es=0 sends=166 send_fail=0
+# decode frames=228 decoded=228 crc_bad=0 not_es=0 sends=180 send_fail=0
+# decode frames=249 decoded=249 crc_bad=0 not_es=0 sends=196 send_fail=0
+# decode frames=272 decoded=272 crc_bad=0 not_es=0 sends=215 send_fail=0
+# decode frames=283 decoded=283 crc_bad=0 not_es=0 sends=223 send_fail=0
+# decode frames=297 decoded=297 crc_bad=0 not_es=0 sends=232 send_fail=0
+# decode frames=316 decoded=316 crc_bad=0 not_es=0 sends=248 send_fail=0
+# decode frames=331 decoded=331 crc_bad=0 not_es=0 sends=259 send_fail=0
+# decode frames=352 decoded=352 crc_bad=0 not_es=0 sends=274 send_fail=0
+# decode frames=380 decoded=380 crc_bad=0 not_es=0 sends=298 send_fail=0
+# decode frames=404 decoded=404 crc_bad=0 not_es=0 sends=317 send_fail=0
+# decode frames=426 decoded=426 crc_bad=0 not_es=0 sends=334 send_fail=0
+# decode frames=447 decoded=447 crc_bad=0 not_es=0 sends=350 send_fail=0
+# decode frames=471 decoded=471 crc_bad=0 not_es=0 sends=371 send_fail=0
+# decode frames=540 decoded=540 crc_bad=0 not_es=0 sends=428 send_fail=0
+# decode frames=615 decoded=615 crc_bad=0 not_es=0 sends=494 send_fail=0
+# decode frames=690 decoded=690 crc_bad=0 not_es=0 sends=559 send_fail=0
+# decode frames=796 decoded=796 crc_bad=0 not_es=0 sends=657 send_fail=0
+# decode frames=913 decoded=913 crc_bad=0 not_es=0 sends=748 send_fail=0
+# decode frames=1034 decoded=1034 crc_bad=0 not_es=0 sends=844 send_fail=0
+== /data/wingtip/log/rf1090/rf1090.log
+rf1090: serving /dev/rf1090 (ring 4096 frames, prio 22)
+rf1090: serving /dev/rf1090 (ring 4096 frames, prio 22)
+rf1090: serving /dev/rf1090 (ring 4096 frames, prio 22)
+rf1090: serving /dev/rf1090 (ring 4096 frames, prio 22)
+rf1090: serving /dev/rf1090 (ring 4096 frames, prio 22)
+== pidin after wt stop
+   20482 slm                slm_t            CONDVAR       
+   20482 slm                slm_t            DEAD          
+   20482 slm                slm_t            RECEIVE       
+  872472 slm                wt_slm_t         CONDVAR       
+  872472 slm                wt_slm_t         RECEIVE       
+  884762 ham                wt_ham_t__run    RECEIVE       
+  884763 ham                wt_ham_t         RECEIVE       

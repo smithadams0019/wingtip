@@ -1,0 +1,225 @@
+# Wingtip security policy: the Wingtip types.
+#
+# The image's policy is platform/secpol/system.pol (the stock services, recorded with
+# secpolgenerate on a develop boot of this same image and trimmed by hand) followed by this
+# file. `platform/wt image` joins the two and compiles them with secpolcompile; the result is
+# pushed by the IFS at boot (mkqnximage --secpol=secure), before any Wingtip process exists.
+#
+# The Wingtip rules below were checked against what secpolgenerate recorded while the stack ran
+# on a develop boot (modes1.bin through /dev/rf1090); ranges are kept as tight as each process's
+# real priority. The default for every type is "no abilities" (default_rules in system.pol), so each line
+# below is a permission somebody needed. What the policy is for, in plain terms:
+#   - the decoder parses bytes that came off the air. It may read /dev/rf1090 and send to the
+#     tracker, and nothing else: it cannot reach the alerter, the panel or the annunciator,
+#     cannot start programs, and cannot raise its priority past its sporadic budget.
+#   - only the alerter can command the annunciator, and only the annunciator may touch I/O
+#     ports (the PC speaker, port 0x61 and PIT channel 2).
+#   - a login (qnxuser, type user_qnxuser_t) has no priority ability, so procnto -P caps it
+#     below every Wingtip thread and below io-sock; it cannot connect to any Wingtip channel.
+#
+# uids: rf1090 2301, decode 2302, track 2303, alert 2304, panel 2305, annunciator 2306,
+#       radio feeders (dump1090, wt_play) 2307. Group 2310 opens /dev/rf1090, group 2311
+#       opens /dev/annunciator. Priorities from docs/core-interfaces.md. Every process type
+#       has mem_lock: they mlockall at start so a busy disk cannot stall them through paging.
+
+type wt_slm_t;
+type wt_rf1090_t;
+type wt_decode_t;
+type wt_track_t;
+type wt_alert_t;
+type wt_panel_t;
+type wt_annunc_t;
+type wt_feed_t;
+type wt_ham_t;
+type wt_ctl_t;
+type wt_ham_t__run;
+
+# --- the Wingtip launcher: a second slm instance at /dev/wingtip/slm --------------------------
+allow_attach wt_slm_t {
+    /dev/wingtip/slm
+};
+allow wt_slm_t self:ability {
+    spawn
+    prot_exec
+    map_fixed
+    pathspace
+    public_channel
+    child_newapp
+    signal
+    priority:0-30
+    spawn_setuid:2301-2306
+    spawn_setgid:2301-2306,2310-2312
+    # slm sets a component's supplementary groups (SLM:groups 2312) itself before the spawn
+    setgid:0,2312
+    channel_connect:slogger2_t,random_t,wt_ham_t,wt_rf1090_t,wt_annunc_t
+    settypeid:wt_rf1090_t,wt_decode_t,wt_track_t,wt_alert_t,wt_panel_t,wt_annunc_t,wt_ham_t
+};
+
+# --- stopping the stack: platform/wt stop runs slmctl, hamctrl and kill in type wt_ctl_t -------
+# root enters it with `on -T wt_ctl_t`. It may tell the Wingtip slm to stop components (the slm
+# class), tell HAM to stop (hamctrl -stop over HAM's channel), and signal the Wingtip slm itself.
+# Nothing else: no spawn, no other channels.
+allow wt_ctl_t self:ability {
+    prot_exec
+    map_fixed
+    getid
+    signal
+    xprocess_query
+    channel_connect:devb_t,wt_slm_t,wt_ham_t
+};
+allow wt_ctl_t wt_slm_t:slm { query control };
+allow user_root_t wt_slm_t:slm { query control };
+
+# --- rf1090: the radio boundary, resource manager /dev/rf1090 (FIFO 22) -----------------------
+allow_attach wt_rf1090_t {
+    /dev/rf1090
+};
+allow wt_rf1090_t self:ability {
+    nonroot
+    prot_exec
+    map_fixed
+    mem_lock
+    pathspace
+    public_channel
+    priority:0-22
+};
+
+# --- decode: parses untrusted frames (SPORADIC 18/8); reads /dev/rf1090, sends to the tracker -
+# No public_channel (it serves nobody), no spawn, no I/O, no path to alert/panel/annunciator.
+allow wt_decode_t self:ability {
+    nonroot
+    prot_exec
+    map_fixed
+    mem_lock
+    priority:0-18
+    channel_connect:wt_rf1090_t,wt_track_t,wt_ham_t
+};
+
+# --- track: track table, name wingtip/track (FIFO 24) -----------------------------------------
+allow_attach wt_track_t {
+    /dev/name/local/wingtip/track
+};
+allow wt_track_t self:ability {
+    nonroot
+    prot_exec
+    map_fixed
+    mem_lock
+    public_channel
+    priority:0-24
+};
+
+# --- alert: the TA decision every 100 ms (FIFO 30); asks track, commands the annunciator ------
+allow_attach wt_alert_t {
+    /dev/name/local/wingtip/alert
+};
+allow wt_alert_t self:ability {
+    nonroot
+    prot_exec
+    map_fixed
+    mem_lock
+    public_channel
+    priority:0-30
+    channel_connect:devb_t,wt_track_t,wt_annunc_t,wt_ham_t
+};
+
+# --- annunciator: /dev/annunciator (FIFO 29), the only type with I/O port access --------------
+allow_attach wt_annunc_t {
+    /dev/annunciator
+};
+allow wt_annunc_t self:ability {
+    nonroot
+    prot_exec
+    map_fixed
+    mem_lock
+    pathspace
+    public_channel
+    io:0
+    priority:0-29
+};
+
+# --- panel: Screen client; asks the alerter for the picture and reads the annunciator's state -
+# (WP4) wt_annunc_t: the panel opens /dev/annunciator read-only for DCMD_WT_ANN_STATS (speaker
+# in use, chimes) to draw the aural-state icon. DCMD_WT_ANN_SET from this type is refused by the
+# annunciator's own sender check (-A wt_alert_t), so the panel can see the alarm but not set it.
+allow wt_panel_t self:ability {
+    nonroot
+    prot_exec
+    map_fixed
+    mem_lock
+    priority:0-20
+    channel_connect:devb_t,screen_t,wt_alert_t,wt_annunc_t,wt_ham_t
+};
+
+# --- Screen serving the panel (WP4) ------------------------------------------------------------
+# system.pol was recorded with no Screen client running, so screen_t__run (Screen after it drops
+# to uid 36) could not serve one: every screen_create_context() failed with EIO and Screen logged
+# "get application id failed". These abilities are what secpolgenerate recorded for
+# screen_t__run once the panel (uid 2305) was drawing on a develop boot
+# (results/panel/recorded-develop-panel.pol): look up the client process (uid 2305 only), read
+# its own driver's memory, share buffer memory with the client, and accept its connection. `nonroot`: Screen runs as uid 36, and an
+# ability listed without it is granted to root only.
+allow screen_t__run self:ability {
+    nonroot
+    xprocess_query:2305
+    xprocess_mem_read:36
+    mem_peer:36
+    public_channel
+    # buffers for a client window are allocated after the drop: drm-virtio maps guest RAM for
+    # them at addresses that change from boot to boot (as for screen_t in system.pol)
+    mem_phys
+    mem_special
+    mem_lock
+};
+
+# --- radio feeders: dump1090 --raw and the replay player write frames into /dev/rf1090 --------
+# They run at 17 (`on -p 17`), at or above anything a login can reach under procnto -P 17 (16),
+# so a uid-1000 spinner cannot starve the radio input (results/wp5/attacks.txt B, feed17 rerun).
+allow wt_feed_t self:ability {
+    nonroot
+    prot_exec
+    map_fixed
+    priority:0-17
+    channel_connect:devb_t,pipe_t,wt_rf1090_t
+};
+
+# --- HAM: started by the Wingtip slm (root uid, this type). It catches what SLM cannot see: a
+# Wingtip process that is alive but has stopped beating. Its action is SIGKILL on that pid, and
+# SLM's repair=restart then brings the process back. HAM's guardian is a second ham process.
+allow_attach wt_ham_t {
+    /proc/ham
+    /proc/ham/.ctl
+};
+# priority:0-253 is what HAM itself asked for on the develop boot (its internal threads); HAM is
+# root, alone in this type, and nothing else in the image can enter the type.
+allow wt_ham_t self:ability {
+    spawn
+    prot_exec
+    map_fixed
+    mem_lock
+    pathspace
+    public_channel
+    priority:0-253
+    xprocess_query:2301-2306
+    signal
+    channel_connect:devb_t,wt_ham_t
+    settypeid:wt_ham_t__run
+};
+derive_type wt_ham_t run wt_ham_t__run;
+# The working ham runs in wt_ham_t__run (its guardian stays in wt_ham_t). Its one action in
+# Wingtip is SIGKILL to a process that stopped beating: signal and query for the Wingtip uids,
+# and the priority range HAM's action thread uses (recorded on a develop boot; without it the
+# condition fires and the kill never happens).
+allow wt_ham_t__run self:ability {
+    priority:0-253
+    signal
+    xprocess_query
+};
+
+# --- root's ssh login: starts/stops the stack, feeds recordings, reads the device counters -----
+allow user_root_t self:ability {
+    settypeid:wt_slm_t,wt_feed_t,wt_ham_t,wt_ctl_t
+    spawn_setuid:2307
+    spawn_setgid:2310
+    xprocess_query
+    channel_connect:wt_rf1090_t,wt_annunc_t,wt_slm_t,wt_ham_t,screen_t
+};

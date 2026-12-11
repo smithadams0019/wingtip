@@ -1,0 +1,6 @@
+# alert mode combined ownship ace96d elev_ft 778 period_ms 100 deadline_ms 50 prio 30
+# alert ticks=100 late_max_us=272 decide_max_us=363 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=5 n_ta=0 targets=0 src=80.250
+# alert ticks=200 late_max_us=374 decide_max_us=407 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=5 n_ta=0 targets=2 src=182.570
+TA 234.230 ace96d a9848a 3.911 -1729 29.0 sl=5 seq=317 t_entry=-1.0 by=tcas
+CLR 253.450 ace96d a9848a
+# alert ticks=300 late_max_us=226 decide_max_us=378 deadline_ms=50 misses=0 overruns=0 snap_fail=0 ann_fail=0 sl=5 n_ta=0 targets=2 src=283.460

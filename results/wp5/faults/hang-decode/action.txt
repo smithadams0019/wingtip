@@ -1,0 +1,8 @@
+$ on -T wt_ctl_t wt_faultwatch -n decode -s STOP -t 20      (at source 195 s)
+name=decode signal=STOP old_pid=39120928 new_pid=39235616 signal_unix=1797004351.605 gone_ms=2849.0 new_ms=3852.0
+exit=0
+$ HAM entities and Wingtip processes 3 s later
+alert decode panel 
+39120927 alert              wt_alert_t             2304
+39120929 panel              wt_panel_t             2305
+39235616 decode             wt_decode_t            2302

@@ -63,7 +63,7 @@ enforcing; that is how `platform/secpol/system.pol` was made. `platform/README.m
 the image, the policy, the cap and the supervision in detail.
 
 `platform/wt fetch` downloads only what `platform/ports/sources.lock` names and refuses a
-package whose sha256 differs. Third-party licences are listed there and in `LICENSE`.
+package whose sha256 differs. Third-party licences are listed there and in `THIRD-PARTY.md`.
 
 ## 4. Run it
 

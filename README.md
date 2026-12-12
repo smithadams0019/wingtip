@@ -240,5 +240,5 @@ platform/wt run replay data/raw/replay/dca-190114-a53774-a46ef4.avr
 ## Licence
 
 MIT for Wingtip's code (`LICENSE`). dump1090 (BSD-3-Clause), the QNX packages and the ADS-B
-Exchange data are downloaded by scripts, never committed; `LICENSE` and `data/SOURCES.md`
+Exchange data are downloaded by scripts, never committed; `THIRD-PARTY.md` and `data/SOURCES.md`
 list their terms.

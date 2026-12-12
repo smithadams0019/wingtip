@@ -17,7 +17,7 @@ On the secure QNX guest, replaying real traffic from 1 January 2025:
   feeder priority, sender check, combined alert test, HAM): with it gone the crew sees the
   warning late, never, or a wrong process can silence it.
 
-Wingtip is a research build. It is not certified and makes no claim to be.
+Wingtip is a research build.
 
 ## Why it matters
 
